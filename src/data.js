@@ -25,7 +25,7 @@ export async function loadCatalog() {
   catalog.categories = categories;
 }
 
-export const category = (id) => catalog.categories.find((c) => c.id === id) ?? { id: '', name: '未分類', color: '#4F5B62' };
+export const category = (id) => catalog.categories.find((c) => c.id === id) ?? { id: '', name: '未分類' };
 
 export async function loadBook(id) {
   return inline().books?.[id] ?? getJson(`data/books/${encodeURIComponent(id)}.json`);

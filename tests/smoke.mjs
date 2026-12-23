@@ -23,7 +23,11 @@ const stocked = json('data/categories.json').filter((c) => books.some((b) => b.c
 const server = await serve(0, '/before-reading/');
 const url = `http://127.0.0.1:${server.address().port}/before-reading/`;
 const browser = await chromium.launch();
+const version = fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/VERSION = '(v\d+)'/)[1];
 const results = [];
+// SHARD=2/3 只跑第二份，方便同時開三個程序；各項測試彼此獨立
+const [shard, shards] = (process.env.SHARD ?? '1/1').split('/').map(Number);
+let turn = 0;
 
 async function open({ viewport = { width: 390, height: 844 }, init, routes, sw = 'block', allow = [] } = {}) {
   const context = await browser.newContext({ viewport, serviceWorkers: sw, permissions: ['clipboard-read', 'clipboard-write'] });
@@ -42,6 +46,7 @@ async function open({ viewport = { width: 390, height: 844 }, init, routes, sw =
 }
 
 async function test(name, options, fn) {
+  if (turn++ % shards !== shard - 1) return;
   const t = await open(options);
   try {
     await fn(t.page, t);
@@ -135,7 +140,7 @@ await test('書籍頁：分頁鍵盤切換、章節進度、狀態、筆記、�
   assert.ok((await ntpc.getAttribute('href')).includes(encodeURIComponent('論自由')));
   assert.equal(await ntpc.getAttribute('data-copy'), null);
   // 沒有查詢網址的圖書館：複製書名並開首頁
-  assert.equal(await page.locator('#panel-borrow a[href*="www.library.taichung.gov.tw"]').getAttribute('data-copy'), '論自由');
+  assert.equal(await page.locator('#panel-borrow a[href^="https://www.ebookservice.tw"]').getAttribute('data-copy'), '論自由');
   await page.reload();
   await page.waitForSelector('[role=tab]');
   assert.equal(await page.inputValue('#note'), '第二章再讀一次');
@@ -224,6 +229,44 @@ await test('自訂書：escape、提示詞、貼上大綱、復原、匯出匯�
   await page.fill('#import-text', exported);
   await page.click('form.box button');
   await page.waitForSelector('[data-remove]');
+});
+
+await test('手邊有的書：匯入、分組說明、書籍頁顯示、移除與復原', {}, async (page) => {
+  const owned = {
+    'on-liberty': { place: `書房 ${evil}`, copy: evil, why: evil, updatedAt: 2 },
+    'the-prince': { place: '客廳', copy: '紙本，1998', why: '先讀這本', updatedAt: 2 },
+    'no-such-book': { place: '客廳', copy: '', why: '', updatedAt: 2 },
+    'bad id!': { place: '客廳' },
+  };
+  await go(page, '#mine', '[data-panel=import]');
+  await page.click('[data-panel=import]');
+  await page.fill('#import-text', JSON.stringify({ version: 1, owned }));
+  await page.click('form.box button');
+  await page.waitForSelector('#owned');
+  assert.match(await page.textContent('#toast'), /手邊有的書 3 本/);
+  assert.match(await page.textContent('#owned h2'), /2 本/);
+  assert.equal(await page.locator('.place').count(), 2);
+  await page.click('.place >> nth=1 >> summary');
+  assert.match(await page.textContent('.place >> nth=1'), /君王論.*先讀這本.*紙本，1998/s);
+  await page.click('.place >> nth=0 >> summary');
+  assert.ok((await page.textContent('.place >> nth=0')).includes(evil));
+  assert.deepEqual(await layout(page), clean);
+  // 不算進想讀，也不會出現在圖書館清單
+  await page.click('[data-panel=library]');
+  assert.match(await page.textContent('#library'), /想讀清單是空的/);
+  await page.click('[data-panel=export]');
+  await page.click('[data-act=copy-export]');
+  assert.equal(JSON.parse(await page.evaluate(() => navigator.clipboard.readText())).owned['the-prince'].why, '先讀這本');
+  await page.click('[data-disown="the-prince"]');
+  assert.equal(await page.locator('.place').count(), 1);
+  await page.click('#toast button');
+  await page.waitForSelector('[data-disown="the-prince"]');
+  assert.equal(await page.locator('.place[open]').count(), 2, '重畫後維持展開');
+  await go(page, '#book-on-liberty', '.have');
+  assert.ok((await page.textContent('.have')).includes(evil));
+  assert.equal(await page.evaluate(() => window.__xss), undefined);
+  assert.equal(await page.locator('#view script, #view img').count(), 0);
+  assert.deepEqual(await layout(page), clean);
 });
 
 await test('貼上大綱接受 partial 目錄', {}, async (page) => {
@@ -448,7 +491,7 @@ await test('Service worker 升級：舊版快取清掉，書單和筆記還在',
   for (let i = 0; i < 100 && (await names()).some((n) => n.endsWith('-v1')); i++) await page.waitForTimeout(200);
   const after = await names();
   assert.ok(!after.some((n) => n.endsWith('-v1')), after.join());
-  assert.ok(after.includes('other-app') && after.includes('duqian-shell-v2'));
+  assert.ok(after.includes('other-app') && after.includes(`duqian-shell-${version}`));
   assert.ok(await page.evaluate(async () => !!(await caches.match('data/lists.json'))));
   await go(page, '#book-on-liberty', '#note');
   assert.equal(await page.inputValue('#note'), '舊筆記');
@@ -457,7 +500,7 @@ await test('Service worker 升級：舊版快取清掉，書單和筆記還在',
 
 await test('Service worker：首次載入後可離線閱讀', { sw: 'allow', allow: [/fonts/, /ERR_FAILED|ERR_INTERNET_DISCONNECTED/] }, async (page, t) => {
   await go(page, '', '.spine');
-  const cached = () => page.evaluate(async () => (await (await caches.open('duqian-data-v2')).keys()).filter((r) => r.url.includes('/data/books/')).length);
+  const cached = () => page.evaluate(async (v) => (await (await caches.open(`duqian-data-${v}`)).keys()).filter((r) => r.url.includes('/data/books/')).length, version);
   for (let i = 0; i < 100 && await cached() < books.length; i++) await page.waitForTimeout(200);
   assert.equal(await cached(), books.length, '所有書籍應已快取');
   await t.context.setOffline(true);

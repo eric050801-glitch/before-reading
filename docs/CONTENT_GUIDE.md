@@ -32,7 +32,7 @@
 | `related` | 3–5 本，只能用分派表裡的 `id` |
 | `publicDomain` / `fullText` | 原文已進入公有領域才是 `true`；`fullText` 只放合法公開全文，網址必須查證過，查不到就給空陣列 |
 | `spoiler` | 小說、戲劇、敘事作品填 `true` |
-| `toc` | `status`: `verified`（全部章節都在來源中看到）、`partial`（只看到章數或部分章名，其餘憑背景知識）或 `recalled`（憑背景知識）；`source`: 來源網址，沒有就 `null` |
+| `toc` | `status`: `verified`（全部章節都在來源中看到）、`partial`（只看到章數或部分章名，其餘憑背景知識）或 `recalled`（憑背景知識）；`source`: 來源網址，沒有就 `null`；`edition`: 直接翻原書目錄頁核對時填版次，例如「第 3 版（Cambridge，2022）」，此時 `source` 可為 `null` |
 
 ## 章節
 

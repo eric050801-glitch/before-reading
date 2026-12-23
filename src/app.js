@@ -128,7 +128,7 @@ function loadFonts() {
   // 由 JS 插入才不會擋住首次繪製；載不到就用系統明體
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap';
+  link.href = 'https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Serif+TC:wght@700&display=swap';
   document.head.append(link);
   try { document.fonts.addEventListener('loadingdone', () => fitSpines()); } catch { /* 舊瀏覽器 */ }
 }

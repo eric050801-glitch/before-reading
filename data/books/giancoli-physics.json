@@ -1,0 +1,70 @@
+{
+  "id": "giancoli-physics",
+  "title": "科學家與工程師的物理學（含近代物理）",
+  "altTitles": ["Giancoli 普通物理", "理工物理學"],
+  "originalTitle": "Physics for Scientists & Engineers with Modern Physics",
+  "author": "道格拉斯．吉安科利",
+  "authorOriginal": "Douglas C. Giancoli",
+  "year": 1984,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "physics",
+  "classNo": "330",
+  "tags": ["普通物理", "大學教科書", "力學", "電磁學", "近代物理"],
+  "difficulty": 2,
+  "oneLiner": "從看得到的現象出發，再用微積分把物理定律說清楚。",
+  "guide": [
+    "這是理工科大一的普通物理課本，回答的問題是：少數幾條定律怎樣解釋從拋體、行星到電磁波和原子的現象？讀者需要高中物理的底子，微積分可以同步修。",
+    "作者的寫法是先給日常情境和實驗直覺，再寫出一般定律與數學形式。每章用一道常見迷思的選擇題開場，例題先說明解題思路，解完附簡短評註，章中有隨堂練習。作者在第四版序言中說，自己刻意讓篇幅比同級教科書短，推導盡量排在對開頁內。",
+    "內容分力學、流體、振盪與波、熱學、電磁學、光學和近代物理，共 44 章。標星號的節可以跳過。讀的時候可以一直問：這個公式成立的前提是什麼？等加速度、理想氣體、點電荷這些假設，換個情境還在嗎？"
+  ],
+  "philosophy": [
+    "吉安科利認為教科書越寫越厚、改版越來越快，對學生沒有好處。解釋短一點，先抓住要點，細節稍後再補，學生比較讀得下去。",
+    "他也參考物理教育研究，重視學生帶進教室的先入之見，讓讀者先作答、學完再回頭檢查自己原本錯在哪裡。"
+  ],
+  "keyPoints": [
+    {"title": "力改變運動", "text": "牛頓第二定律把淨力與動量變化連起來。解題關鍵是畫自由體圖，選定系統與座標。"},
+    {"title": "守恆律省力氣", "text": "能量、動量、角動量守恆讓人不必追蹤過程細節，就能由初態推末態，前提是弄清楚系統是否受外部影響。"},
+    {"title": "振盪與波是共通語言", "text": "簡諧運動和波動方程式在彈簧、聲音、電路、光與物質波中一再出現。"},
+    {"title": "熱學有方向", "text": "第一定律管能量收支，第二定律與熵說明熱機效率有上限，過程有自然方向。"},
+    {"title": "場的觀點", "text": "電荷和電流產生場，場再施力。馬克士威方程式統合電與磁，並預測電磁波以光速前進。"},
+    {"title": "古典有界限", "text": "高速要用相對論，原子尺度要用量子力學，日常條件下兩者回到古典結果。"}
+  ],
+  "concepts": [
+    {"term": "自由體圖", "text": "只畫出單一物體與它受到的外力，是列方程式前的第一步。"},
+    {"term": "保守力", "text": "作功與路徑無關的力，可以定義位能。"},
+    {"term": "高斯定律", "text": "穿過封閉曲面的電通量正比於內部電荷，對稱性高時可直接求電場。"},
+    {"term": "熵", "text": "衡量能量分散與微觀狀態多寡的量，孤立系統的熵不會減少。"},
+    {"term": "波粒二象性", "text": "光和物質在不同實驗中表現出波或粒子的性質。"}
+  ],
+  "structureNote": "本頁依第 4 版（Pearson，2009 年版權）：三冊合計 44 章，下面依主題合併為 17 條。另有第 5 版，章節可能調整；不含近代物理的版本只到電磁與光學部分。沒有查到台灣中譯本，書名與章名為直譯。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {"no": "第 1–3 章", "title": "測量與運動學", "originalTitle": "Introduction; Kinematics; Vectors", "outline": "先談模型、定律、單位、有效數字與數量級估計，再以位移、速度、加速度描述一維運動，推出等加速度公式並處理自由落體。引入向量後分析拋體運動與相對速度，水平與鉛直分量可分開計算。", "points": ["拋體的兩個方向互相獨立"]},
+    {"no": "第 4–5 章", "title": "牛頓定律及其應用", "originalTitle": "Newton's Laws; Friction, Circular Motion, Drag", "outline": "介紹三大定律、重量與正向力，示範自由體圖的解題步驟。再加入靜摩擦與動摩擦、等速與非等速圓周運動、傾斜彎道，以及與速度有關的阻力和終端速度，是牛頓定律的主要練兵場。", "points": ["向心力是淨力的分量，不是另一種新力"]},
+    {"no": "第 6 章", "title": "重力與牛頓的綜合", "originalTitle": "Gravitation and Newton's Synthesis", "outline": "由平方反比的萬有引力定律解釋地表重力、衛星軌道與失重感，推出克卜勒定律，引入重力場，並簡介等效原理、空間彎曲與黑洞，顯示同一套定律管地上也管天上。", "points": ["繞軌道就是持續自由落下"]},
+    {"no": "第 7–8 章", "title": "功、能與能量守恆", "originalTitle": "Work and Energy; Conservation of Energy", "outline": "以內積定義功，推出功能定理。區分保守力與非保守力，建立重力與彈性位能，再把摩擦生熱納入總能量帳，討論逃逸速度、功率和位能曲線上的平衡穩定性。", "points": ["能量法常比力的方法省事"]},
+    {"no": "第 9 章", "title": "線動量", "originalTitle": "Linear Momentum", "outline": "力是動量的變化率，外力和為零時總動量守恆。分析衝量、彈性與非彈性碰撞、二維碰撞，引入質心運動，最後用變質量系統解釋火箭為何在真空中也能加速。", "points": ["碰撞中動量守恆但動能未必守恆"]},
+    {"no": "第 10–12 章", "title": "轉動、角動量與靜力平衡", "originalTitle": "Rotational Motion; Angular Momentum; Static Equilibrium", "outline": "把平移量一一對應到角量、力矩和轉動慣量，處理滾動。用向量積定義角動量，討論守恆、陀螺與非慣性系中的科氏力。靜力平衡要求合力與合力矩都為零，延伸到彈性、破裂與結構。", "points": ["轉動慣量取決於質量相對轉軸的分布"]},
+    {"no": "第 13 章", "title": "流體", "originalTitle": "Fluids", "outline": "定義密度與壓力，推出帕斯卡原理和阿基米德浮力。流動部分用連續方程式與白努利方程式解釋流速和壓力的關係，並舉飛行、血流等例子，選讀節談黏性與表面張力。", "points": ["白努利方程式假定理想流體穩定流"]},
+    {"no": "第 14–16 章", "title": "振盪、波動與聲音", "originalTitle": "Oscillations; Wave Motion; Sound", "outline": "彈簧與單擺給出簡諧運動，再加上阻尼與共振。行進波以波函數描述，經疊加形成干涉和駐波。聲音部分講分貝、弦和空氣柱的音源、拍、都卜勒效應與衝擊波。", "points": ["驅動頻率接近自然頻率時振幅大增"]},
+    {"no": "第 17–20 章", "title": "熱學與熱力學", "originalTitle": "Temperature; Kinetic Theory; First and Second Laws", "outline": "由原子觀點講溫度、熱膨脹與理想氣體定律，以動力論解釋分子速率分布和相變。第一定律處理熱、功與內能，第二定律透過卡諾熱機引入熵，連到無序程度與能源問題。", "points": ["卡諾效率只由兩熱庫溫度決定"]},
+    {"no": "第 21–24 章", "title": "靜電學", "originalTitle": "Electric Field; Gauss's Law; Electric Potential; Capacitance", "outline": "從庫侖定律與電場開始，對連續電荷分布做積分；高斯定律利用對稱性簡化計算。電位把向量問題變成純量問題，接著講電容器、電場中的儲能與介電質的分子層次解釋。", "points": ["電場是電位的負梯度"]},
+    {"no": "第 25–26 章", "title": "電流與直流電路", "originalTitle": "Electric Currents and Resistance; DC Circuits", "outline": "介紹電池、電流、歐姆定律、電阻率、功率與交流電的基本量，給出電流的微觀圖像。再用克希荷夫定則解電路，分析 RC 電路充放電的時間常數、電表與用電安全。", "points": ["兩條定則分別來自電荷與能量守恆"]},
+    {"no": "第 27–28 章", "title": "磁場及其來源", "originalTitle": "Magnetism; Sources of Magnetic Field", "outline": "磁場對電流和運動電荷施力，方向由向量積決定，應用有馬達、揚聲器、霍爾效應和質譜儀。場的來源用安培定律與必歐－沙伐定律計算，並討論鐵磁、順磁與反磁材料。", "points": ["磁力不對運動電荷作功"]},
+    {"no": "第 29–31 章", "title": "電磁感應、交流電路與馬克士威方程式", "originalTitle": "Induction; Inductance and AC Circuits; Maxwell's Equations", "outline": "法拉第定律解釋發電機與變壓器，電感讓電路出現 LR、LC、LRC 的暫態和共振。加上位移電流後得到完整的馬克士威方程式，推出電磁波及其能量、動量與通訊應用。", "points": ["變化的磁場與電場彼此產生"]},
+    {"no": "第 32–35 章", "title": "光學", "originalTitle": "Reflection and Refraction; Lenses; Interference; Diffraction", "outline": "幾何光學處理面鏡、折射、全反射、透鏡與光學儀器；波動光學用惠更斯原理解釋雙狹縫、薄膜干涉、單狹縫與光柵繞射、解析度極限、光譜儀、X 射線繞射和偏振。", "points": ["波長限制了儀器能分辨的細節"]},
+    {"no": "第 36–38 章", "title": "相對論與量子力學基礎", "originalTitle": "Special Relativity; Early Quantum Theory; Quantum Mechanics", "outline": "由兩個假設推出時間膨脹、長度收縮、勞侖茲轉換與質能關係。量子部分從黑體輻射、光電效應、波耳模型到波函數、測不準原理和一維薛丁格方程式的位阱與穿隧。", "points": ["同時性依觀察者而定"]},
+    {"no": "第 39–40 章", "title": "原子、分子與固體", "originalTitle": "Quantum Mechanics of Atoms; Molecules and Solids", "outline": "以量子數描述氫原子與多電子原子，用不相容原理解釋週期表、X 射線光譜和雷射。再討論分子鍵結與光譜、固體能帶理論，以及摻雜半導體、二極體、電晶體與積體電路。", "points": ["能帶結構決定導電性"]},
+    {"no": "第 41–44 章", "title": "原子核、粒子與宇宙", "originalTitle": "Nuclear Physics; Nuclear Energy; Elementary Particles; Cosmology", "outline": "講結合能、衰變、半生期與定年，分裂、融合、輻射劑量和醫學影像。接著整理粒子分類、守恆律、夸克與標準模型，最後談恆星演化、宇宙膨脹、大霹靂、暗物質與暗能量。", "points": ["最小與最大尺度的物理彼此相關"]}
+  ],
+  "forWhom": "理、工、醫科系修微積分版普通物理的大一生，以及想系統複習的人。",
+  "howToRead": "依課程進度讀，每章先回答開頭的迷思題，例題遮住解答自己做，再寫章末習題。星號節第一次可略過。微積分不熟可先看附錄的公式。電磁學部分建議與向量微積分對照。想要更深的推導，力學和電磁學可另找專書。",
+  "critique": "篇幅超過一千三百頁，44 章很難在一學年全部教完，近代物理常被壓縮或略過，且只能點到為止。第四版的宇宙學與粒子物理停在 2008 年前後，希格斯粒子的發現（2012 年）與重力波的直接偵測（2015 年起）都在出版之後。和 Halliday、Young 等同類書相比，架構與題型大同小異，差別主要在敘述風格。微積分用得節制，偏好嚴謹推導的讀者可能覺得不夠深。",
+  "related": ["feynman-lectures", "griffiths-electrodynamics", "schroeder-thermal-physics", "townsend-quantum-mechanics"],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {"status": "verified", "source": null, "edition": "第 4 版（Pearson，2009）"}
+}

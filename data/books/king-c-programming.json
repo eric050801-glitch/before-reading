@@ -1,0 +1,67 @@
+{
+  "id": "king-c-programming",
+  "title": "C 程式設計：現代方法",
+  "altTitles": ["C語言程序設計：現代方法"],
+  "originalTitle": "C Programming: A Modern Approach",
+  "author": "金恩",
+  "authorOriginal": "K. N. King",
+  "year": 1996,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "engineering",
+  "classNo": "310",
+  "tags": ["C 語言", "程式設計入門", "指標", "C99", "程式設計教科書"],
+  "difficulty": 2,
+  "oneLiner": "用現代寫法把整個 C 語言講清楚，也說明哪裡容易出錯。",
+  "guide": [
+    "這本書回答的是：要怎樣從零開始，把 C 語言學到能寫出多檔案、可維護的程式？它假定讀者沒寫過 C，卻一路講到標準函式庫的每一個標頭檔，所以同時可以當課本和查閱手冊。",
+    "寫法很穩。先教型別、運算式、流程控制與函式，再進入最讓人頭痛的指標、陣列與字串，然後是前置處理器、分割檔案、結構與動態記憶體。每章後有問答專欄，回答初學者常有的疑問，再附習題與程式專題。",
+    "第二版同時涵蓋 C89 與 C99，新特性都有標記。作者在意的是寫得清楚、可移植、不踩未定義行為。讀的時候可以一直問：這行程式在另一台機器、另一個編譯器上，結果還一樣嗎？"
+  ],
+  "philosophy": [
+    "金恩認為 C 的強大和危險來自同一件事：它貼近機器、限制很少。學習者應該知道常見陷阱、知道陷阱從哪裡來，只背語法遲早會寫出看似能跑、換台機器就壞掉的程式。",
+    "他主張用現代風格寫 C，重視抽象、模組化與資訊隱藏，不鼓勵為了省幾個字元寫出難讀的技巧。"
+  ],
+  "keyPoints": [
+    {"title": "型別影響結果", "text": "整數除法捨去小數，有號與無號混算會隱式轉換，整數溢位與浮點誤差都常讓結果出乎意料。"},
+    {"title": "引數以值傳遞", "text": "函式拿到的是副本。要改呼叫端的變數，就把它的位址傳進去，用指標間接修改。"},
+    {"title": "陣列與指標相通", "text": "多數運算式裡陣列名稱會轉成指向首元素的指標，下標等於指標加法，但陣列本身並不是指標。"},
+    {"title": "字串靠結尾字元", "text": "字串是以空字元結束的字元陣列，忘了預留空間或檢查長度就會越界。"},
+    {"title": "記憶體要自己管", "text": "malloc 配置後要檢查是否成功，用完呼叫 free；遺失指標會洩漏，釋放後再用是嚴重錯誤。"},
+    {"title": "用介面分隔模組", "text": "標頭檔宣告對外介面，原始檔藏實作細節，配合 static 與不完整型別做到資訊隱藏。"}
+  ],
+  "concepts": [
+    {"term": "未定義行為", "text": "標準不規定結果的操作，程式可能看似正常，也可能任意出錯。"},
+    {"term": "儲存類別", "text": "決定變數的生命期、可見範圍與連結性，例如 static 與 extern。"},
+    {"term": "巨集", "text": "編譯前的文字替換。參數和整個本體要加括號，並注意引數被重複求值。"},
+    {"term": "鏈結串列", "text": "以指標串起動態配置的節點，是練習指標操作的代表結構。"},
+    {"term": "抽象資料型別", "text": "使用者只能透過函式操作資料，看不到內部表示方式。"}
+  ],
+  "structureNote": "本頁依第 2 版（W. W. Norton，2008）：共 27 章，另有運算子、C99 與 C89 差異、函式庫函式等附錄。下面把主題相近的章合併為 14 條。第一版只涵蓋 C89；之後的 C11、C17、C23 標準不在本書範圍。沒有查到繁體中文譯本，書名與章名為直譯。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {"no": "第 1–2 章", "title": "C 的簡介與基礎", "originalTitle": "Introducing C; C Fundamentals", "outline": "交代 C 誕生於 UNIX 開發的背景和優缺點，再用一支小程式走過編譯、連結與執行。介紹程式基本結構、註解、變數、指定、輸入、常數定義、識別字與排版，讓讀者一開始就能寫出可跑的程式。", "points": ["C 貼近硬體，也因此容易出錯"]},
+    {"no": "第 3–4 章", "title": "格式化輸入輸出與運算式", "originalTitle": "Formatted Input/Output; Expressions", "outline": "詳解 printf 的轉換規格，以及 scanf 如何逐字元比對、為何常讀到意料外的結果。接著講算術、指定、遞增遞減運算子、優先順序與結合性，指出子運算式求值順序未定時可能產生未定義行為。", "points": ["一個運算式中別重複修改同一變數"]},
+    {"no": "第 5–6 章", "title": "選擇與迴圈", "originalTitle": "Selection Statements; Loops", "outline": "從邏輯運算式出發，講 if、巢狀與懸置 else、switch 與 break 的穿透行為。迴圈部分比較 while、do、for 三種寫法，介紹逗號運算子、break、continue、goto 與空敘述造成的常見錯誤。", "points": ["C 以非零代表真"]},
+    {"no": "第 7–8 章", "title": "基本型別與陣列", "originalTitle": "Basic Types; Arrays", "outline": "整理整數、浮點與字元型別的範圍和轉換規則，介紹 typedef 與 sizeof。陣列章節講一維與多維陣列、初始化、用常數控制大小，以及 C99 的可變長度陣列，並提醒 C 不檢查下標越界。", "points": ["型別大小依平台而異"]},
+    {"no": "第 9–10 章", "title": "函式與程式組織", "originalTitle": "Functions; Program Organization", "outline": "定義與宣告函式、引數轉換、陣列引數、回傳值、程式終止與遞迴，以快速排序示範分治。接著比較區域與外部變數、區塊和作用域，說明為何全域變數讓程式難維護，以及單一檔案內如何安排順序。", "points": ["優先用參數傳資料，少用全域變數"]},
+    {"no": "第 11–12 章", "title": "指標，以及指標與陣列", "originalTitle": "Pointers; Pointers and Arrays", "outline": "指標是存放位址的變數。先學取址與間接存取，用指標引數讓函式修改外部資料，再講指標算術、用指標走訪陣列、陣列名稱當指標使用，以及多維陣列和可變長度陣列的情形。", "points": ["指標必須先指向有效位置才能解參照"]},
+    {"no": "第 13 章", "title": "字串", "originalTitle": "Strings", "outline": "區分字串常值、字元陣列與字元指標，示範安全讀寫字串，自己實作搜尋結尾與複製的慣用寫法，再介紹標準字串函式庫、字串陣列和命令列引數。多數初學者的越界錯誤出在這一章的內容。", "points": ["配置空間時要算進結尾空字元"]},
+    {"no": "第 14–15 章", "title": "前置處理器與大型程式", "originalTitle": "The Preprocessor; Writing Large Programs", "outline": "說明指令如何在編譯前改寫程式文字，簡單與帶參數的巨集、# 與 ## 運算子、條件編譯。再把程式拆成原始檔與標頭檔，用引入防護避免重複宣告，並以 makefile 只重編改過的部分。", "points": ["標頭檔是模組之間的合約"]},
+    {"no": "第 16–17 章", "title": "結構、聯合、列舉與指標進階", "originalTitle": "Structures, Unions, and Enumerations; Advanced Uses of Pointers", "outline": "用結構組合不同型別資料，聯合共用儲存空間，列舉為整數命名。接著講動態配置字串與陣列、釋放記憶體、鏈結串列、指向指標的指標、函式指標，以及 C99 的 restrict 與彈性陣列成員。", "points": ["每次配置都要想好誰負責釋放"]},
+    {"no": "第 18–19 章", "title": "宣告與程式設計", "originalTitle": "Declarations; Program Design", "outline": "系統整理宣告語法、儲存類別、型別限定詞、複雜宣告的讀法、初始設定與行內函式。再討論模組化設計、資訊隱藏，一步步把堆疊改寫成抽象資料型別，並指出 C 在封裝和泛型上的限制。", "points": ["不完整型別可隱藏資料表示"]},
+    {"no": "第 20 章", "title": "低階程式設計", "originalTitle": "Low-Level Programming", "outline": "介紹位元運算子的遮罩、設定與取出技巧，結構中的位元欄位，以及以聯合檢視資料位元組、volatile 等做法。這些用於系統與嵌入式程式，結果常和機器的位元組順序與型別寬度有關。", "points": ["低階技巧往往犧牲可移植性"]},
+    {"no": "第 21–23 章", "title": "函式庫、輸入輸出、數值與字元", "originalTitle": "The Standard Library; Input/Output; Library Support for Numbers and Character Data", "outline": "先說明標準函式庫的使用規則與常用標頭。輸入輸出章詳談串流、檔案開關、格式化與區塊讀寫、檔案定位。第 23 章介紹浮點與整數極限、數學函式、字元分類和字串處理函式。", "points": ["讀檔要檢查每次操作的回傳值"]},
+    {"no": "第 24–25 章", "title": "錯誤處理與國際化", "originalTitle": "Error Handling; International Features", "outline": "用 assert 抓程式錯誤，用 errno 查函式庫失敗原因，以 signal 處理中斷，setjmp 與 longjmp 做非區域跳轉。國際化部分講地區設定、多位元組與寬字元、Unicode 與通用字元名稱。", "points": ["可恢復的錯誤和程式缺陷要分開處理"]},
+    {"no": "第 26–27 章", "title": "其他函式庫與 C99 數學支援", "originalTitle": "Miscellaneous Library Functions; Additional C99 Support for Mathematics", "outline": "介紹可變引數、stdlib 的轉換、亂數、搜尋與排序，以及時間函式。末章是 C99 新增的定寬整數、複數、型別泛用數學巨集和浮點環境控制，多數讀者需要時查閱即可。", "points": ["需要固定寬度時用 stdint.h 的型別"]}
+  ],
+  "forWhom": "資工、電機、物理等科系學 C 的大一、大二生，以及會一點別種語言、想把 C 學扎實的人。",
+  "howToRead": "依序讀第 1–17 章，每章挑幾個程式專題實際打字編譯，開啟編譯器的警告選項。第 11、12、17 章放慢，畫記憶體圖。第 21 章以後當手冊查。書中的 C99 標記可幫你判斷哪些舊編譯器不支援。",
+  "critique": "第二版出版於 2008 年，沒有 C11 的執行緒、原子操作與靜態斷言，也沒有 C23 的新語法；書中對工具與平台的敘述有些已舊。安全性方面有提醒陷阱，卻沒有系統地談緩衝區溢位攻擊、消毒器與靜態分析等現在常用的做法。全書篇幅大，演算法與資料結構只點到為止。和 Kernighan 與 Ritchie 的經典相比，這本解釋詳盡、適合初學，後者精簡，較適合已會寫程式的人。",
+  "related": ["mythical-man-month", "hackers-and-painters", "the-innovators", "intro-to-statistical-learning"],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {"status": "verified", "source": null, "edition": "第 2 版（W. W. Norton，2008）"}
+}

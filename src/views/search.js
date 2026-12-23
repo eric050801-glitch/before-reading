@@ -33,9 +33,9 @@ export function render(el, _id, ctx) {
     <form role="search" id="search-form"><label class="sr" for="q">搜尋書名、作者或主題</label>
       <input id="q" class="field" type="search" placeholder="書名、作者或主題" autocomplete="off" enterkeyhint="search"></form>
     <div class="filters">
-      <label class="sr" for="f-lang">語言</label><select id="f-lang" data-f="lang">${options(langs.map((l) => [l, l]), state.lang, '所有語言')}</select>
-      <label class="sr" for="f-diff">難度</label><select id="f-diff" data-f="difficulty">${options(Object.entries(DIFFICULTY), state.difficulty, '所有難度')}</select>
-      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat">${options(catalog.categories.filter((c) => pool().some((b) => b.category === c.id)).map((c) => [c.id, c.name]), state.cat, '所有分類')}</select>
+      <label class="sr" for="f-lang">語言</label><select id="f-lang" data-f="lang">${options(langs.map((l) => [l, l]), state.lang, '語言')}</select>
+      <label class="sr" for="f-diff">難度</label><select id="f-diff" data-f="difficulty">${options(Object.entries(DIFFICULTY), state.difficulty, '難度')}</select>
+      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat">${options(catalog.categories.filter((c) => pool().some((b) => b.category === c.id)).map((c) => [c.id, c.name]), state.cat, '分類')}</select>
     </div>
     <p class="note" id="count" aria-live="polite"></p><ul class="rows" id="results"></ul>
     <section class="online"><h2>上網找更多書</h2><p class="note">查 Open Library 和 Google Books 的書目，找到後可以加進書單。</p>

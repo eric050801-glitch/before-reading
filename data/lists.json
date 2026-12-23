@@ -188,7 +188,8 @@
         "rank": 4,
         "title": "蘿莉塔",
         "original": "Lolita",
-        "author": "納博科夫"
+        "author": "納博科夫",
+        "id": "lolita"
       },
       {
         "rank": 5,
@@ -201,7 +202,8 @@
         "rank": 6,
         "title": "聲音與憤怒",
         "original": "The Sound and the Fury",
-        "author": "福克納"
+        "author": "福克納",
+        "id": "the-sound-and-the-fury"
       },
       {
         "rank": 7,
@@ -225,7 +227,8 @@
         "rank": 10,
         "title": "憤怒的葡萄",
         "original": "The Grapes of Wrath",
-        "author": "史坦貝克"
+        "author": "史坦貝克",
+        "id": "the-grapes-of-wrath"
       },
       {
         "rank": 13,
@@ -268,7 +271,8 @@
         "rank": 4,
         "title": "自己的房間",
         "original": "A Room of One's Own",
-        "author": "維吉尼亞．吳爾芙"
+        "author": "維吉尼亞．吳爾芙",
+        "id": "a-room-of-ones-own"
       },
       {
         "rank": 5,
@@ -338,7 +342,8 @@
         "rank": 2,
         "title": "追憶似水年華",
         "original": "In Search of Lost Time",
-        "author": "普魯斯特"
+        "author": "普魯斯特",
+        "id": "in-search-of-lost-time"
       },
       {
         "rank": 3,
@@ -370,7 +375,8 @@
         "rank": 7,
         "title": "憤怒的葡萄",
         "original": "The Grapes of Wrath",
-        "author": "史坦貝克"
+        "author": "史坦貝克",
+        "id": "the-grapes-of-wrath"
       },
       {
         "rank": 8,
@@ -522,7 +528,8 @@
       {
         "rank": 3,
         "title": "駱駝祥子",
-        "author": "老舍"
+        "author": "老舍",
+        "id": "rickshaw-boy"
       },
       {
         "rank": 4,
@@ -532,7 +539,8 @@
       {
         "rank": 5,
         "title": "圍城",
-        "author": "錢鍾書"
+        "author": "錢鍾書",
+        "id": "fortress-besieged"
       },
       {
         "rank": 6,
@@ -1077,12 +1085,14 @@
       {
         "rank": 1,
         "title": "臺灣漫遊錄",
-        "author": "楊双子"
+        "author": "楊双子",
+        "id": "taiwan-travelogue"
       },
       {
         "rank": 2,
         "title": "納瓦爾寶典（珍藏版）",
-        "author": "艾瑞克．喬根森"
+        "author": "艾瑞克．喬根森",
+        "id": "almanack-of-naval"
       },
       {
         "rank": 3,

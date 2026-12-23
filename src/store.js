@@ -5,7 +5,7 @@ const KEY = 'duqian.v1';
 export const STATUSES = { want: '想讀', reading: '在讀', done: '讀完' };
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,80}$/i;
 
-const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [] } });
+const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, owned: {}, settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [] } });
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const str = (v, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '');
 const validId = (id) => ID_RE.test(id) && !(id in Object.prototype);
@@ -32,6 +32,9 @@ function clean(raw) {
   each(raw.progress, (id, v) => { if (Array.isArray(v)) s.progress[id] = [...new Set(v.filter((n) => Number.isInteger(n) && n >= 0 && n < 500))]; });
   each(raw.notes, (id, v) => { if (str(v, 100000)) s.notes[id] = str(v, 100000); });
   each(raw.custom, (id, v) => { const c = id.startsWith('u-') && cleanCustom(v, id); if (c) s.custom[id] = c; });
+  each(raw.owned, (id, v) => {
+    if (isObj(v)) s.owned[id] = { place: str(v.place, 80).trim(), copy: str(v.copy, 200).trim(), why: str(v.why, 400).trim(), updatedAt: Number(v.updatedAt) || 0 };
+  });
   const t = isObj(raw.settings) ? raw.settings : {};
   const pick = (k, allowed) => { if (allowed.includes(t[k])) s.settings[k] = t[k]; };
   pick('fontSize', ['small', 'normal', 'large']);
@@ -85,6 +88,16 @@ export function setNote(id, text) {
   save();
 }
 
+// 手邊有的書：放在哪、哪個版本、為什麼留著。只存在這台裝置，公開的書目不含這些
+export const ownedIds = () => Object.keys(state.owned);
+export const ownedOf = (id) => (Object.hasOwn(state.owned, id) ? state.owned[id] : null);
+export function disown(id) {
+  const before = state.owned[id];
+  delete state.owned[id];
+  save();
+  return () => { if (before) state.owned[id] = before; save(); };
+}
+
 export const customBooks = () => Object.values(state.custom);
 export const customBook = (id) => (Object.hasOwn(state.custom, id) ? state.custom[id] : null);
 export function addCustom(fields) {
@@ -120,7 +133,7 @@ export const exportText = () => JSON.stringify({ app: 'duqian', ...state }, null
 export function importText(text) {
   let raw;
   try { raw = JSON.parse(String(text).trim()); } catch { throw new Error('這不是有效的 JSON，請確認有完整複製。'); }
-  if (!isObj(raw) || raw.version !== 1 || !['lists', 'progress', 'notes', 'custom'].some((k) => isObj(raw[k])))
+  if (!isObj(raw) || raw.version !== 1 || !['lists', 'progress', 'notes', 'custom', 'owned'].some((k) => isObj(raw[k])))
     throw new Error('這不是讀前匯出的資料（缺少 version 或書單欄位）。');
   const inc = clean(raw);
   for (const [id, v] of Object.entries(inc.custom)) {
@@ -128,6 +141,7 @@ export function importText(text) {
     else if (!state.custom[id].outline) state.custom[id].outline = v.outline;
   }
   for (const [id, v] of Object.entries(inc.lists)) if (!state.lists[id] || v.updatedAt > state.lists[id].updatedAt) state.lists[id] = v;
+  for (const [id, v] of Object.entries(inc.owned)) if (!state.owned[id] || v.updatedAt > state.owned[id].updatedAt) state.owned[id] = v;
   for (const [id, v] of Object.entries(inc.progress)) state.progress[id] = [...new Set([...readChapters(id), ...v])];
   for (const [id, v] of Object.entries(inc.notes)) {
     const old = state.notes[id];
@@ -136,5 +150,5 @@ export function importText(text) {
   }
   state.settings.favorites = [...new Set([...state.settings.favorites, ...inc.settings.favorites])];
   save();
-  return { books: Object.keys(inc.lists).length, notes: Object.keys(inc.notes).length, custom: Object.keys(inc.custom).length };
+  return { books: Object.keys(inc.lists).length, notes: Object.keys(inc.notes).length, custom: Object.keys(inc.custom).length, owned: Object.keys(inc.owned).length };
 }

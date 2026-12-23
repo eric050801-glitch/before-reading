@@ -1,6 +1,6 @@
 import { catalog, category, loadBook, loadLibraries, loadLists, normalize, parsePasted } from '../data.js';
 import * as store from '../store.js';
-import { esc, httpsUrl, cover, spine, stamp, toast, copyOrShow, libraryButton, libraryQuery, libSection, freeTextButton, sortLibraries, bandColor, yearText, DIFFICULTY } from '../ui.js';
+import { esc, httpsUrl, cover, spine, stamp, toast, copyOrShow, libraryButton, libraryQuery, libSection, freeTextButton, sortLibraries, clothStyle, yearText, DIFFICULTY } from '../ui.js';
 
 const lastTab = new Map();
 const openChapters = new Map();
@@ -63,7 +63,7 @@ function guideTab(b) {
       <button type="button" class="btn" data-act="prompt">複製提示詞</button><div id="prompt-box"></div>${pasteForm()}</div>`;
   }
   const related = (b.related ?? []).map((id) => catalog.byId.get(id)).filter(Boolean);
-  return `${b.oneLiner ? `<p class="oneliner serif">${esc(b.oneLiner)}</p>` : ''}
+  return `${b.oneLiner ? `<p class="oneliner">${esc(b.oneLiner)}</p>` : ''}
     ${block('導讀', paras(b.guide))}${block('理念', paras(b.philosophy))}
     ${block('適合誰', b.forWhom && paras([b.forWhom]))}${block('怎麼讀', b.howToRead && paras([b.howToRead]))}
     ${block('爭議與限制', b.critique && paras([b.critique]))}
@@ -76,8 +76,9 @@ function chaptersTab(b) {
   const status = b.toc?.status;
   const source = status !== 'recalled' && httpsUrl(b.toc?.source);
   const link = source ? `（<a href="${esc(source)}" target="_blank" rel="noopener">查看</a>）` : '';
-  const tocLine = (b.custom ? '這份大綱是你貼上的。' : '') + (status === 'verified' ? `目錄已比對來源${link}`
-    : status === 'partial' ? `部分章名已比對來源，其餘憑背景知識整理${link}`
+  const against = b.toc?.edition ? `原書${esc(b.toc.edition)}` : '來源';
+  const tocLine = (b.custom ? '這份大綱是你貼上的。' : '') + (status === 'verified' ? `目錄已比對${against}${link}`
+    : status === 'partial' ? `部分章名已比對${against}，其餘憑背景知識整理${link}`
       : '目錄憑背景知識整理，章名可能與你借到的版本不同');
   const open = openChapters.get(b.id) ?? new Set();
   let part = '';
@@ -140,22 +141,26 @@ export async function render(el, id, ctx) {
   const tabs = b.outline
     ? [['guide', '導讀'], ['chapters', '章節'], ['points', '重點'], ['borrow', '借閱']]
     : [['guide', '大綱'], ['borrow', '借閱']];
+  const mineCopy = store.ownedOf(b.id);
   const orig = b.originalTitle && b.originalTitle !== b.title ? b.originalTitle : '';
   const who = [b.author, b.authorOriginal && b.authorOriginal !== b.author ? `（${b.authorOriginal}）` : ''].join('');
   const facts = [yearText(b), b.language && `原文${b.language}`, DIFFICULTY[b.difficulty], b.chapters && (b.grouped ? `大綱 ${b.chapters.length} 段` : `${b.chapters.length} ${b.chapterUnit || '章'}`)].filter(Boolean);
 
   el.innerHTML = `<article class="book">
-    <header class="hero" style="--band:${bandColor(b.category)}"><div class="hero-in">
+    <div class="side"><header class="hero" style="${clothStyle(b)}"><div class="hero-in">
       <button type="button" class="back" data-act="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>返回</button>
       <div class="hero-main">${cover(b, 'large')}<div class="hero-text">
         <p class="hero-cat">${esc(category(b.category).name)}</p><h1>${esc(b.title)}</h1>
         ${orig ? `<p class="orig">${esc(orig)}</p>` : ''}${who ? `<p>${esc(who)}</p>` : ''}
         <p class="facts">${facts.map((f) => `<span>${esc(f)}</span>`).join('')}</p></div></div>
-      <div class="actions">${Object.entries(store.STATUSES).map(([k, v]) => `<button type="button" data-status="${k}" aria-pressed="${store.statusOf(b.id) === k}">${v}</button>`).join('')}
-        <button type="button" class="borrow" data-act="borrow">去借這本</button></div>
+      <div class="stamp-slot">${store.statusOf(b.id) === 'done' ? stamp() : ''}</div></div>
+      <div class="plank"></div></header>
+    <div class="desk">
+      <div class="actions"><div class="states" role="group" aria-label="閱讀狀態">${Object.entries(store.STATUSES).map(([k, v]) => `<button type="button" data-status="${k}" aria-pressed="${store.statusOf(b.id) === k}">${v}</button>`).join('')}</div>
+        <button type="button" class="btn borrow" data-act="borrow">去借這本</button></div>
+      ${mineCopy ? `<div class="have"><p><b>手邊有這本</b>${mineCopy.place ? `　${esc(mineCopy.place)}` : ''}</p>${mineCopy.why ? `<p class="why">${esc(mineCopy.why)}</p>` : ''}${mineCopy.copy ? `<p>${esc(mineCopy.copy)}</p>` : ''}</div>` : ''}
       <div class="records" hidden><h2>上榜紀錄</h2><ul></ul></div>
-      <div class="stamp-slot">${store.statusOf(b.id) === 'done' ? stamp() : ''}</div>
-    </div></header>
+    </div></div>
     <div class="content">
       <div class="tabs" role="tablist" aria-label="內容">${tabs.map(([k, v]) => `<button type="button" role="tab" id="tab-${k}" data-tab="${k}" aria-controls="panel-${k}">${v}</button>`).join('')}</div>
       ${tabs.map(([k]) => `<div class="panel" role="tabpanel" id="panel-${k}" aria-labelledby="tab-${k}" tabindex="0" hidden></div>`).join('')}

@@ -14,26 +14,33 @@ function hash(s) {
   return h >>> 0;
 }
 
-const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-const toHex = (c) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
-const mix = (hex, target, t) => toHex(rgb(hex).map((v, i) => v + (rgb(target)[i] - v) * t));
-const lum = (hex) => rgb(hex).map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-  .reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
-const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+// 布面顏色。每本書一個，書脊、書封、書籍頁共用
+const CLOTH = ['#2E4A66', '#9C4A38', '#DCD2BC', '#35564A', '#CF9F45', '#8E5A66', '#9DBBAE', '#33393D', '#E0A387', '#4B4770', '#7C97A6', '#7A5B43', '#C3CBC4'];
+const DARK_INK = new Set(['#DCD2BC', '#CF9F45', '#9DBBAE', '#E0A387', '#7C97A6', '#C3CBC4']);
+const KINDS = ['foil', 'label', 'quarter', 'foil', 'band'];
+const FACES = ['serif', 'kai', 'serif', 'sans', 'kai'];
 
-// 大面積色塊上有小字，加深到白字對比足夠為止
-export function bandColor(catId) {
-  let c = category(catId).color;
-  while (contrast(c, '#FFFFFF') < 5.6) c = mix(c, '#000000', 0.06);
-  return c;
+// 照書架順序配色，避開前三本用過的，同一排才不會撞色
+let clothes = new Map();
+let clothesFor = null;
+function clothOf(b) {
+  if (clothesFor !== catalog.books) {
+    clothes = new Map();
+    clothesFor = catalog.books;
+    const recent = [];
+    for (const x of catalog.books) {
+      let i = hash(x.id) % CLOTH.length;
+      while (recent.includes(i)) i = (i + 5) % CLOTH.length;
+      recent.push(i);
+      if (recent.length > 3) recent.shift();
+      clothes.set(x.id, CLOTH[i]);
+    }
+  }
+  return clothes.get(b.id) ?? CLOTH[hash(b.id) % CLOTH.length];
 }
 
-export function bookColors(b) {
-  const base = category(b.category).color;
-  const [target, t] = [['#000000', 0.26], ['#000000', 0.12], ['#000000', 0], ['#FFFFFF', 0.11]][hash(b.id) % 4];
-  const bg = mix(base, target, t);
-  return { bg, ink: contrast(bg, '#FFFFFF') >= 3.4 ? '#FFFFFF' : '#15191C' };
-}
+export const clothStyle = (b) => { const c = clothOf(b); return `--cloth:${c};--foil:${DARK_INK.has(c) ? '#22282A' : '#F6ECD2'}`; };
+const bindingOf = (b) => { const h = hash(b.id); return `k-${KINDS[(h >>> 4) % KINDS.length]} f-${FACES[(h >>> 9) % FACES.length]}`; };
 
 const CJK = /[\u2E80-\u9FFF\uF900-\uFAFF\uFF00-\uFF60]/;
 const widthOf = (s) => [...s].reduce((n, c) => n + (CJK.test(c) ? 1 : /[A-Z0-9mw]/.test(c) ? 0.68 : /[\s.,'il]/.test(c) ? 0.32 : 0.54), 0);
@@ -66,20 +73,19 @@ function shortTitle(title) {
 
 export function spine(b) {
   const h = hash(b.id);
-  const { bg, ink } = bookColors(b);
   const title = shortTitle(b.title);
   const cols = columns(title);
   const len = Math.max(...cols.map(widthOf));
-  const height = Math.min(230, Math.max(190 + (h % 5) * 10, Math.ceil(len * 19) + 72));
-  const width = Math.min(68, Math.max(cols.length > 1 ? 52 : 46, 46 + Math.round(widthOf(title) * 1.4) + (h >>> 8) % 9));
-  const size = Math.max(13, Math.min(cols.length > 1 ? 18 : 21, Math.floor((height - 72) / (len * 1.04)), Math.floor((width - 8) / (cols.length * 1.18))));
+  const height = Math.min(232, Math.max(178 + (h % 6) * 9, Math.ceil(len * 18) + 78));
+  const width = Math.min(66, Math.max(cols.length > 1 ? 52 : 40, 40 + Math.round(widthOf(title) * 1.5) + (h >>> 8) % 9));
+  const size = Math.max(13, Math.min(cols.length > 1 ? 17 : 20, Math.floor((height - 78) / (len * 1.08)), Math.floor((width - 12) / (cols.length * 1.2))));
   const upright = /^\d{1,4}$/.test(title) ? ' upright' : '';
   const status = store.statusOf(b.id);
   const cls = b.classNo ?? catalog.byId.get(b.id)?.classNo;
-  return `<a class="spine rule-${(h >>> 4) % 3}${status ? ` marked is-${status}` : ''}" href="#book-${esc(b.id)}" style="--bg:${bg};--ink:${ink};width:${width}px;height:${height}px"
+  return `<a class="spine ${bindingOf(b)}${status ? ` marked is-${status}` : ''}" href="#book-${esc(b.id)}" style="${clothStyle(b)};width:${width}px;height:${height}px"
     aria-label="${esc(b.title)}，${esc(b.author)}${status ? `，${store.STATUSES[status]}` : ''}" title="${esc(b.title)}">
     <span class="spine-title${upright}" style="font-size:${size}px">${cols.map((c) => `<span>${esc(c)}</span>`).join('')}</span>
-    <span class="label" aria-hidden="true">${cls ? `<b>${esc(cls)}</b>` : ''}<i>${esc(category(b.category).mark ?? category(b.category).name[0])}</i></span></a>`;
+    <span class="spine-no" aria-hidden="true">${esc(cls ?? '')}</span></a>`;
 }
 
 // 字型載入後實際寬度可能和估算不同，量一次再縮
@@ -90,24 +96,21 @@ export function fitSpines(root = document) {
   }
 }
 
+// 小書封只當色塊認書，書名就在旁邊，不重複塞字
 export function cover(b, kind = 'small') {
-  const { bg, ink } = bookColors(b);
-  const vars = `style="--bg:${bg};--ink:${ink}" aria-hidden="true"`;
-  if (kind === 'small') {
-    const head = String(b.title).split(/[\s：:，,、(（]/)[0];
-    const mini = [...head].length <= 4 ? head : [...head].slice(0, 2).join('');
-    return `<span class="cover cover-small" ${vars}><span>${esc(mini)}</span></span>`;
-  }
-  return `<span class="cover cover-large" ${vars}><span class="cover-label"><span class="cover-title">${columns(shortTitle(b.title)).map((c) => `<span>${esc(c)}</span>`).join('')}</span></span></span>`;
+  const title = kind === 'large' ? `<span class="cover-title">${columns(shortTitle(b.title)).map((c) => `<span>${esc(c)}</span>`).join('')}</span>` : '';
+  return `<span class="cover cover-${kind} ${bindingOf(b)}" style="${clothStyle(b)}" aria-hidden="true">${title}</span>`;
 }
+
+export const closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
 export const stamp = () => '<span class="stamp">讀完</span>';
 
-export function bookRow(b, extra = '') {
-  const meta = [b.author, yearText(b), DIFFICULTY[b.difficulty]].filter(Boolean).map(esc).join('　');
+export function bookRow(b, extra = '', foot = '') {
+  const meta = [b.author, yearText(b), DIFFICULTY[b.difficulty]].filter(Boolean).map((t) => `<span>${esc(t)}</span>`).join('　');
   return `<li class="row"><a href="#book-${esc(b.id)}">${cover(b)}<span class="row-text">
     <span class="row-title serif">${esc(b.title)}</span><span class="meta">${meta}</span>
-    ${b.oneLiner ? `<span class="row-line">${esc(b.oneLiner)}</span>` : ''}</span></a>
+    ${b.oneLiner ? `<span class="row-line">${esc(b.oneLiner)}</span>` : ''}${foot}</span></a>
     ${!extra && store.statusOf(b.id) === 'done' ? stamp() : ''}${extra}</li>`;
 }
 

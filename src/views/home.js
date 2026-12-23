@@ -1,6 +1,11 @@
 import { catalog, category } from '../data.js';
 import * as store from '../store.js';
-import { esc, spine, cover, bookRow, bandColor } from '../ui.js';
+import { esc, spine, cover, bookRow } from '../ui.js';
+
+const VIEW_ICONS = {
+  spine: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM10.5 7h4v13h-4zM16 5h3.5v15H16z"/></svg>',
+  list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>',
+};
 
 let selected = '';
 
@@ -45,14 +50,14 @@ export function render(el, _id, ctx) {
   el.innerHTML = `
     <header class="masthead wrap"><div><h1>讀前</h1><p>先讀大綱，再決定要不要借</p></div>
       <div class="segment" role="group" aria-label="顯示方式">${[['spine', '書脊'], ['list', '清單']]
-    .map(([v, t]) => `<button type="button" data-view="${v}" aria-pressed="${v === view}">${t}</button>`).join('')}</div></header>
-    ${pick ? `<a class="today" href="#book-${esc(pick.id)}" style="--band:${bandColor(pick.category)}"><span class="wrap today-in">
+    .map(([v, t]) => `<button type="button" data-view="${v}" aria-pressed="${v === view}" aria-label="${t}" title="${t}">${VIEW_ICONS[v]}</button>`).join('')}</div></header>
+    ${pick ? `<a class="today" href="#book-${esc(pick.id)}"><span class="wrap today-in">
       ${cover(pick, 'large')}<span class="today-text"><span class="today-kicker">今日一本</span><span class="today-title serif">${esc(pick.title)}</span>
-      <span class="today-author">${esc(pick.author)}</span><span class="today-line">${esc(pick.oneLiner)}</span></span></span></a>` : ''}
+      <span class="today-author">${esc(pick.author)}</span><span class="today-line">${esc(pick.oneLiner)}</span></span></span><span class="plank"></span></a>` : ''}
     <div class="wrap"><a class="to-lists" href="#lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>
       <span><b class="serif">榜單</b><small>從各大書單與獎項挑書</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
     <div class="chips wrap" data-scroll="chips" role="group" aria-label="分類">${[{ id: '', name: '全部' }, ...stocked]
-    .map((c) => `<button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === selected}">${c.color ? `<i style="background:${esc(c.color)}"></i>` : ''}${esc(c.name)}</button>`).join('')}</div>
+    .map((c) => `<button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === selected}">${esc(c.name)}</button>`).join('')}</div>
     <div id="books"></div>`;
 
   const box = el.querySelector('#books');

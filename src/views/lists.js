@@ -16,9 +16,9 @@ function index(lists) {
     <p class="note">各大書單與獎項。點進去看怎麼選出來的，以及哪些書在書架上可以直接讀大綱。</p>
     ${Object.entries(KINDS).map(([kind, label]) => {
     const group = lists.filter((l) => l.kind === kind);
-    return group.length ? `<section class="group"><h2>${label}</h2>${group.map((l) => `<a class="list-link" href="#list-${esc(l.id)}">
+    return group.length ? `<section class="group"><h2>${label}</h2><div class="card">${group.map((l) => `<a class="list-link" href="#list-${esc(l.id)}">
       <span class="row-text"><span class="row-title serif">${esc(l.name)}</span><span class="meta">${esc(l.publisher)}　${esc(when(l))}</span></span>
-      <span class="meta count"><b>${shelfCount(l)}</b>本在書架上</span></a>`).join('')}</section>` : '';
+      <span class="meta count"><b>${shelfCount(l)}</b>本在書架上</span></a>`).join('')}</div></section>` : '';
   }).join('')}`;
 }
 
