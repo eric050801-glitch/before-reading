@@ -1,11 +1,1188 @@
 [
- {"id":"nobel-economics","name":"諾貝爾經濟學獎得主的書","publisher":"瑞典皇家科學院頒獎","year":null,"kind":"award","ranked":false,"complete":false,"about":"獎頒給得主的研究成果，並非頒給書。這裡列出書架上由得主撰寫或合著的書，年份是得獎年。","source":"https://www.nobelprize.org/prizes/lists/all-prizes-in-economic-sciences/","sourceName":"諾貝爾獎官網","items":[
-  {"year":1974,"title":"通往奴役之路","author":"海耶克","id":"road-to-serfdom"},
-  {"year":1998,"title":"經濟發展與自由","author":"沈恩","id":"development-as-freedom"},
-  {"year":2001,"title":"動物本能","author":"艾克羅夫、席勒","id":"animal-spirits"},
-  {"year":2002,"title":"快思慢想","author":"康納曼","id":"thinking-fast-slow"},
-  {"year":2013,"title":"非理性繁榮","author":"席勒","id":"irrational-exuberance"},
-  {"year":2017,"title":"不當行為","author":"塞勒","id":"misbehaving"},
-  {"year":2019,"title":"窮人的經濟學","author":"班納吉、杜芙若","id":"poor-economics"},
-  {"year":2024,"title":"國家為什麼會失敗","author":"艾塞默魯、羅賓森","id":"why-nations-fail"}]}
+  {
+    "id": "nobel-economics",
+    "name": "諾貝爾經濟學獎得主的書",
+    "publisher": "瑞典皇家科學院頒獎",
+    "year": null,
+    "kind": "award",
+    "ranked": false,
+    "complete": false,
+    "about": "獎由瑞典皇家科學院評選，頒給得主的研究成果，並非頒給書，得主多為歐美經濟學者。這裡列出書架上由得主撰寫或合著的書，年份是得獎年。",
+    "source": "https://www.nobelprize.org/prizes/lists/all-prizes-in-economic-sciences/",
+    "sourceName": "諾貝爾獎官網",
+    "items": [
+      {
+        "year": 1974,
+        "title": "通往奴役之路",
+        "author": "海耶克",
+        "id": "road-to-serfdom"
+      },
+      {
+        "year": 1998,
+        "title": "經濟發展與自由",
+        "author": "阿馬蒂亞．沈恩",
+        "id": "development-as-freedom"
+      },
+      {
+        "year": 2001,
+        "title": "動物本能",
+        "author": "喬治．艾克羅夫、羅伯．席勒",
+        "id": "animal-spirits"
+      },
+      {
+        "year": 2002,
+        "title": "快思慢想",
+        "author": "丹尼爾．康納曼",
+        "id": "thinking-fast-slow"
+      },
+      {
+        "year": 2002,
+        "title": "雜訊",
+        "author": "丹尼爾．康納曼、奧利維．席波尼、凱斯．桑思坦",
+        "id": "noise"
+      },
+      {
+        "year": 2013,
+        "title": "非理性繁榮",
+        "author": "羅伯．席勒",
+        "id": "irrational-exuberance"
+      },
+      {
+        "year": 2017,
+        "title": "不當行為",
+        "author": "理查．塞勒",
+        "id": "misbehaving"
+      },
+      {
+        "year": 2017,
+        "title": "推力",
+        "author": "理查．塞勒、凱斯．桑思坦",
+        "id": "nudge"
+      },
+      {
+        "year": 2019,
+        "title": "窮人的經濟學",
+        "author": "阿比吉特．班納吉、艾絲特．杜芙若",
+        "id": "poor-economics"
+      },
+      {
+        "year": 2024,
+        "title": "國家為什麼會失敗",
+        "author": "戴倫．艾塞默魯、詹姆斯．羅賓森",
+        "id": "why-nations-fail"
+      }
+    ]
+  },
+  {
+    "id": "nyt-21st-century",
+    "name": "紐約時報 21 世紀百大好書",
+    "publisher": "《紐約時報》書評版",
+    "year": 2024,
+    "kind": "ranking",
+    "ranked": true,
+    "complete": false,
+    "about": "由 503 位小說家、非虛構作家、詩人與評論家票選，每人列出 2000 年以後在美國出版的十本好書，書評版編輯也參與。範圍以能在美國讀到的英文書與英譯本為主，英語世界作品占多數。這裡只列前十名與書架上的書。",
+    "source": "https://www.curateapp.io/list/5209/nyts-100-best-books-of-the-21st-century",
+    "sourceName": "Curate 轉載的紐約時報榜單（非官網；第 84 名另與西北大學英文系的轉載名單核對）",
+    "items": [
+      {
+        "rank": 1,
+        "title": "那不勒斯故事",
+        "original": "My Brilliant Friend",
+        "author": "艾琳娜．斐蘭德",
+        "id": "my-brilliant-friend"
+      },
+      {
+        "rank": 2,
+        "title": "The Warmth of Other Suns",
+        "author": "伊莎貝爾．威爾克森"
+      },
+      {
+        "rank": 3,
+        "title": "狼廳",
+        "original": "Wolf Hall",
+        "author": "希拉蕊．曼特爾"
+      },
+      {
+        "rank": 4,
+        "title": "The Known World",
+        "author": "Edward P. Jones"
+      },
+      {
+        "rank": 5,
+        "title": "修正",
+        "original": "The Corrections",
+        "author": "強納森．法蘭岑"
+      },
+      {
+        "rank": 6,
+        "title": "2666",
+        "author": "羅貝托．博拉紐"
+      },
+      {
+        "rank": 7,
+        "title": "地下鐵道",
+        "original": "The Underground Railroad",
+        "author": "科爾森．懷特黑德"
+      },
+      {
+        "rank": 8,
+        "title": "奧斯特利茨",
+        "original": "Austerlitz",
+        "author": "澤巴爾德"
+      },
+      {
+        "rank": 9,
+        "title": "別讓我走",
+        "original": "Never Let Me Go",
+        "author": "石黑一雄",
+        "id": "never-let-me-go"
+      },
+      {
+        "rank": 10,
+        "title": "遺愛基列",
+        "original": "Gilead",
+        "author": "瑪莉蓮．羅賓遜"
+      },
+      {
+        "rank": 84,
+        "title": "萬病之王",
+        "author": "辛達塔．穆克吉",
+        "id": "emperor-of-all-maladies"
+      }
+    ]
+  },
+  {
+    "id": "modern-library-novels",
+    "name": "現代圖書館 20 世紀百大英文小說",
+    "publisher": "美國 Modern Library 編輯委員會",
+    "year": 1998,
+    "kind": "ranking",
+    "ranked": true,
+    "complete": false,
+    "about": "出版社旗下編輯委員會的十位成員票選 20 世紀英文小說。母公司是藍燈書屋，公布名單也有推廣自家書系的目的；只收英文作品，作者以英美男性居多。這裡列前十名與書架上查得到名次的書。",
+    "source": "https://en.wikipedia.org/wiki/Modern_Library%27s_100_Best_Novels",
+    "sourceName": "維基百科（第 13 名另見出版社 Modern Library 頁面的搜尋摘要）",
+    "items": [
+      {
+        "rank": 1,
+        "title": "尤利西斯",
+        "original": "Ulysses",
+        "author": "詹姆斯．喬伊斯",
+        "id": "ulysses"
+      },
+      {
+        "rank": 2,
+        "title": "大亨小傳",
+        "original": "The Great Gatsby",
+        "author": "史考特．費茲傑羅",
+        "id": "great-gatsby"
+      },
+      {
+        "rank": 3,
+        "title": "一位年輕藝術家的畫像",
+        "original": "A Portrait of the Artist as a Young Man",
+        "author": "詹姆斯．喬伊斯"
+      },
+      {
+        "rank": 4,
+        "title": "蘿莉塔",
+        "original": "Lolita",
+        "author": "納博科夫"
+      },
+      {
+        "rank": 5,
+        "title": "美麗新世界",
+        "original": "Brave New World",
+        "author": "阿道斯．赫胥黎",
+        "id": "brave-new-world"
+      },
+      {
+        "rank": 6,
+        "title": "聲音與憤怒",
+        "original": "The Sound and the Fury",
+        "author": "福克納"
+      },
+      {
+        "rank": 7,
+        "title": "第二十二條軍規",
+        "original": "Catch-22",
+        "author": "約瑟夫．海勒"
+      },
+      {
+        "rank": 8,
+        "title": "正午的黑暗",
+        "original": "Darkness at Noon",
+        "author": "亞瑟．柯斯勒"
+      },
+      {
+        "rank": 9,
+        "title": "兒子與情人",
+        "original": "Sons and Lovers",
+        "author": "D. H. 勞倫斯"
+      },
+      {
+        "rank": 10,
+        "title": "憤怒的葡萄",
+        "original": "The Grapes of Wrath",
+        "author": "史坦貝克"
+      },
+      {
+        "rank": 13,
+        "title": "一九八四",
+        "original": "Nineteen Eighty-Four",
+        "author": "喬治．歐威爾",
+        "id": "nineteen-eighty-four"
+      }
+    ]
+  },
+  {
+    "id": "modern-library-nonfiction",
+    "name": "現代圖書館百大非虛構",
+    "publisher": "美國 Modern Library 編輯委員會",
+    "year": 1998,
+    "kind": "ranking",
+    "ranked": true,
+    "complete": false,
+    "about": "由出版社的編輯委員會選出 1900 年以後的百大非虛構作品，回憶錄、教科書、論戰文字與散文集都算。以英文著作為主，視角偏美國。這裡列前十名與書架上查得到名次的書。",
+    "source": "https://en.wikipedia.org/wiki/Modern_Library_100_Best_Nonfiction",
+    "sourceName": "維基百科（第 69 名另見 LibraryThing 與 Salon 轉載的搜尋摘要）",
+    "items": [
+      {
+        "rank": 1,
+        "title": "The Education of Henry Adams",
+        "author": "亨利．亞當斯"
+      },
+      {
+        "rank": 2,
+        "title": "宗教經驗之種種",
+        "original": "The Varieties of Religious Experience",
+        "author": "威廉．詹姆斯"
+      },
+      {
+        "rank": 3,
+        "title": "Up from Slavery",
+        "author": "Booker T. Washington"
+      },
+      {
+        "rank": 4,
+        "title": "自己的房間",
+        "original": "A Room of One's Own",
+        "author": "維吉尼亞．吳爾芙"
+      },
+      {
+        "rank": 5,
+        "title": "寂靜的春天",
+        "original": "Silent Spring",
+        "author": "瑞秋．卡森",
+        "id": "silent-spring"
+      },
+      {
+        "rank": 6,
+        "title": "Selected Essays, 1917–1932",
+        "author": "T. S. 艾略特"
+      },
+      {
+        "rank": 7,
+        "title": "雙螺旋",
+        "original": "The Double Helix",
+        "author": "詹姆斯．華生"
+      },
+      {
+        "rank": 8,
+        "title": "說吧，記憶",
+        "original": "Speak, Memory",
+        "author": "納博科夫"
+      },
+      {
+        "rank": 9,
+        "title": "The American Language",
+        "author": "H. L. Mencken"
+      },
+      {
+        "rank": 10,
+        "title": "就業、利息和貨幣的一般理論",
+        "original": "The General Theory of Employment, Interest and Money",
+        "author": "凱因斯",
+        "id": "general-theory"
+      },
+      {
+        "rank": 69,
+        "title": "科學革命的結構",
+        "original": "The Structure of Scientific Revolutions",
+        "author": "湯瑪斯．孔恩",
+        "id": "structure-of-scientific-revolutions"
+      }
+    ]
+  },
+  {
+    "id": "le-monde-100",
+    "name": "世界報 20 世紀百大書",
+    "publisher": "法國《世界報》與 Fnac 書店",
+    "year": 1999,
+    "kind": "ranking",
+    "ranked": true,
+    "complete": false,
+    "about": "先由書店與記者列出 200 本候選書，再由約 1 萬 7 千名法國讀者回答哪些書留在記憶裡。反映的是法國讀者的情感記憶，法語作品比例高，也收漫畫、推理與奇幻。這裡列前十名與書架上的書。",
+    "source": "https://en.wikipedia.org/wiki/Le_Monde%27s_100_Books_of_the_Century",
+    "sourceName": "維基百科",
+    "items": [
+      {
+        "rank": 1,
+        "title": "異鄉人",
+        "original": "The Stranger",
+        "author": "卡繆",
+        "id": "the-stranger"
+      },
+      {
+        "rank": 2,
+        "title": "追憶似水年華",
+        "original": "In Search of Lost Time",
+        "author": "普魯斯特"
+      },
+      {
+        "rank": 3,
+        "title": "審判",
+        "original": "The Trial",
+        "author": "法蘭茲．卡夫卡",
+        "id": "the-trial"
+      },
+      {
+        "rank": 4,
+        "title": "小王子",
+        "original": "The Little Prince",
+        "author": "聖修伯里",
+        "id": "little-prince"
+      },
+      {
+        "rank": 5,
+        "title": "人的境遇",
+        "original": "Man's Fate",
+        "author": "馬爾羅"
+      },
+      {
+        "rank": 6,
+        "title": "茫茫黑夜漫遊",
+        "original": "Journey to the End of the Night",
+        "author": "賽林"
+      },
+      {
+        "rank": 7,
+        "title": "憤怒的葡萄",
+        "original": "The Grapes of Wrath",
+        "author": "史坦貝克"
+      },
+      {
+        "rank": 8,
+        "title": "戰地鐘聲",
+        "original": "For Whom the Bell Tolls",
+        "author": "海明威"
+      },
+      {
+        "rank": 9,
+        "title": "Le Grand Meaulnes",
+        "author": "Alain-Fournier"
+      },
+      {
+        "rank": 10,
+        "title": "泡沫人生",
+        "original": "Froth on the Daydream",
+        "author": "鮑希斯．維昂"
+      },
+      {
+        "rank": 21,
+        "title": "美麗新世界",
+        "original": "Brave New World",
+        "author": "阿道斯．赫胥黎",
+        "id": "brave-new-world"
+      },
+      {
+        "rank": 22,
+        "title": "一九八四",
+        "original": "Nineteen Eighty-Four",
+        "author": "喬治．歐威爾",
+        "id": "nineteen-eighty-four"
+      },
+      {
+        "rank": 28,
+        "title": "尤利西斯",
+        "original": "Ulysses",
+        "author": "詹姆斯．喬伊斯",
+        "id": "ulysses"
+      },
+      {
+        "rank": 33,
+        "title": "百年孤寂",
+        "original": "One Hundred Years of Solitude",
+        "author": "加布列．賈西亞．馬奎斯",
+        "id": "one-hundred-years-of-solitude"
+      },
+      {
+        "rank": 46,
+        "title": "大亨小傳",
+        "original": "The Great Gatsby",
+        "author": "史考特．費茲傑羅",
+        "id": "great-gatsby"
+      },
+      {
+        "rank": 93,
+        "title": "極權主義的起源",
+        "original": "The Origins of Totalitarianism",
+        "author": "漢娜．鄂蘭",
+        "id": "origins-of-totalitarianism"
+      }
+    ]
+  },
+  {
+    "id": "bokklubben-world-library",
+    "name": "挪威讀書會世界文學百大",
+    "publisher": "挪威讀書會（De norske Bokklubbene）",
+    "year": 2002,
+    "kind": "ranking",
+    "ranked": false,
+    "complete": false,
+    "about": "邀請 54 國的 100 位作家各列十本書，彙整成百大。榜單不分名次，只有《唐吉訶德》另獲「史上最佳文學作品」的稱號。涵蓋古今各地文學，但歐洲作品與男性作者仍占多數。這裡只列書架上的書。",
+    "source": "https://en.wikipedia.org/wiki/Bokklubben_World_Library",
+    "sourceName": "維基百科",
+    "items": [
+      {
+        "title": "百年孤寂",
+        "original": "One Hundred Years of Solitude",
+        "author": "加布列．賈西亞．馬奎斯",
+        "id": "one-hundred-years-of-solitude"
+      },
+      {
+        "title": "傲慢與偏見",
+        "original": "Pride and Prejudice",
+        "author": "珍．奧斯汀",
+        "id": "pride-and-prejudice"
+      },
+      {
+        "title": "異鄉人",
+        "original": "The Stranger",
+        "author": "卡繆",
+        "id": "the-stranger"
+      },
+      {
+        "title": "罪與罰",
+        "original": "Crime and Punishment",
+        "author": "杜斯妥也夫斯基",
+        "id": "crime-and-punishment"
+      },
+      {
+        "title": "尤利西斯",
+        "original": "Ulysses",
+        "author": "詹姆斯．喬伊斯",
+        "id": "ulysses"
+      },
+      {
+        "title": "審判",
+        "original": "The Trial",
+        "author": "法蘭茲．卡夫卡",
+        "id": "the-trial"
+      },
+      {
+        "title": "一九八四",
+        "original": "Nineteen Eighty-Four",
+        "author": "喬治．歐威爾",
+        "id": "nineteen-eighty-four"
+      },
+      {
+        "title": "源氏物語",
+        "original": "The Tale of Genji",
+        "author": "紫式部",
+        "id": "tale-of-genji"
+      }
+    ]
+  },
+  {
+    "id": "yazhou-zhoukan-100",
+    "name": "亞洲週刊 20 世紀中文小說一百強",
+    "publisher": "香港《亞洲週刊》",
+    "year": 1999,
+    "kind": "ranking",
+    "ranked": true,
+    "complete": false,
+    "about": "編輯部先列出 500 多本參考書目，再由兩岸三地、星馬與北美的十四位作家、學者投票。「小說」包含短篇集與中篇，前段多為 1920 到 1940 年代作品，武俠與通俗小說也在列。這裡列前十名與書架上的書。",
+    "source": "https://zh.wikipedia.org/wiki/20%E4%B8%96%E7%BA%AA%E4%B8%AD%E6%96%87%E5%B0%8F%E8%AF%B4100%E5%BC%BA",
+    "sourceName": "維基百科中文版",
+    "items": [
+      {
+        "rank": 1,
+        "title": "吶喊",
+        "author": "魯迅",
+        "id": "call-to-arms"
+      },
+      {
+        "rank": 2,
+        "title": "邊城",
+        "author": "沈從文",
+        "id": "border-town"
+      },
+      {
+        "rank": 3,
+        "title": "駱駝祥子",
+        "author": "老舍"
+      },
+      {
+        "rank": 4,
+        "title": "傳奇",
+        "author": "張愛玲"
+      },
+      {
+        "rank": 5,
+        "title": "圍城",
+        "author": "錢鍾書"
+      },
+      {
+        "rank": 6,
+        "title": "子夜",
+        "author": "茅盾"
+      },
+      {
+        "rank": 7,
+        "title": "臺北人",
+        "author": "白先勇",
+        "id": "taipei-people"
+      },
+      {
+        "rank": 8,
+        "title": "家",
+        "author": "巴金"
+      },
+      {
+        "rank": 9,
+        "title": "呼蘭河傳",
+        "author": "蕭紅"
+      },
+      {
+        "rank": 10,
+        "title": "老殘遊記",
+        "author": "劉鶚"
+      },
+      {
+        "rank": 96,
+        "title": "活著",
+        "author": "余華",
+        "id": "to-live"
+      }
+    ]
+  },
+  {
+    "id": "bbc-british-novels",
+    "name": "BBC 百大英國小說",
+    "publisher": "BBC Culture",
+    "year": 2015,
+    "kind": "ranking",
+    "ranked": true,
+    "complete": false,
+    "about": "BBC Culture 撰稿人邀請英國以外的八十多位書評人與學者，各選十本英國小說，依名次給分加總。呈現的是外國評論界眼中的英國文學，偏重經典與嚴肅小說。這裡列前十名，以及書架上名次查得一致的書。",
+    "source": "https://www.ibrowsebooks.com/bbcbritishnovels.html",
+    "sourceName": "ibrowsebooks 轉載的 BBC Culture 榜單（非官網）",
+    "items": [
+      {
+        "rank": 1,
+        "title": "米德鎮的春天",
+        "original": "Middlemarch",
+        "author": "喬治．艾略特"
+      },
+      {
+        "rank": 2,
+        "title": "燈塔行",
+        "original": "To the Lighthouse",
+        "author": "維吉尼亞．吳爾芙"
+      },
+      {
+        "rank": 3,
+        "title": "戴洛維夫人",
+        "original": "Mrs Dalloway",
+        "author": "維吉尼亞．吳爾芙"
+      },
+      {
+        "rank": 4,
+        "title": "遠大前程",
+        "original": "Great Expectations",
+        "author": "狄更斯"
+      },
+      {
+        "rank": 5,
+        "title": "簡愛",
+        "original": "Jane Eyre",
+        "author": "夏綠蒂．勃朗特"
+      },
+      {
+        "rank": 6,
+        "title": "荒涼山莊",
+        "original": "Bleak House",
+        "author": "狄更斯"
+      },
+      {
+        "rank": 7,
+        "title": "咆哮山莊",
+        "original": "Wuthering Heights",
+        "author": "艾蜜莉．勃朗特"
+      },
+      {
+        "rank": 8,
+        "title": "塊肉餘生記",
+        "original": "David Copperfield",
+        "author": "狄更斯"
+      },
+      {
+        "rank": 9,
+        "title": "科學怪人",
+        "original": "Frankenstein",
+        "author": "瑪麗．雪萊"
+      },
+      {
+        "rank": 10,
+        "title": "浮華世界",
+        "original": "Vanity Fair",
+        "author": "薩克萊"
+      },
+      {
+        "rank": 11,
+        "title": "傲慢與偏見",
+        "original": "Pride and Prejudice",
+        "author": "珍．奧斯汀",
+        "id": "pride-and-prejudice"
+      },
+      {
+        "rank": 12,
+        "title": "一九八四",
+        "original": "Nineteen Eighty-Four",
+        "author": "喬治．歐威爾",
+        "id": "nineteen-eighty-four"
+      }
+    ]
+  },
+  {
+    "id": "ft-business-book",
+    "name": "金融時報年度商業書獎",
+    "publisher": "《金融時報》與年度贊助企業",
+    "year": null,
+    "kind": "award",
+    "ranked": false,
+    "complete": true,
+    "about": "2005 年起每年頒給一本最能解讀當代商業議題的英文書，由《金融時報》主持評審。贊助商歷經高盛、麥肯錫等企業。題材偏重企業、科技、金融與全球經濟，這裡逐年列出得獎書。",
+    "asOf": "2026-12-23",
+    "source": "https://en.wikipedia.org/wiki/Financial_Times_Business_Book_of_the_Year_Award",
+    "sourceName": "維基百科",
+    "items": [
+      {
+        "year": 2005,
+        "title": "世界是平的",
+        "original": "The World Is Flat",
+        "author": "湯馬斯．佛里曼"
+      },
+      {
+        "year": 2006,
+        "title": "China Shakes the World",
+        "author": "James Kynge"
+      },
+      {
+        "year": 2007,
+        "title": "The Last Tycoons",
+        "author": "William D. Cohan"
+      },
+      {
+        "year": 2008,
+        "title": "When Markets Collide",
+        "author": "Mohamed El-Erian"
+      },
+      {
+        "year": 2009,
+        "title": "Lords of Finance",
+        "author": "Liaquat Ahamed"
+      },
+      {
+        "year": 2010,
+        "title": "Fault Lines",
+        "author": "Raghuram G. Rajan"
+      },
+      {
+        "year": 2011,
+        "title": "窮人的經濟學",
+        "original": "Poor Economics",
+        "author": "阿比吉特．班納吉、艾絲特．杜芙若",
+        "id": "poor-economics"
+      },
+      {
+        "year": 2012,
+        "title": "Private Empire",
+        "author": "Steve Coll"
+      },
+      {
+        "year": 2013,
+        "title": "The Everything Store",
+        "author": "Brad Stone"
+      },
+      {
+        "year": 2014,
+        "title": "二十一世紀資本論",
+        "original": "Capital in the Twenty-First Century",
+        "author": "托瑪．皮凱提",
+        "id": "capital-21st-century"
+      },
+      {
+        "year": 2015,
+        "title": "Rise of the Robots",
+        "author": "Martin Ford"
+      },
+      {
+        "year": 2016,
+        "title": "The Man Who Knew",
+        "author": "Sebastian Mallaby"
+      },
+      {
+        "year": 2017,
+        "title": "Janesville",
+        "author": "Amy Goldstein"
+      },
+      {
+        "year": 2018,
+        "title": "惡血",
+        "original": "Bad Blood",
+        "author": "約翰．凱瑞魯"
+      },
+      {
+        "year": 2019,
+        "title": "Invisible Women",
+        "author": "Caroline Criado-Perez"
+      },
+      {
+        "year": 2020,
+        "title": "No Filter",
+        "author": "Sarah Frier"
+      },
+      {
+        "year": 2021,
+        "title": "This Is How They Tell Me the World Ends",
+        "author": "Nicole Perlroth"
+      },
+      {
+        "year": 2022,
+        "title": "晶片戰爭",
+        "original": "Chip War",
+        "author": "克里斯．米勒",
+        "id": "chip-war"
+      },
+      {
+        "year": 2023,
+        "title": "Right Kind of Wrong",
+        "author": "Amy Edmondson"
+      },
+      {
+        "year": 2024,
+        "title": "Supremacy",
+        "author": "Parmy Olson"
+      },
+      {
+        "year": 2025,
+        "title": "The Thinking Machine",
+        "author": "Stephen Witt"
+      },
+      {
+        "year": 2026,
+        "title": "The Infinity Machine",
+        "author": "Sebastian Mallaby"
+      }
+    ]
+  },
+  {
+    "id": "gates-books",
+    "name": "比爾．蓋茲推薦過的書",
+    "publisher": "Gates Notes",
+    "year": null,
+    "kind": "recommendation",
+    "ranked": false,
+    "complete": false,
+    "about": "蓋茲在個人網站 Gates Notes 寫書評與季節書單，這裡只收查得到他寫過推薦的書架藏書，年份是書評或書單發表年。選書偏向科普、全球衛生、發展與科技，多半是英文非虛構。",
+    "asOf": "2026-12-23",
+    "source": "https://www.gatesnotes.com/books",
+    "sourceName": "Gates Notes（依搜尋摘要核對）",
+    "items": [
+      {
+        "year": 2012,
+        "title": "人性中的良善天使",
+        "original": "The Better Angels of Our Nature",
+        "author": "史迪芬．平克",
+        "id": "better-angels"
+      },
+      {
+        "year": 2015,
+        "title": "別讓統計數字騙了你",
+        "original": "How to Lie with Statistics",
+        "author": "達瑞爾．赫夫",
+        "id": "how-to-lie-with-statistics"
+      },
+      {
+        "year": 2015,
+        "title": "心態致勝",
+        "original": "Mindset",
+        "author": "卡蘿．杜維克",
+        "id": "mindset"
+      },
+      {
+        "year": 2016,
+        "title": "人類大歷史",
+        "original": "Sapiens",
+        "author": "哈拉瑞",
+        "id": "sapiens"
+      },
+      {
+        "year": 2017,
+        "title": "人類大命運",
+        "original": "Homo Deus",
+        "author": "哈拉瑞",
+        "id": "homo-deus"
+      },
+      {
+        "year": 2018,
+        "title": "真確",
+        "original": "Factfulness",
+        "author": "漢斯．羅斯林、奧拉．羅斯林、安娜．羅朗德",
+        "id": "factfulness"
+      },
+      {
+        "year": 2019,
+        "title": "為什麼要睡覺？",
+        "original": "Why We Sleep",
+        "author": "馬修．沃克",
+        "id": "why-we-sleep"
+      }
+    ]
+  },
+  {
+    "id": "douban-250",
+    "name": "豆瓣讀書 Top 250",
+    "publisher": "豆瓣讀書（中國）",
+    "year": null,
+    "kind": "ranking",
+    "ranked": true,
+    "complete": false,
+    "about": "依豆瓣網友的評分與評價人數由系統計算，名次會隨時變動。使用者以中國大陸讀者為主，中文作品與暢銷翻譯小說占多數，各書版本以簡體版為準；第 5 名收的是《三體》三部曲全集。這裡列前十名與書架上的書。",
+    "asOf": "2026-12-23",
+    "source": "https://book.douban.com/top250",
+    "sourceName": "豆瓣讀書官網",
+    "items": [
+      {
+        "rank": 1,
+        "title": "紅樓夢",
+        "author": "曹雪芹",
+        "id": "dream-of-red-chamber"
+      },
+      {
+        "rank": 2,
+        "title": "活著",
+        "author": "余華",
+        "id": "to-live"
+      },
+      {
+        "rank": 3,
+        "title": "哈利波特",
+        "author": "J. K. 羅琳"
+      },
+      {
+        "rank": 4,
+        "title": "一九八四",
+        "author": "喬治．歐威爾",
+        "id": "nineteen-eighty-four"
+      },
+      {
+        "rank": 5,
+        "title": "三體",
+        "author": "劉慈欣",
+        "id": "three-body"
+      },
+      {
+        "rank": 6,
+        "title": "百年孤寂",
+        "author": "加布列．賈西亞．馬奎斯",
+        "id": "one-hundred-years-of-solitude"
+      },
+      {
+        "rank": 7,
+        "title": "飄",
+        "author": "瑪格麗特．米契爾"
+      },
+      {
+        "rank": 8,
+        "title": "動物農莊",
+        "author": "喬治．歐威爾"
+      },
+      {
+        "rank": 9,
+        "title": "房思琪的初戀樂園",
+        "author": "林奕含"
+      },
+      {
+        "rank": 10,
+        "title": "三國演義",
+        "author": "羅貫中"
+      },
+      {
+        "rank": 14,
+        "title": "吶喊",
+        "author": "魯迅",
+        "id": "call-to-arms"
+      },
+      {
+        "rank": 16,
+        "title": "小王子",
+        "author": "聖修伯里",
+        "id": "little-prince"
+      },
+      {
+        "rank": 31,
+        "title": "異鄉人",
+        "author": "卡繆",
+        "id": "the-stranger"
+      },
+      {
+        "rank": 33,
+        "title": "鄉土中國",
+        "author": "費孝通",
+        "id": "from-the-soil"
+      },
+      {
+        "rank": 34,
+        "title": "人類大歷史",
+        "author": "哈拉瑞",
+        "id": "sapiens"
+      },
+      {
+        "rank": 47,
+        "title": "萬曆十五年",
+        "author": "黃仁宇",
+        "id": "1587"
+      },
+      {
+        "rank": 48,
+        "title": "藝術的故事",
+        "author": "貢布里希",
+        "id": "story-of-art"
+      },
+      {
+        "rank": 75,
+        "title": "傲慢與偏見",
+        "author": "珍．奧斯汀",
+        "id": "pride-and-prejudice"
+      },
+      {
+        "rank": 76,
+        "title": "史記",
+        "author": "司馬遷",
+        "id": "shiji"
+      },
+      {
+        "rank": 77,
+        "title": "臺北人",
+        "author": "白先勇",
+        "id": "taipei-people"
+      },
+      {
+        "rank": 82,
+        "title": "美麗新世界",
+        "author": "阿道斯．赫胥黎",
+        "id": "brave-new-world"
+      },
+      {
+        "rank": 98,
+        "title": "凝視死亡",
+        "author": "葛文德",
+        "id": "being-mortal"
+      },
+      {
+        "rank": 100,
+        "title": "罪與罰",
+        "author": "杜斯妥也夫斯基",
+        "id": "crime-and-punishment"
+      },
+      {
+        "rank": 109,
+        "title": "道德經",
+        "author": "老子",
+        "id": "tao-te-ching"
+      },
+      {
+        "rank": 125,
+        "title": "那不勒斯故事",
+        "author": "艾琳娜．斐蘭德",
+        "id": "my-brilliant-friend"
+      },
+      {
+        "rank": 135,
+        "title": "邊城",
+        "author": "沈從文",
+        "id": "border-town"
+      },
+      {
+        "rank": 142,
+        "title": "時間簡史",
+        "author": "史蒂芬．霍金",
+        "id": "brief-history-of-time"
+      },
+      {
+        "rank": 177,
+        "title": "蘇菲的世界",
+        "author": "喬斯坦．賈德",
+        "id": "sophies-world"
+      },
+      {
+        "rank": 193,
+        "title": "變形記",
+        "author": "法蘭茲．卡夫卡",
+        "id": "metamorphosis"
+      },
+      {
+        "rank": 203,
+        "title": "當呼吸化為空氣",
+        "author": "保羅．卡拉尼提",
+        "id": "when-breath-becomes-air"
+      },
+      {
+        "rank": 207,
+        "title": "理想國",
+        "author": "柏拉圖",
+        "id": "republic"
+      },
+      {
+        "rank": 216,
+        "title": "莊子",
+        "author": "莊周",
+        "id": "zhuangzi"
+      },
+      {
+        "rank": 235,
+        "title": "論語",
+        "author": "孔子及其弟子",
+        "id": "analects"
+      }
+    ]
+  },
+  {
+    "id": "books-com-tw-2026",
+    "name": "博客來 2026 年度百大（前十名）",
+    "publisher": "博客來網路書店",
+    "year": 2026,
+    "kind": "bestseller",
+    "ranked": true,
+    "complete": false,
+    "about": "依博客來 2025 年 11 月 1 日到 2026 年 10 月 31 日的銷售排出，反映單一臺灣網路書店的買書熱度，不代表書的好壞。官網拒絕自動讀取，前十名依新聞報導核對；第十名之後是否有書架上的書尚未查證。",
+    "asOf": "2026-12-23",
+    "source": "https://stock.ltn.com.tw/article/4mw7smdtxnhw",
+    "sourceName": "自由時報財經報導（非博客來官網）",
+    "items": [
+      {
+        "rank": 1,
+        "title": "臺灣漫遊錄",
+        "author": "楊双子"
+      },
+      {
+        "rank": 2,
+        "title": "納瓦爾寶典（珍藏版）",
+        "author": "艾瑞克．喬根森"
+      },
+      {
+        "rank": 3,
+        "title": "Rewire神經可塑性",
+        "author": "妮可．維諾拉"
+      },
+      {
+        "rank": 4,
+        "title": "蛤蟆先生去看心理師",
+        "author": "羅伯．狄保德"
+      },
+      {
+        "rank": 5,
+        "title": "隨他們去",
+        "author": "梅爾．羅賓斯"
+      },
+      {
+        "rank": 6,
+        "title": "北歐時間",
+        "author": "日暮Inko"
+      },
+      {
+        "rank": 7,
+        "title": "原子習慣",
+        "author": "詹姆斯．克利爾",
+        "id": "atomic-habits"
+      },
+      {
+        "rank": 8,
+        "title": "窮查理的普通常識",
+        "author": "查理．蒙格"
+      },
+      {
+        "rank": 9,
+        "title": "日花閃爍",
+        "author": "温若喬"
+      },
+      {
+        "rank": 10,
+        "title": "新制多益 TOEIC 聽力／閱讀題庫解析",
+        "author": "作者未查到"
+      }
+    ]
+  },
+  {
+    "id": "nobel-literature",
+    "name": "諾貝爾文學獎得主的書",
+    "publisher": "瑞典學院頒獎",
+    "year": null,
+    "kind": "award",
+    "ranked": false,
+    "complete": false,
+    "about": "文學獎頒給作家的整體成就，並非單一作品。評審是瑞典學院，歷年得主以歐洲語言作家居多。這裡只列書架上由得主撰寫的書，年份是得獎年。",
+    "source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+    "sourceName": "維基百科",
+    "items": [
+      {
+        "year": 1957,
+        "title": "異鄉人",
+        "author": "卡繆",
+        "id": "the-stranger"
+      },
+      {
+        "year": 1982,
+        "title": "百年孤寂",
+        "author": "加布列．賈西亞．馬奎斯",
+        "id": "one-hundred-years-of-solitude"
+      },
+      {
+        "year": 2017,
+        "title": "別讓我走",
+        "author": "石黑一雄",
+        "id": "never-let-me-go"
+      }
+    ]
+  },
+  {
+    "id": "pulitzer-nonfiction",
+    "name": "普立茲非虛構獎得獎書",
+    "publisher": "普立茲獎（哥倫比亞大學）",
+    "year": null,
+    "kind": "award",
+    "ranked": false,
+    "complete": false,
+    "about": "1962 年起每年頒給美國作者前一年出版、又不屬於其他普立茲類別的非虛構作品，因此只涵蓋美國寫作者。這裡只列書架上的得獎書，年份是得獎年。",
+    "source": "https://en.wikipedia.org/wiki/Pulitzer_Prize_for_General_Nonfiction",
+    "sourceName": "維基百科",
+    "items": [
+      {
+        "year": 1998,
+        "title": "槍炮、病菌與鋼鐵",
+        "author": "賈德．戴蒙",
+        "id": "guns-germs-steel"
+      },
+      {
+        "year": 2011,
+        "title": "萬病之王",
+        "author": "辛達塔．穆克吉",
+        "id": "emperor-of-all-maladies"
+      }
+    ]
+  }
 ]

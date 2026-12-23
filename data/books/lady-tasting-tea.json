@@ -1,0 +1,212 @@
+{
+  "id": "lady-tasting-tea",
+  "title": "統計，改變了世界",
+  "altTitles": [
+    "女士品茶"
+  ],
+  "originalTitle": "The Lady Tasting Tea: How Statistics Revolutionized Science in the Twentieth Century",
+  "author": "大衛．薩爾斯伯格",
+  "authorOriginal": "David Salsburg",
+  "year": 2001,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "statistics",
+  "classNo": "510",
+  "tags": [
+    "統計史",
+    "科學史",
+    "人物",
+    "實驗設計",
+    "機率"
+  ],
+  "difficulty": 2,
+  "oneLiner": "二十世紀的科學改用機率分布理解世界，靠的是一群統計學家。",
+  "guide": [
+    "作者是長年在藥廠工作的統計學家。他用人物故事講一場觀念轉變：十九世紀的科學多半相信只要量得夠準，自然就像時鐘一樣可預測；二十世紀則接受變異本身就是研究對象，科學問題變成在問分布和它的參數。這本書回答的是：我們今天寫在論文裡的顯著性、信賴區間和隨機分派，是誰、為了什麼想出來的？",
+    "書名來自費雪的著名例子：一位女士說她喝得出奶茶是先倒茶還是先倒牛奶，該怎麼設計實驗檢驗？由此展開皮爾森、戈塞特、費雪、奈曼、柯爾莫哥洛夫、圖基、戴明等人的工作與恩怨。",
+    "全書沒有公式，章節像一篇篇短傳記。讀的時候可以注意每個方法最初是為了解決什麼實際問題，以及學派之間到現在還沒有吵完的部分。作者把爭論也寫進故事裡，方法背後常是兩位學者對「什麼算證據」的不同看法。"
+  ],
+  "philosophy": [
+    "薩爾斯伯格認為統計是二十世紀科學方法的重要底層，影響農業、醫藥、工業與政府，卻很少被一般人看見。在他筆下，理論多半從實際難題長出來。",
+    "他也認為這場革命的哲學基礎並不穩固：機率到底代表頻率、信念還是別的東西，仍沒有公認答案。讀者使用這些工具時，也該知道它們建立在哪些假定上。"
+  ],
+  "keyPoints": [
+    {
+      "title": "分布成為研究對象",
+      "text": "皮爾森主張觀察值本來就會散布，科學要描述的是分布與它的參數，而不只是單一「真值」。"
+    },
+    {
+      "title": "實驗要先設計",
+      "text": "費雪強調隨機分派與事前規畫，讓結果的不確定性能被計算，而不是事後從舊資料裡硬擠。"
+    },
+    {
+      "title": "小樣本也能推論",
+      "text": "戈塞特在釀酒廠工作，以筆名 Student 發表小樣本的分布，成為 t 檢定的起點。"
+    },
+    {
+      "title": "假設檢定有分歧",
+      "text": "費雪把顯著性當作累積證據的工具，奈曼與伊根．皮爾森把檢定看成控制長期錯誤率的決策規則。"
+    },
+    {
+      "title": "工業也靠統計",
+      "text": "品質管制關心製程變異，戴明把這套想法帶到戰後日本。"
+    },
+    {
+      "title": "統計人多元",
+      "text": "書中特別記下戈塞特、葛楚．考克斯、康利夫等人，以及女性與非英美學者的貢獻。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "隨機化",
+      "text": "用機遇決定誰接受哪種處置，使未知因素的影響可以用機率描述。"
+    },
+    {
+      "term": "顯著性檢定",
+      "text": "在虛無假設下計算觀察到目前或更極端結果的機率；這個 p 值不是假設為真的機率。"
+    },
+    {
+      "term": "信賴區間",
+      "text": "奈曼提出的區間估計法，其百分比是指程序長期涵蓋真值的比例。"
+    },
+    {
+      "term": "貝氏方法",
+      "text": "把事前的機率判斷和資料結合，得到更新後的機率。"
+    },
+    {
+      "term": "穩健與無母數方法",
+      "text": "在分布假設不成立或有異常值時仍可用的方法。"
+    }
+  ],
+  "structureNote": "全書二十九章另有後記與年表，依主題與人物大致按時間排列。本導覽合併為十一組，章名為自原文直譯。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {
+      "no": "第1–3章",
+      "title": "品茶、偏斜分布與戈塞特",
+      "originalTitle": "The Lady Tasting Tea; The Skew Distributions; That Dear Mr. Gosset",
+      "outline": "從下午茶的實驗問題開場：要準備幾杯、怎麼隨機排列，猜對到什麼程度才不能用運氣解釋。接著介紹高爾頓與卡爾．皮爾森以分布描述自然變異，以及健力士的戈塞特如何因公司限制用筆名發表小樣本研究。",
+      "points": [
+        "實驗設計決定能得出什麼結論",
+        "變異本身成為科學對象"
+      ]
+    },
+    {
+      "no": "第4–7章",
+      "title": "費雪與農業試驗",
+      "originalTitle": "Raking Over the Muck Heap; Studies in Crop Variation; The Hundred-Year Flood; Fisher Triumphant",
+      "outline": "費雪到農業試驗站整理多年肥料資料，發展出分離各種變異來源與隨機化的方法。另有蒂皮特等人研究極端值，用來估計百年一遇的洪水。到後來，費雪的方法取代皮爾森學派成為主流，兩人也長期不和。",
+      "points": [
+        "把變異分解到不同來源",
+        "極端值有自己的分布理論"
+      ]
+    },
+    {
+      "no": "第8–10章",
+      "title": "劑量、常態分布與適合度",
+      "originalTitle": "The Dose That Kills; The Bell-Shaped Curve; Testing the Goodness of Fit",
+      "outline": "毒理研究要問多少劑量會使一半的生物死亡，催生了機率單位分析。常態曲線為何常出現，和中央極限定理有關，其嚴格條件由數學家逐步釐清。皮爾森的卡方適合度檢定則讓人可以問：資料和理論分布差得是否太多。",
+      "points": [
+        "模型可以被資料檢驗",
+        "常態分布有成立條件"
+      ]
+    },
+    {
+      "no": "第11–13章",
+      "title": "檢定、區間與貝氏異端",
+      "originalTitle": "Hypothesis Testing; The Confidence Trick; The Bayesian Heresy",
+      "outline": "奈曼與伊根．皮爾森引入對立假設與檢定力，把檢定化為有兩種錯誤的決策，費雪不接受。奈曼的信賴區間同樣引發疑問：百分之九十五說的究竟是什麼。貝氏學派主張機率可以表示信念並隨證據更新，長期被視為旁支。",
+      "points": [
+        "頻率學派內部也有深刻分歧",
+        "信賴區間的百分比描述的是方法"
+      ]
+    },
+    {
+      "no": "第14–17章",
+      "title": "機率的基礎與抽樣",
+      "originalTitle": "The Mozart of Mathematics; The Worm's-Eye View; Doing Away with Parameters; When Part Is Better Than the Whole",
+      "outline": "柯爾莫哥洛夫替機率建立公理基礎，也研究資料序列。弗蘿倫絲．南丁格爾．大衛等人的故事帶出女性統計學者。無母數方法用排名代替數值，避開分布假設。抽樣理論說明好的隨機樣本可能比草率的普查更準確。",
+      "points": [
+        "公理化讓機率成為數學",
+        "部分資料設計得好能勝過全部"
+      ]
+    },
+    {
+      "no": "第18–20章",
+      "title": "吸菸與癌症及幾位人物",
+      "originalTitle": "Does Smoking Cause Cancer?; If You Want the Best Person; Just a Plain Texas Farm Boy",
+      "outline": "流行病學用觀察資料主張吸菸致癌，費雪質疑可能有共同原因；後續以多種研究彼此印證的方式建立因果證據。另兩章寫葛楚．考克斯等女性如何在美國建立統計系所與政府統計，以及威爾克斯從農家子弟到推動普林斯頓數理統計。",
+      "points": [
+        "不能做隨機實驗時要靠多條證據匯合",
+        "制度建設和理論一樣重要"
+      ]
+    },
+    {
+      "no": "第21–23章",
+      "title": "古德、圖基與污染資料",
+      "originalTitle": "A Genius in the Family; The Picasso of Statistics; Dealing with Contamination",
+      "outline": "介紹 I. J. 古德的貝氏研究與密碼工作背景，以及圖基多方面的創造：探索式資料分析、圖形工具與新名詞。真實資料常混入錯誤或異常值，穩健統計因此研究哪些估計方法不會被少數怪值帶偏。",
+      "points": [
+        "先看資料再套模型",
+        "好方法要耐得住假設不完全成立"
+      ]
+    },
+    {
+      "no": "第24–25章",
+      "title": "工業品質與政府統計",
+      "originalTitle": "The Man Who Remade Industry; Advice from the Lady in Black",
+      "outline": "戴明主張品質問題多出在系統的變異，要持續量測和改善製程，不能只怪工人；他的做法在日本大受重視。下一章寫在健力士任職多年的康利夫，她以實務經驗提醒，人在操作和判斷時的偏好會悄悄進入資料。",
+      "points": [
+        "管理品質要管變異的來源",
+        "人的行為會污染量測"
+      ]
+    },
+    {
+      "no": "第26–28章",
+      "title": "鞅、治療意向與電腦",
+      "originalTitle": "The March of the Martingales; The Intent to Treat; The Computer Turns Upon Itself",
+      "outline": "鞅理論讓長期追蹤的存活資料有更嚴謹的分析方式。臨床試驗中有人換藥或退出時，「依原分組分析」的原則是為了保住隨機化的好處。電腦普及後，艾弗隆的拔靴法等方法用重複抽樣估計不確定性。",
+      "points": [
+        "隨機分組後不宜任意改組",
+        "運算能力改變了推論方法"
+      ]
+    },
+    {
+      "no": "第29章",
+      "title": "泥足巨人",
+      "originalTitle": "The Idol with Feet of Clay",
+      "outline": "最後一章回頭質問統計革命的基礎。機率用在單一事件是什麼意思、人是否真能憑直覺處理機率、哪一派解釋才站得住，都沒有定論。作者認為現行框架很有用，但將來可能像過去的決定論一樣被更好的觀點取代。",
+      "points": [
+        "成功的方法未必有穩固的哲學基礎",
+        "機率的意義仍有爭議"
+      ]
+    },
+    {
+      "no": "後記",
+      "title": "後記",
+      "originalTitle": "Afterword",
+      "outline": "作者在正文之後補上後記，全書另附年表與參考書目。年表適合讀完後對照，把分散在各章的人物與方法按時間排回去，也看得出許多觀念是彼此重疊、同時發展的。",
+      "points": [
+        "配合年表重建時間順序"
+      ]
+    }
+  ],
+  "forWhom": "想知道常用統計方法從哪裡來的人，也適合修過一點統計、覺得課本只有步驟沒有故事的學生。",
+  "howToRead": "每章獨立，可以挑人物讀。先讀第 1 至 3 章建立背景，第 10 至 12 章是理解檢定與區間爭論的重點。它不教計算，搭配入門教科書較好。",
+  "critique": "書評指出作者對貝氏統計著墨很淺，對純數學的態度也有偏見。人物軼事多來自回憶與傳聞，包括品茶故事的細節，不宜當嚴格史料。為了好讀，方法的技術內容與爭論常被簡化。",
+  "related": [
+    "art-of-statistics",
+    "naked-statistics",
+    "how-to-lie-with-statistics",
+    "structure-of-scientific-revolutions",
+    "fermats-last-theorem"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://books.google.com/books/about/The_Lady_Tasting_Tea.html?id=klbYy-C72ksC"
+  }
+}
