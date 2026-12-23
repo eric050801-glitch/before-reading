@@ -62,7 +62,7 @@
   "forWhom": "修過線性迴歸、會基本 R 的統計與資料分析學生，以及生醫、社會科學、工程領域需要分析非標準資料的研究者。",
   "howToRead": "先備知識是線性模型、基本機率與 R；底子不足可先讀作者的《Linear Models with R》。第二到九章依序讀，有分組資料再讀第十到十三章，最後四章可獨立讀。打開 R 照做並改動模型，比較結果。附錄 A 可補概似理論。",
   "critique": "涵蓋面廣，每個主題只能講到入門，數學推導少，想知道估計量性質需要看 McCullagh 與 Nelder 或混合模型專書。R 套件更新很快，部分程式與輸出可能已和現在版本不同。神經網路一章只談淺層網路，和今日的深度學習差距很大；因果推論與缺失資料也不是重點。和《An Introduction to Statistical Learning》相比，這本偏重建模與推論，後者偏重預測。",
-  "related": ["intro-to-statistical-learning", "art-of-statistics", "panik-stochastic-differential-equations", "book-of-why"],
+  "related": ["intro-to-statistical-learning", "computer-age-statistical-inference", "art-of-statistics", "panik-stochastic-differential-equations", "book-of-why"],
   "publicDomain": false,
   "fullText": [],
   "spoiler": false,
