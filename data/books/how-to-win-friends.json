@@ -1,0 +1,228 @@
+{
+  "id": "how-to-win-friends",
+  "title": "人性的弱點",
+  "subtitle": "卡內基人際溝通經典",
+  "altTitles": [
+    "卡內基溝通與人際關係",
+    "如何贏取友誼與影響他人"
+  ],
+  "originalTitle": "How to Win Friends and Influence People",
+  "author": "戴爾．卡內基",
+  "authorOriginal": "Dale Carnegie",
+  "year": 1936,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "growth",
+  "classNo": "170",
+  "tags": [
+    "人際溝通",
+    "領導",
+    "說服",
+    "經典勵志"
+  ],
+  "difficulty": 1,
+  "oneLiner": "真心重視別人、少批評多理解，人際才走得順。",
+  "guide": [
+    "卡內基在美國教成人公開演說時，發現學員更迫切的需要是和人相處。這本書回答：怎樣讓人願意喜歡你、接受你的想法、改正錯誤而不記恨。",
+    "他的前提是人渴望被重視、厭惡被否定。全書整理成三十條原則，分四部：待人的基本技巧、讓人喜歡、讓人同意、領導他人改變。每條配上名人與學員的故事。",
+    "原則讀來像常識，難在做到。他一再要求真誠，可是許多技巧也能拿來操弄。讀時可以分辨：我是想理解對方，還是只想得到我要的？",
+    "全書語氣像課堂講師，每章短小，末尾用一句話收成原則。讀起來很快，卡內基自己則建議每章讀兩遍、劃線、定期複習，並在生活中實際試用。"
+  ],
+  "philosophy": [
+    "卡內基認為人主要受情感和自尊驅動，講贏道理常輸掉關係。想影響別人，要從對方在意的事出發。",
+    "他相信善意與讚賞能引出人好的一面，也主張習慣靠反覆練習養成，讀一遍不夠。改變別人之前，先調整自己的說話方式。他也認為理解他人是自我修養的一部分。"
+  ],
+  "keyPoints": [
+    {
+      "title": "不批評不抱怨",
+      "text": "批評讓人忙著替自己辯護，很少讓人真心改。"
+    },
+    {
+      "title": "真誠讚賞",
+      "text": "指出具體的長處。空洞的奉承會被看穿。"
+    },
+    {
+      "title": "從對方的需求出發",
+      "text": "想請人做事，先想他為什麼會想做。"
+    },
+    {
+      "title": "做好聽眾",
+      "text": "記住名字、問對方有興趣的事、讓他多談。"
+    },
+    {
+      "title": "避免爭辯",
+      "text": "爭贏了常讓對方丟臉，立場更硬。自己錯了就快點承認。"
+    },
+    {
+      "title": "保住面子",
+      "text": "糾正前先肯定，婉轉指出，給對方好的期待去達成。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "重要感",
+      "text": "人希望自己有價值、被看見，是本書最核心的動機假設。"
+    },
+    {
+      "term": "蘇格拉底式問答",
+      "text": "先問對方會回答「是」的問題，逐步建立共識。"
+    },
+    {
+      "term": "間接提醒",
+      "text": "不直接指責，透過先談自己的錯或提問讓人自己察覺。"
+    }
+  ],
+  "structureNote": "全書四部三十條原則。本頁把原則併成 12 條。1981 年修訂版與早期版本內容略有不同。",
+  "chapterUnit": "原則",
+  "grouped": true,
+  "chapters": [
+    {
+      "no": "原則 1",
+      "title": "不批評、不責備、不抱怨",
+      "originalTitle": "Don't criticize, condemn or complain",
+      "part": "第一部 待人的基本技巧",
+      "outline": "卡內基舉罪犯也自認無辜的例子，說明人很少覺得自己錯。林肯年輕時寫文章嘲諷別人惹來麻煩，後來克制指責。與其責怪，不如試著了解對方為何那樣做。他建議改從體諒著手。",
+      "points": [
+        "批評引發自我防衛",
+        "理解比定罪有用"
+      ]
+    },
+    {
+      "no": "原則 2",
+      "title": "給予真誠的讚賞",
+      "originalTitle": "Give honest and sincere appreciation",
+      "part": "第一部 待人的基本技巧",
+      "outline": "人對重要感的渴望很強，許多成就與偏差行為都和它有關。作者以企業主管靠鼓勵帶人為例，區分出於觀察的讚賞和為了利益的諂媚。家人最常被忽略。鋼鐵業主管施瓦布的帶人方式是代表例子。",
+      "points": [
+        "具體而真實",
+        "日常就要表達"
+      ]
+    },
+    {
+      "no": "原則 3",
+      "title": "引起對方的渴望",
+      "originalTitle": "Arouse in the other person an eager want",
+      "part": "第一部 待人的基本技巧",
+      "outline": "釣魚要用魚愛吃的餌。請求、推銷或教孩子時，先站在對方角度，指出這件事如何滿足他的目的，讓他覺得是自己想做。作者舉愛默生父子趕小牛的故事，說明要先想對方要什麼。",
+      "points": [
+        "談對方要的",
+        "換位思考"
+      ]
+    },
+    {
+      "no": "原則 4–6",
+      "title": "關心、微笑與記住名字",
+      "originalTitle": "Be genuinely interested; smile; remember names",
+      "part": "第二部 讓人喜歡你",
+      "outline": "對別人真有興趣，兩個月交到的朋友勝過花兩年設法引人注意。微笑傳達歡迎。名字是一個人聽來最親切的聲音，作者舉政商人物用心記名的例子。狗毫不掩飾的熱情歡迎也是書中例子。",
+      "points": [
+        "先付出關心",
+        "小舉動傳達重視"
+      ]
+    },
+    {
+      "no": "原則 7–9",
+      "title": "傾聽、投其所好、讓人覺得重要",
+      "originalTitle": "Listen; talk of others' interests; make others feel important",
+      "part": "第二部 讓人喜歡你",
+      "outline": "鼓勵對方談自己，專心聽就可能被認為健談。事前了解對方的興趣再開口。在每個人身上找值得學的地方，真誠讓他知道。作者舉電話公司人員耐心聽完憤怒客戶抱怨、化解糾紛的例子。",
+      "points": [
+        "傾聽是讚美",
+        "找出對方在意的事"
+      ]
+    },
+    {
+      "no": "原則 10–12",
+      "title": "避免爭辯、尊重意見、坦率認錯",
+      "originalTitle": "Avoid arguments; never say \"you're wrong\"; admit mistakes",
+      "part": "第三部 讓人同意你",
+      "outline": "爭論很難有贏家。直接說對方錯，等於挑戰他的判斷力，可改說自己可能弄錯、一起看看事實。自己有錯時搶先承認，對方反而容易寬容。爭辯即使占了上風，對方也未必改變看法。",
+      "points": [
+        "保留討論空間",
+        "認錯能降溫"
+      ]
+    },
+    {
+      "no": "原則 13–15",
+      "title": "友善開場、先求同意、讓對方多說",
+      "originalTitle": "Begin friendly; get \"yes\"; let the other do the talking",
+      "part": "第三部 讓人同意你",
+      "outline": "以溫和態度起頭比發怒有效。先從雙方同意的事談起，避免一開始就碰分歧。有抱怨的人讓他講完，常比急著解釋更能解決。作者用北風與太陽的寓言說明溫和比強迫有效。",
+      "points": [
+        "一點蜜勝過許多膽汁",
+        "累積共識"
+      ]
+    },
+    {
+      "no": "原則 16–18",
+      "title": "讓想法屬於對方、換位與同情",
+      "originalTitle": "Let them feel the idea is theirs; see their view; be sympathetic",
+      "part": "第三部 讓人同意你",
+      "outline": "人對自己想出的點子較投入，可以提供線索讓對方下結論。開口前想清楚若我是他會怎麼想。承認對方的感受有理由，能緩和對立。他也建議告訴對方：換作是我，大概也會這樣想。",
+      "points": [
+        "不爭功",
+        "先接住情緒"
+      ]
+    },
+    {
+      "no": "原則 19–21",
+      "title": "訴諸高尚動機、生動呈現、提出挑戰",
+      "originalTitle": "Appeal to nobler motives; dramatize; throw down a challenge",
+      "part": "第三部 讓人同意你",
+      "outline": "假定對方誠實公正，他常會盡量符合。事實用具體演示呈現更有感。想激起幹勁，可以給可比較的目標，讓人有機會證明自己。生動的呈現引起注意，良性的競爭則激起鬥志。",
+      "points": [
+        "期待人的好的一面",
+        "畫面勝過陳述"
+      ]
+    },
+    {
+      "no": "原則 22–24",
+      "title": "從讚美開始、間接提醒、先談自己的錯",
+      "originalTitle": "Begin with praise; call attention indirectly; talk about your own mistakes",
+      "part": "第四部 改變他人",
+      "outline": "指出問題前先肯定做得好的地方。避免在讚美後接一個抹銷一切的「但是」。先承認自己也犯過類似錯誤，對方較聽得進去。美國總統柯立芝先稱讚祕書、再指出錯誤，是書中例子。",
+      "points": [
+        "降低羞辱感",
+        "以身作則"
+      ]
+    },
+    {
+      "no": "原則 25–27",
+      "title": "用問題代替命令、保全面子、稱讚進步",
+      "originalTitle": "Ask questions; save face; praise every improvement",
+      "part": "第四部 改變他人",
+      "outline": "提問讓人參與決定。即使必須糾正或解雇，也照顧尊嚴。每一點改善都指出來，鼓勵能讓行為延續。作者舉實業家歐文．楊以建議和提問代替直接下令、讓部屬樂於配合的做法。",
+      "points": [
+        "尊重自主",
+        "看見小進展"
+      ]
+    },
+    {
+      "no": "原則 28–30",
+      "title": "給予美名、鼓勵、讓人樂意配合",
+      "originalTitle": "Give a fine reputation; use encouragement; make the other happy to do it",
+      "part": "第四部 改變他人",
+      "outline": "把期望說成對方本來就具備的特質，他會想配得上。讓缺點看起來容易改。請託時想清楚對方得到什麼，讓他覺得這件事有意義。作者舉拿破崙頒授勳章與頭銜的例子。",
+      "points": [
+        "正向期待",
+        "改變要顯得做得到"
+      ]
+    }
+  ],
+  "forWhom": "剛進職場、需要帶人或常與顧客打交道的人，以及覺得自己說話容易得罪人的人。",
+  "howToRead": "一次挑一兩條練一週，記下結果。故事可快讀，原則值得反覆看。",
+  "critique": "中文書名容易讓人以為在教利用弱點，原書名講的是交友與影響他人。證據主要是軼事，部分名人故事經過美化。原則偏向迴避衝突，遇到不公、侵害或必須明確拒絕的情況並不足夠。一味稱讚與附和可能顯得虛假。例子帶有 1930 年代美國商業社會的色彩與性別觀。",
+  "related": [
+    "influence",
+    "nonviolent-communication",
+    "seven-habits",
+    "quiet"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "partial",
+    "source": "https://en.wikipedia.org/wiki/How_to_Win_Friends_and_Influence_People"
+  }
+}
