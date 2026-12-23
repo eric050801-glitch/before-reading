@@ -1,0 +1,15 @@
+[
+ {"id":"psychology","name":"心理","color":"#1F4E8C"},
+ {"id":"growth","name":"自我成長","color":"#D9882B"},
+ {"id":"philosophy","name":"哲學","color":"#3A3F4B"},
+ {"id":"religion","name":"宗教","color":"#8E2F3C"},
+ {"id":"politics","name":"政治與社會","color":"#B8452F"},
+ {"id":"history","name":"歷史","color":"#6B4A2F"},
+ {"id":"science","name":"科學","color":"#0F6E78"},
+ {"id":"health","name":"健康與醫學","color":"#3E7D5A"},
+ {"id":"business","name":"商業與理財","color":"#7A6A1E"},
+ {"id":"tech","name":"科技與未來","color":"#5A5F9E"},
+ {"id":"literature","name":"文學","color":"#7B3F6E"},
+ {"id":"art","name":"藝術與設計","color":"#C2577A"},
+ {"id":"food","name":"食譜與飲食","color":"#A8641C"}
+]
