@@ -1,4 +1,4 @@
-import { catalog, category, loadBook, loadLibraries, parsePasted } from '../data.js';
+import { catalog, category, loadBook, loadLibraries, loadLists, normalize, parsePasted } from '../data.js';
 import * as store from '../store.js';
 import { esc, httpsUrl, cover, spine, stamp, toast, copyOrShow, libraryButton, libraryQuery, libSection, freeTextButton, sortLibraries, bandColor, yearText, DIFFICULTY } from '../ui.js';
 
@@ -38,6 +38,15 @@ function prompt(b) {
 4. 只回覆一個 JSON 物件，格式如下（keyPoints 5–8 條、concepts 3–6 條、每章 points 1–3 條、difficulty 為 1 到 3）：
 
 ${JSON.stringify(sample, null, 2)}`;
+}
+
+// 上榜紀錄由榜單反查；自己加的書沒有榜單用的 id，改比對書名和作者
+function records(lists, b) {
+  const same = (i) => (i.id ? i.id === b.id : b.custom && normalize(i.title) === normalize(b.title) && normalize(i.author) === normalize(b.author));
+  return lists.flatMap((l) => l.items.filter(same).map((i) => {
+    const tag = i.year ?? (i.rank ? `第 ${i.rank} 名` : l.year ?? '');
+    return `<li><a href="#list-${esc(l.id)}">${esc(l.name)} ${esc(tag)}</a></li>`;
+  })).join('');
 }
 
 const paras = (a) => (a ?? []).map((p) => `<p>${esc(p)}</p>`).join('');
@@ -144,6 +153,7 @@ export async function render(el, id, ctx) {
         <p class="facts">${facts.map((f) => `<span>${esc(f)}</span>`).join('')}</p></div></div>
       <div class="actions">${Object.entries(store.STATUSES).map(([k, v]) => `<button type="button" data-status="${k}" aria-pressed="${store.statusOf(b.id) === k}">${v}</button>`).join('')}
         <button type="button" class="borrow" data-act="borrow">去借這本</button></div>
+      <div class="records" hidden><h2>上榜紀錄</h2><ul></ul></div>
       <div class="stamp-slot">${store.statusOf(b.id) === 'done' ? stamp() : ''}</div>
     </div></header>
     <div class="content">
@@ -179,6 +189,14 @@ export async function render(el, id, ctx) {
   };
   const toContent = () => el.querySelector('.content').scrollIntoView({ block: 'start' });
   show(lastTab.get(b.id) ?? tabs[0][0]);
+
+  // 不等它：榜單載不到或很慢都不影響讀大綱
+  loadLists().then((lists) => {
+    const html = lists ? records(lists, b) : '';
+    if (!html || ctx.stale()) return;
+    el.querySelector('.records ul').innerHTML = html;
+    el.querySelector('.records').hidden = false;
+  });
 
   const area = el.querySelector('#note');
   area.value = store.note(b.id);

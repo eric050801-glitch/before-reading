@@ -16,6 +16,8 @@ const first = fs.readFileSync(path.join(root, 'data/index.json'), 'utf8');
 execFileSync(process.execPath, [path.join(root, 'scripts/build-index.mjs')]);
 assert.equal(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8'), first, 'index.json 應可重現');
 const books = json('data/index.json').books;
+const realLists = json('data/lists.json');
+const stocked = json('data/categories.json').filter((c) => books.some((b) => b.category === c.id));
 
 // 掛在子路徑上，確認沒有絕對路徑
 const server = await serve(0, '/before-reading/');
@@ -71,7 +73,8 @@ for (const [width, height] of [[390, 844], [360, 740], [820, 1180], [1280, 800]]
     for (const size of ['small', 'large']) {
       await go(page, '#mine', `input[value=${size}]`);
       await page.check(`input[value=${size}]`);
-      for (const [hash, sel] of [['#shelf', '.spine'], ['#find', '#q'], ['#mine', '.group'], ['#add', 'form.add'], ['#book-on-liberty', '[role=tab]']]) {
+      for (const [hash, sel] of [['#shelf', '.spine'], ['#find', '#q'], ['#mine', '.group'], ['#add', 'form.add'], ['#lists', '.list-link'],
+        [`#list-${realLists[0].id}`, '.entry'], ['#book-on-liberty', '[role=tab]']]) {
         await go(page, hash, sel);
         assert.deepEqual(await layout(page), clean, `${size} ${hash}`);
       }
@@ -323,9 +326,138 @@ await test('沙盒情境：localStorage、剪貼簿、history、service worker �
   assert.match(await page.textContent('#online'), /擋下/);
 });
 
+await test('分類列：只列有書的分類，窄螢幕捲得到最後一類', { viewport: { width: 360, height: 740 } }, async (page) => {
+  await go(page, '', '.spine');
+  assert.equal(await page.locator('.chips [data-cat]').count(), stocked.length + 1);
+  assert.equal(await page.locator('.shelf').count(), stocked.length);
+  const last = stocked.at(-1);
+  await page.click(`.chips [data-cat="${last.id}"]`);
+  assert.equal(await page.locator('.shelf').count(), 1);
+  await page.click('[data-view=list]');
+  assert.equal(await page.locator('.row').count(), books.filter((b) => b.category === last.id).length);
+  assert.deepEqual(await layout(page), clean);
+  await go(page, '#find', '#q');
+  assert.equal(await page.locator('#f-cat option').count(), stocked.length + 1);
+});
+
+const fixture = [
+  { id: 'test-rank', name: `測試評選榜 ${evil}`, publisher: evil, year: 2011, kind: 'ranking', ranked: true, complete: false, about: evil,
+    asOf: '2026-01-02', source: 'https://example.com/list', sourceName: evil,
+    items: [
+      { rank: 1, title: '論自由', author: '彌爾', id: 'on-liberty' },
+      { rank: 2, title: evil, original: evil, author: '"><b>作者</b>' },
+      { rank: 3, title: '還沒寫好的書', author: '某人', id: 'not-written-yet' },
+    ] },
+  { id: 'test-award', name: '測試獎', publisher: '某單位', year: null, kind: 'award', ranked: false, complete: true, about: '說明',
+    source: 'javascript:window.__xss=1', sourceName: '來源', items: [{ year: 2019, title: '論自由', author: '彌爾', id: 'on-liberty' }] },
+];
+const withLists = { routes: (c) => c.route('**/data/lists.json', (r) => r.fulfill({ json: fixture })) };
+
+await test('榜單：首頁入口、列表、單一榜單、逸出特殊字元', withLists, async (page) => {
+  await go(page, '', '.to-lists');
+  await page.click('.to-lists');
+  await page.waitForSelector('.list-link');
+  assert.equal(await page.locator('.list-link').count(), 2);
+  assert.match(await page.textContent('.list-link >> nth=0'), /2011.*1本在書架上/s);
+  await page.click('a[href="#list-test-rank"]');
+  await page.waitForSelector('.entry');
+  const text = await page.textContent('#view');
+  for (const t of ['節錄，完整榜單請看原站', '資料查閱日期 2026-01-02', evil]) assert.ok(text.includes(t), t);
+  assert.equal(await page.getAttribute('#view a[target=_blank]', 'href'), 'https://example.com/list');
+  assert.deepEqual(await page.locator('.entry-no').allTextContents(), ['1', '2', '3']);
+  assert.equal(await page.locator('[data-add]').count(), 2);
+  assert.equal(await page.evaluate(() => window.__xss), undefined);
+  assert.equal(await page.locator('#view script, #view img, #view b:text-is("作者")').count(), 0);
+  assert.deepEqual(await layout(page), clean);
+  await page.click('[data-act=back]');
+  await page.waitForSelector('.list-link');
+  await page.click('a[href="#list-test-award"]');
+  await page.waitForSelector('.entry');
+  // 非 https 的來源不做成連結
+  assert.equal(await page.locator('#view a[target=_blank]').count(), 0);
+  assert.doesNotMatch(await page.textContent('#view'), /節錄/);
+  await page.click('.entry a[href="#book-on-liberty"]');
+  await page.waitForSelector('[role=tab]');
+});
+
+await test('榜單：加入書單、查看、查館藏', withLists, async (page, t) => {
+  const online = [];
+  page.on('request', (r) => { if (/openlibrary|googleapis\.com\/books/.test(r.url())) online.push(r.url()); });
+  await go(page, '#list-test-rank', '.entry');
+  await page.click('[data-add="1"]');
+  await page.waitForSelector('#view a[href^="#book-u-"]');
+  assert.equal(await page.locator('[data-add]').count(), 1);
+  await page.click('#view a[href^="#book-u-"]');
+  await page.waitForSelector('#paste');
+  assert.equal(await page.textContent('.hero h1'), evil);
+  await page.waitForSelector('.records:not([hidden])');
+  await go(page, '#mine', '[data-remove]');
+  assert.equal(await page.locator('[data-remove]').count(), 1);
+
+  await go(page, '#list-test-rank', '.entry');
+  await page.click('[data-find="2"]');
+  await page.waitForSelector('#online .elsewhere[open] .lib');
+  assert.equal(await page.inputValue('#q'), '還沒寫好的書');
+  assert.ok((await page.getAttribute('#online a[href*="book.tpml"]', 'href')).includes(encodeURIComponent('還沒寫好的書')));
+  await page.waitForFunction(() => { const r = document.querySelector('#online').getBoundingClientRect(); return r.top < innerHeight / 2 && scrollY > 0; });
+  assert.deepEqual(online, [], '查館藏不應自動上網查');
+  await page.goBack();
+  await page.waitForSelector('.entry');
+});
+
+await test('書籍頁上榜紀錄', withLists, async (page) => {
+  await go(page, '#book-on-liberty', '.records:not([hidden])');
+  const rows = await page.locator('.records a').allTextContents();
+  assert.equal(rows.length, 2);
+  assert.match(rows[0], /第 1 名/);
+  assert.equal(rows[1], '測試獎 2019');
+  await page.click('.records a[href="#list-test-award"]');
+  await page.waitForSelector('.entry');
+  const listed = new Set(fixture.flatMap((l) => l.items.map((i) => i.id)));
+  const other = books.find((b) => !listed.has(b.id));
+  await go(page, `#book-${other.id}`, '[role=tab]');
+  await page.waitForTimeout(300);
+  assert.equal(await page.locator('.records').isVisible(), false);
+});
+
+await test('榜單載入失敗：其他功能照常', { allow: [/lists\.json/], routes: (c) => c.route('**/data/lists.json', (r) => r.fulfill({ status: 500, body: '' })) }, async (page) => {
+  await go(page, '', '.spine');
+  await page.click('.spine[href="#book-on-liberty"]');
+  await page.waitForSelector('[role=tab]');
+  assert.equal(await page.locator('.records').isVisible(), false);
+  await go(page, '#lists', '.warn');
+  assert.match(await page.textContent('#view'), /榜單資料暫時載不到/);
+  await go(page, '#list-nobel-economics', '.warn');
+  await go(page, '#shelf', '.spine');
+});
+
+await test('首頁首次繪製不等榜單', { routes: (c) => c.route('**/data/lists.json', () => {}) }, async (page) => {
+  await go(page, '', '.spine');
+  await go(page, '#book-on-liberty', '.panel:not([hidden]) .oneliner');
+});
+
+await test('Service worker 升級：舊版快取清掉，書單和筆記還在', { sw: 'allow', allow: [/fonts/] }, async (page) => {
+  // 先停在不會註冊 service worker 的頁面，假裝裝過舊版
+  await page.goto(`${url}data/categories.json`);
+  await page.evaluate(async () => {
+    for (const name of ['duqian-shell-v1', 'duqian-data-v1', 'other-app']) await (await caches.open(name)).put('x', new Response('old'));
+    localStorage.setItem('duqian.v1', JSON.stringify({ version: 1, lists: { 'on-liberty': { status: 'want', updatedAt: 1 } }, notes: { 'on-liberty': '舊筆記' } }));
+  });
+  await go(page, '', '.spine');
+  const names = () => page.evaluate(() => caches.keys());
+  for (let i = 0; i < 100 && (await names()).some((n) => n.endsWith('-v1')); i++) await page.waitForTimeout(200);
+  const after = await names();
+  assert.ok(!after.some((n) => n.endsWith('-v1')), after.join());
+  assert.ok(after.includes('other-app') && after.includes('duqian-shell-v2'));
+  assert.ok(await page.evaluate(async () => !!(await caches.match('data/lists.json'))));
+  await go(page, '#book-on-liberty', '#note');
+  assert.equal(await page.inputValue('#note'), '舊筆記');
+  assert.equal(await page.getAttribute('[data-status=want]', 'aria-pressed'), 'true');
+});
+
 await test('Service worker：首次載入後可離線閱讀', { sw: 'allow', allow: [/fonts/, /ERR_FAILED|ERR_INTERNET_DISCONNECTED/] }, async (page, t) => {
   await go(page, '', '.spine');
-  const cached = () => page.evaluate(async () => (await (await caches.open('duqian-data-v1')).keys()).filter((r) => r.url.includes('/data/books/')).length);
+  const cached = () => page.evaluate(async () => (await (await caches.open('duqian-data-v2')).keys()).filter((r) => r.url.includes('/data/books/')).length);
   for (let i = 0; i < 100 && await cached() < books.length; i++) await page.waitForTimeout(200);
   assert.equal(await cached(), books.length, '所有書籍應已快取');
   await t.context.setOffline(true);

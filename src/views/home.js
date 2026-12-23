@@ -39,6 +39,9 @@ function list() {
 export function render(el, _id, ctx) {
   const view = store.settings().view;
   const pick = catalog.books.length ? todays(catalog.books) : null;
+  // 書還沒寫到的分類先不列出
+  const stocked = catalog.categories.filter((c) => catalog.books.some((b) => b.category === c.id));
+  if (!stocked.some((c) => c.id === selected)) selected = '';
   el.innerHTML = `
     <header class="masthead wrap"><div><h1>讀前</h1><p>先讀大綱，再決定要不要借</p></div>
       <div class="segment" role="group" aria-label="顯示方式">${[['spine', '書脊'], ['list', '清單']]
@@ -46,7 +49,9 @@ export function render(el, _id, ctx) {
     ${pick ? `<a class="today" href="#book-${esc(pick.id)}" style="--band:${bandColor(pick.category)}"><span class="wrap today-in">
       ${cover(pick, 'large')}<span class="today-text"><span class="today-kicker">今日一本</span><span class="today-title serif">${esc(pick.title)}</span>
       <span class="today-author">${esc(pick.author)}</span><span class="today-line">${esc(pick.oneLiner)}</span></span></span></a>` : ''}
-    <div class="chips wrap" data-scroll="chips" role="group" aria-label="分類">${[{ id: '', name: '全部' }, ...catalog.categories]
+    <div class="wrap"><a class="to-lists" href="#lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>
+      <span><b class="serif">榜單</b><small>從各大書單與獎項挑書</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></div>
+    <div class="chips wrap" data-scroll="chips" role="group" aria-label="分類">${[{ id: '', name: '全部' }, ...stocked]
     .map((c) => `<button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === selected}">${c.color ? `<i style="background:${esc(c.color)}"></i>` : ''}${esc(c.name)}</button>`).join('')}</div>
     <div id="books"></div>`;
 
@@ -65,7 +70,10 @@ export function render(el, _id, ctx) {
     for (const b of el.querySelectorAll('[data-cat]')) b.setAttribute('aria-pressed', b.dataset.cat === selected);
     draw();
     ctx.fit();
-    if (t.dataset.all !== undefined) el.querySelector('.chips').scrollIntoView({ block: 'start' });
+    if (t.dataset.all !== undefined) {
+      el.querySelector('.chips').scrollIntoView({ block: 'start' });
+      el.querySelector('[data-cat][aria-pressed="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }
   };
   el.onchange = (e) => {
     if (e.target.id !== 'sort') return;

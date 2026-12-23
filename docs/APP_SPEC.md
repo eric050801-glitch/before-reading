@@ -97,7 +97,7 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
 | `about` | 誰選的、怎麼選的、有什麼偏向，60–120 字 |
 | `asOf` | 會變動的榜單填查閱日期 `YYYY-MM-DD` |
 | `source` / `sourceName` | 官方或可查證的來源 |
-| `items[]` | `rank` 或 `year`（擇一）、`title`、`original`（可省略）、`author`、`id`（書架上有才填） |
+| `items[]` | `rank` 或 `year`（最多一個；不分名次也不分年的書單兩者都不填）、`title`、`original`（可省略）、`author`、`id`（書架上有才填） |
 
 - 名次、年份、書名都要在來源看到才收，看不到就不放。
 - 書架上沒有的書：可以「加入書單」與「查館藏」。

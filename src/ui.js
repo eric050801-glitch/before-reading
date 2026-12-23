@@ -79,7 +79,7 @@ export function spine(b) {
   return `<a class="spine rule-${(h >>> 4) % 3}${status ? ` marked is-${status}` : ''}" href="#book-${esc(b.id)}" style="--bg:${bg};--ink:${ink};width:${width}px;height:${height}px"
     aria-label="${esc(b.title)}，${esc(b.author)}${status ? `，${store.STATUSES[status]}` : ''}" title="${esc(b.title)}">
     <span class="spine-title${upright}" style="font-size:${size}px">${cols.map((c) => `<span>${esc(c)}</span>`).join('')}</span>
-    <span class="label" aria-hidden="true">${cls ? `<b>${esc(cls)}</b>` : ''}<i>${esc(category(b.category).name[0])}</i></span></a>`;
+    <span class="label" aria-hidden="true">${cls ? `<b>${esc(cls)}</b>` : ''}<i>${esc(category(b.category).mark ?? category(b.category).name[0])}</i></span></a>`;
 }
 
 // 字型載入後實際寬度可能和估算不同，量一次再縮

@@ -100,8 +100,13 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .cover-small::before { left: 5px; }
 .cover-small span { position: absolute; top: 7px; right: 6px; writing-mode: vertical-rl; background: #FFF; color: #15191C; font: 700 13px/1.4 var(--serif); padding: 3px 1px; white-space: nowrap; max-height: 52px; overflow: hidden; }
 
-.chips { display: flex; gap: 8px; overflow-x: auto; padding-block: 14px 8px; scrollbar-width: none; scroll-margin-top: var(--top); }
-.chips button { flex: none; min-height: 44px; padding: 0 14px; display: flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); font-size: max(13px, .9rem); }
+.to-lists { display: flex; align-items: center; gap: 14px; min-height: 60px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; line-height: 1.4; }
+.to-lists span { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+.to-lists b { font-size: 1.15rem; }
+.to-lists small { color: var(--ink2); font-size: max(13px, .8rem); }
+/* 分類很多，窄螢幕排兩列橫捲，一次看得到的比較多 */
+.chips { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: max-content; gap: 8px; overflow-x: auto; padding-block: 14px 8px; scrollbar-width: none; scroll-margin-top: var(--top); }
+.chips button { min-height: 44px; padding: 0 14px; display: flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--line); border-radius: 22px; background: var(--bg); font-size: max(13px, .9rem); }
 .chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .chips i { width: 9px; height: 14px; border-radius: 1px; outline: 1px solid var(--spine-edge); }
 
@@ -219,6 +224,25 @@ dd { margin: 4px 0 0; }
 .book-foot { border-top: 2px solid var(--line); margin-top: 1.5rem; padding-block: 8px 28px; }
 .disclaimer { margin-top: 1.5rem; }
 
+/* 榜單 */
+.records { margin-top: 14px; }
+.records h2 { font-size: max(13px, .85rem); margin: 0; }
+.records ul { list-style: none; margin: 0; padding: 0; }
+.records a { display: flex; align-items: center; min-height: 44px; color: #FFF; font-size: max(13px, .9rem); line-height: 1.4; text-underline-offset: 3px; }
+.page-back { display: flex; align-items: center; gap: 2px; min-height: 44px; margin-top: calc(8px + env(safe-area-inset-top)); padding: 0 8px 0 0; background: none; border: 0; color: var(--accent); }
+.page-back + .page { padding-top: 6px; }
+.list-link { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.list-link .meta.count { flex: none; text-align: right; }
+.count b { display: block; color: var(--ink); font: 700 1.2rem/1.2 var(--mono); }
+.entry { display: flex; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.entry-no { flex: none; width: 2.8em; font: 700 max(13px, .85rem)/1.6 var(--mono); color: var(--ink2); }
+.entry-no.rank { color: var(--accent); font-size: 1.15rem; line-height: 1.3; }
+.entry-main { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: 12px; color: var(--ink); text-decoration: none; }
+/* 書架上沒有的書留一個空位 */
+.cover-gap { flex: none; width: 46px; height: 66px; border: 1.5px dashed var(--plank); border-radius: 2px 5px 5px 2px; }
+.entry-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.entry-actions .btn { padding: 0 12px; font-size: max(13px, .88rem); }
+
 /* 找書、書單 */
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block: 10px; }
 .filters select { width: 100%; }
@@ -240,6 +264,7 @@ legend { font-weight: 700; margin-bottom: 4px; }
 @media (min-width: 600px) {
   .cover-large { width: 124px; height: 182px; }
   .cover-label { width: 64px; }
+  .chips { display: flex; flex-wrap: wrap; }
   .today-in { gap: 28px; }
   .actions .borrow { flex-basis: 120px; }
 }

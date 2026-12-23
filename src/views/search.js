@@ -15,6 +15,13 @@ const MESSAGES = {
   http: '書目網站暫時出錯，稍後再試。',
 };
 
+// 榜單上的「查館藏」：帶著書名過來，只展開圖書館連結，不自動上網查
+export function askLibrary({ title, author, original }) {
+  controller?.abort();
+  controller = null;
+  Object.assign(state, { q: title, lang: '', difficulty: '', cat: '', online: { q: title, book: { title, author, originalTitle: original }, libraryOnly: true, scroll: true } });
+}
+
 const options = (entries, value, all) => [['', all], ...entries].map(([v, t]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(t)}</option>`).join('');
 const sameBook = (a, b) => normalize(a.title) === normalize(b.title) && normalize(a.author) === normalize(b.author);
 
@@ -28,7 +35,7 @@ export function render(el, _id, ctx) {
     <div class="filters">
       <label class="sr" for="f-lang">語言</label><select id="f-lang" data-f="lang">${options(langs.map((l) => [l, l]), state.lang, '所有語言')}</select>
       <label class="sr" for="f-diff">難度</label><select id="f-diff" data-f="difficulty">${options(Object.entries(DIFFICULTY), state.difficulty, '所有難度')}</select>
-      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat">${options(catalog.categories.map((c) => [c.id, c.name]), state.cat, '所有分類')}</select>
+      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat">${options(catalog.categories.filter((c) => pool().some((b) => b.category === c.id)).map((c) => [c.id, c.name]), state.cat, '所有分類')}</select>
     </div>
     <p class="note" id="count" aria-live="polite"></p><ul class="rows" id="results"></ul>
     <section class="online"><h2>上網找更多書</h2><p class="note">查 Open Library 和 Google Books 的書目，找到後可以加進書單。</p>
@@ -50,9 +57,16 @@ export function render(el, _id, ctx) {
     if (o.loading) { out.innerHTML = '<p class="note">查詢中…</p>'; return; }
     const libs = await loadLibraries();
     if (state.online !== o || ctx.stale()) return;
-    const links = sortLibraries(libs ?? [], '').filter((l) => l.group !== 'fulltext').map((l) => libraryButton(l, libraryQuery(l, { title: o.q }))).join('');
+    const links = sortLibraries(libs ?? [], '').filter((l) => l.group !== 'fulltext').map((l) => libraryButton(l, libraryQuery(l, o.book ?? { title: o.q }))).join('');
     const elsewhere = (open) => (links ? `<details class="elsewhere"${open ? ' open' : ''}><summary>到圖書館或書店查「${esc(o.q)}」</summary><ul class="libs">${links}</ul></details>`
       : '<p class="note">圖書館連結清單暫時載不到，請直接到圖書館網站查詢。</p>');
+    if (o.libraryOnly) {
+      out.innerHTML = elsewhere(true);
+      // 等路由捲回頂端之後再捲到連結
+      if (o.scroll) setTimeout(() => out.scrollIntoView({ block: 'start' }));
+      o.scroll = false;
+      return;
+    }
     if (o.error) { out.innerHTML = `<p class="warn">${MESSAGES[o.error] ?? MESSAGES.http}</p>${elsewhere(true)}`; return; }
     out.innerHTML = o.items.length
       ? `<p class="note">${esc(o.source)} 找到 ${o.items.length} 筆「${esc(o.q)}」</p><ul class="rows">${o.items.map((it, i) => {

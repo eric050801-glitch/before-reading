@@ -73,4 +73,52 @@ for (const id of ids) {
 }
 
 console.log(`檢查 ${ids.length} 本：${errors} 個錯誤，${warnings} 個提醒`);
-process.exit(errors ? 1 : 0);
+
+// 榜單只在檢查全部時一起看，指定 id 時的行為不變
+function checkLists() {
+  let bad = 0;
+  let notes = 0;
+  const err = (where, m) => { bad++; console.log(`✗ ${where}: ${m}`); };
+  const warn = (where, m) => { notes++; console.log(`! ${where}: ${m}`); };
+  const file = path.join(root, 'data/lists.json');
+  let lists;
+  try { lists = read(file); } catch (e) { err('lists.json', `無法讀取：${e.message}`); return 1; }
+  if (!Array.isArray(lists)) { err('lists.json', '最外層要是陣列'); return 1; }
+
+  const seen = new Set();
+  lists.forEach((l, n) => {
+    const at = `lists/${l?.id ?? n}`;
+    if (!/^[a-z0-9-]+$/.test(l?.id ?? '')) err(at, 'id 只能用小寫英數與連字號');
+    if (seen.has(l?.id)) err(at, 'id 重複');
+    seen.add(l?.id);
+    for (const k of ['name', 'publisher', 'about', 'sourceName']) if (!isText(l?.[k])) err(at, `缺少 ${k}`);
+    if (l?.year !== null && !Number.isInteger(l?.year)) err(at, 'year 要是整數或 null');
+    if (!['ranking', 'award', 'recommendation', 'bestseller'].includes(l?.kind)) err(at, 'kind 要是 ranking、award、recommendation 或 bestseller');
+    for (const k of ['ranked', 'complete']) if (typeof l?.[k] !== 'boolean') err(at, `${k} 要是 true/false`);
+    if (l?.asOf !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(l.asOf)) err(at, 'asOf 要是 YYYY-MM-DD');
+    if (!/^https:\/\/\S+$/.test(l?.source ?? '')) err(at, 'source 要是 https 網址');
+    if (!Array.isArray(l?.items) || !l.items.length) { err(at, 'items 要是非空陣列'); return; }
+    l.items.forEach((item, i) => {
+      const where = `${at} items[${i}]`;
+      for (const k of ['title', 'author']) if (!isText(item?.[k])) err(where, `缺少 ${k}`);
+      const has = ['rank', 'year'].filter((k) => item?.[k] !== undefined);
+      if (has.length > 1) err(where, 'rank 與 year 只能有一個');
+      if (l.ranked && item?.rank === undefined) err(where, '有名次的榜單每一條都要有 rank');
+      for (const k of has) if (!Number.isInteger(item[k])) err(where, `${k} 要是整數`);
+      if (item?.rank !== undefined && l.ranked === false) err(where, 'ranked 為 false 的榜單不應有 rank');
+      if (item?.id !== undefined && !known.has(item.id)) err(where, `id 不存在：${item.id}`);
+    });
+
+    // 原文書名與網址不檢查用字
+    const prose = JSON.stringify([l.name, l.publisher, l.about, l.sourceName, l.items.map((i) => [i?.title, i?.author])]);
+    const simplified = [...new Set([...prose].filter((ch) => SIMPLIFIED.test(ch)))];
+    if (simplified.length) warn(at, `疑似簡體字：${simplified.join('')}`);
+    const cliche = prose.match(/本章探討|本書探討|深入剖析|帶領讀者|信息|視頻|軟件|網絡|質量管理|默認|\p{Extended_Pictographic}/gu);
+    if (cliche) warn(at, `用語檢查：${[...new Set(cliche)].join('、')}`);
+  });
+  console.log(`檢查榜單 ${lists.length} 份：${bad} 個錯誤，${notes} 個提醒`);
+  return bad;
+}
+
+const listErrors = process.argv.length > 2 ? 0 : checkLists();
+process.exit(errors || listErrors ? 1 : 0);

@@ -38,6 +38,18 @@ export async function loadLibraries() {
   } catch { return null; }
 }
 
+const LIST_ID = /^[a-z0-9-]+$/i;
+
+// 榜單只有榜單頁和書籍頁用得到，不放進啟動流程；載不到回 null，下次再試
+export async function loadLists() {
+  try {
+    const lists = inline().lists ?? await getJson('data/lists.json');
+    if (!Array.isArray(lists)) return null;
+    return lists.filter((l) => l && LIST_ID.test(l.id ?? '') && typeof l.name === 'string' && Array.isArray(l.items))
+      .map((l) => ({ ...l, items: l.items.filter((i) => i && typeof i.title === 'string' && i.title.trim()) }));
+  } catch { return null; }
+}
+
 export function normalize(s) {
   return String(s ?? '').normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/[\s\p{P}\p{S}]/gu, '');
 }

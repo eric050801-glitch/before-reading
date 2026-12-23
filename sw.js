@@ -1,5 +1,5 @@
 // 離線快取。改版時把 VERSION 加一，舊快取會清掉。
-const VERSION = 'v1';
+const VERSION = 'v2';
 // GitHub Pages 同一網域下可能有別的 App，只能清自己前綴的快取
 const PREFIX = 'duqian-';
 const SHELL = `${PREFIX}shell-${VERSION}`;
@@ -7,16 +7,18 @@ const DATA = `${PREFIX}data-${VERSION}`;
 const FONTS = `${PREFIX}fonts`;
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'src/styles.css', 'src/app.js', 'src/data.js', 'src/store.js', 'src/online.js',
-  'src/ui.js', 'src/views/home.js', 'src/views/book.js', 'src/views/search.js', 'src/views/mine.js', 'src/views/add.js',
+  'src/ui.js', 'src/views/home.js', 'src/views/book.js', 'src/views/search.js', 'src/views/mine.js', 'src/views/add.js', 'src/views/lists.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
 ];
-const DATA_FILES = ['data/index.json', 'data/categories.json', 'data/libraries.json'];
+const DATA_FILES = ['data/index.json', 'data/categories.json', 'data/libraries.json', 'data/lists.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    await (await caches.open(SHELL)).addAll(SHELL_FILES);
+    // 繞過瀏覽器的 HTTP 快取，新版快取裡才不會混到舊檔
+    const fresh = (f) => new Request(f, { cache: 'reload' });
+    await (await caches.open(SHELL)).addAll(SHELL_FILES.map(fresh));
     const data = await caches.open(DATA);
-    await Promise.allSettled(DATA_FILES.map((f) => data.add(f)));
+    await Promise.allSettled(DATA_FILES.map((f) => data.add(fresh(f))));
     await self.skipWaiting();
   })());
 });
