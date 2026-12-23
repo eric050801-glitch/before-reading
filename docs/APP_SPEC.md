@@ -43,7 +43,7 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
 - 動作：狀態按鈕（想讀／在讀／讀完，再按一次取消）、「去借這本」跳到借閱區。
 - 四個分頁（sticky）：**導讀**、**章節**、**重點**、**借閱**。左右方向鍵可切換，用 role=tablist。
   - 導讀：oneLiner 大字；導讀（guide）；理念（philosophy）；適合誰；怎麼讀；爭議與限制；相關書（可點書脊）。
-  - 章節：先顯示 `structureNote` 和目錄來源標示（verified →「目錄已比對來源」附連結；recalled →「目錄憑背景知識整理，章名可能與你借到的版本不同」）；`grouped` 時註明「合併呈現」；`spoiler` 時頂端提醒「以下會透露情節」。依 `part` 分組，手風琴列出每章：章次、章名、原文章名、outline、points。有「全部展開／收合」。每章可打勾「讀過了」，頂端顯示進度條。提供章內上一章／下一章。
+  - 章節：先顯示 `structureNote` 和目錄來源標示（verified →「目錄已比對來源」附連結；partial →「部分章名已比對來源，其餘憑背景知識整理」附連結；recalled →「目錄憑背景知識整理，章名可能與你借到的版本不同」）；`grouped` 時註明「合併呈現」；`spoiler` 時頂端提醒「以下會透露情節」。依 `part` 分組，手風琴列出每章：章次、章名、原文章名、outline、points。有「全部展開／收合」。每章可打勾「讀過了」，頂端顯示進度條。提供章內上一章／下一章。
   - 重點：keyPoints 編列清單；concepts 名詞表；「複製重點」按鈕。
   - 借閱：索書提示「多半在 570 類書架，實際索書號以館藏查詢為準」（classNo 為 null 就略過）；各圖書館按鈕依 group 分區：圖書館館藏、電子書、全球書目；`publicDomain` 且有 fullText 時最上面放「免費全文」。連結是一般 `<a target="_blank" rel="noopener">`。查詢字串：`title` 用中文書名，`title-author` 用書名＋作者，`original` 用原文書名（沒有就用中文書名）。
 - 頁尾：我的筆記（textarea，自動儲存）。

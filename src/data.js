@@ -1,0 +1,104 @@
+// 載入 data/*.json 並快取、整理使用者貼上的大綱、站內搜尋。
+
+// 單檔版（例如沒有 fetch 的沙盒）可以先把資料放在 globalThis.DUQIAN_DATA
+const inline = () => globalThis.DUQIAN_DATA ?? {};
+const cache = new Map();
+
+async function getJson(path) {
+  if (!cache.has(path)) {
+    const p = fetch(path).then((r) => { if (!r.ok) throw new Error(`${path} ${r.status}`); return r.json(); });
+    cache.set(path, p);
+    p.catch(() => cache.delete(path));
+  }
+  return cache.get(path);
+}
+
+export const catalog = { books: [], byId: new Map(), categories: [] };
+
+export async function loadCatalog() {
+  const [index, categories] = await Promise.all([
+    inline().index ?? getJson('data/index.json'),
+    inline().categories ?? getJson('data/categories.json'),
+  ]);
+  catalog.books = index.books;
+  catalog.byId = new Map(index.books.map((b) => [b.id, b]));
+  catalog.categories = categories;
+}
+
+export const category = (id) => catalog.categories.find((c) => c.id === id) ?? { id: '', name: '未分類', color: '#4F5B62' };
+
+export async function loadBook(id) {
+  return inline().books?.[id] ?? getJson(`data/books/${encodeURIComponent(id)}.json`);
+}
+
+export async function loadLibraries() {
+  try {
+    const list = inline().libraries ?? await getJson('data/libraries.json');
+    return Array.isArray(list) ? list.filter((l) => l && typeof l.name === 'string') : null;
+  } catch { return null; }
+}
+
+export function normalize(s) {
+  return String(s ?? '').normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/[\s\p{P}\p{S}]/gu, '');
+}
+
+export function searchBooks(books, q, { lang = '', difficulty = '', cat = '' } = {}) {
+  const needle = normalize(q);
+  return books.filter((b) => {
+    if (lang && b.language !== lang) return false;
+    if (difficulty && String(b.difficulty) !== difficulty) return false;
+    if (cat && b.category !== cat) return false;
+    if (!needle) return true;
+    // 欄位之間用換行隔開，避免跨欄位誤中
+    return [b.title, ...(b.altTitles ?? []), b.originalTitle, b.author, b.authorOriginal, ...(b.tags ?? []), b.oneLiner]
+      .map(normalize).join('\n').includes(needle);
+  });
+}
+
+// 把貼上或匯入的大綱整理成固定形狀；errors 會指出是哪個欄位
+export function sanitizeOutline(raw) {
+  const errors = [];
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { errors: ['最外層要是一個 JSON 物件 { … }'], book: null };
+  const text = (v, field, required = false) => {
+    if (typeof v === 'string' && v.trim()) return v.trim();
+    if (required || (v !== undefined && v !== null && typeof v !== 'string')) errors.push(`${field} 要是非空的文字`);
+    return '';
+  };
+  const list = (v, field, required, fn) => {
+    if (v === undefined || v === null) { if (required) errors.push(`缺少 ${field}（要是陣列）`); return []; }
+    if (!Array.isArray(v) || (required && !v.length)) { errors.push(`${field} 要是${required ? '非空的' : ''}陣列`); return []; }
+    return v.slice(0, 200).map((x, i) => fn(x ?? {}, `${field}[${i}]`));
+  };
+  const strings = (v, field, required) => list(v, field, required, (x, f) => text(x, f, true));
+  const book = {
+    oneLiner: text(raw.oneLiner, 'oneLiner', true),
+    guide: strings(raw.guide, 'guide', true),
+    philosophy: strings(raw.philosophy, 'philosophy'),
+    keyPoints: list(raw.keyPoints, 'keyPoints', true, (k, f) => ({ title: text(k.title, `${f}.title`, true), text: text(k.text, `${f}.text`, true) })),
+    concepts: list(raw.concepts, 'concepts', false, (k, f) => ({ term: text(k.term, `${f}.term`, true), text: text(k.text, `${f}.text`, true) })),
+    chapters: list(raw.chapters, 'chapters', true, (c, f) => ({
+      no: text(c.no, `${f}.no`), title: text(c.title, `${f}.title`, true), originalTitle: text(c.originalTitle, `${f}.originalTitle`),
+      part: text(c.part, `${f}.part`), outline: text(c.outline, `${f}.outline`, true), points: strings(c.points, `${f}.points`),
+    })),
+    grouped: raw.grouped === true,
+    spoiler: raw.spoiler === true,
+  };
+  for (const k of ['originalTitle', 'authorOriginal', 'structureNote', 'chapterUnit', 'forWhom', 'howToRead', 'critique']) book[k] = text(raw[k], k);
+  if ([1, 2, 3].includes(raw.difficulty)) book.difficulty = raw.difficulty;
+  else if (raw.difficulty !== undefined) errors.push('difficulty 要是 1、2 或 3');
+  const status = raw.toc?.status ?? 'recalled';
+  if (!['verified', 'partial', 'recalled'].includes(status)) errors.push('toc.status 要是 verified、partial 或 recalled');
+  book.toc = { status, source: typeof raw.toc?.source === 'string' ? raw.toc.source : null };
+  return { errors, book: errors.length ? null : book };
+}
+
+export function parsePasted(input) {
+  let s = String(input).trim();
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) s = fence[1].trim();
+  const a = s.indexOf('{');
+  const b = s.lastIndexOf('}');
+  if (a < 0 || b < a) return { errors: ['找不到 JSON 物件，請把 AI 回覆的 { … } 整段貼上'], book: null };
+  try { return sanitizeOutline(JSON.parse(s.slice(a, b + 1))); }
+  catch (e) { return { errors: [`JSON 格式錯誤：${e.message}`], book: null }; }
+}

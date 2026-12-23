@@ -1,0 +1,103 @@
+import { catalog, searchBooks, loadLibraries, normalize } from '../data.js';
+import * as store from '../store.js';
+import { searchOnline } from '../online.js';
+import { esc, bookRow, libraryButton, libraryQuery, sortLibraries, DIFFICULTY } from '../ui.js';
+
+// 返回時保留上次的查詢
+const state = { q: '', lang: '', difficulty: '', cat: '', online: null };
+let controller = null;
+
+const MESSAGES = {
+  offline: '目前沒有網路，無法上網查書。站內的書仍然可以搜尋。',
+  timeout: '等了 10 秒沒有回應。網路可能太慢，或書目網站正忙，稍後再試。',
+  ratelimit: '書目網站回覆查詢太頻繁（429）。過一兩分鐘再試。',
+  blocked: '連線被這個瀏覽環境或網路擋下了，無法直接查詢。',
+  http: '書目網站暫時出錯，稍後再試。',
+};
+
+const options = (entries, value, all) => [['', all], ...entries].map(([v, t]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(t)}</option>`).join('');
+const sameBook = (a, b) => normalize(a.title) === normalize(b.title) && normalize(a.author) === normalize(b.author);
+
+export function render(el, _id, ctx) {
+  const pool = () => [...catalog.books, ...store.customBooks().map((c) => ({ ...c.outline, ...c }))];
+  const langs = [...new Set(pool().map((b) => b.language).filter(Boolean))];
+  el.innerHTML = `<div class="wrap narrow">
+    <h1 class="page">找書</h1>
+    <form role="search" id="search-form"><label class="sr" for="q">搜尋書名、作者或主題</label>
+      <input id="q" class="field" type="search" placeholder="書名、作者或主題" autocomplete="off" enterkeyhint="search"></form>
+    <div class="filters">
+      <label class="sr" for="f-lang">語言</label><select id="f-lang" data-f="lang">${options(langs.map((l) => [l, l]), state.lang, '所有語言')}</select>
+      <label class="sr" for="f-diff">難度</label><select id="f-diff" data-f="difficulty">${options(Object.entries(DIFFICULTY), state.difficulty, '所有難度')}</select>
+      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat">${options(catalog.categories.map((c) => [c.id, c.name]), state.cat, '所有分類')}</select>
+    </div>
+    <p class="note" id="count" aria-live="polite"></p><ul class="rows" id="results"></ul>
+    <section class="online"><h2>上網找更多書</h2><p class="note">查 Open Library 和 Google Books 的書目，找到後可以加進書單。</p>
+      <button type="button" class="btn" id="go">上網找更多書</button><div id="online" aria-live="polite"></div></section></div>`;
+
+  const input = el.querySelector('#q');
+  const out = el.querySelector('#online');
+  input.value = state.q;
+
+  const local = () => {
+    const found = searchBooks(pool(), state.q, state);
+    el.querySelector('#count').textContent = found.length ? `站內 ${found.length} 本` : '站內沒有符合的書。換個關鍵字，或用下面的按鈕上網找。';
+    el.querySelector('#results').innerHTML = found.map((b) => bookRow(b)).join('');
+  };
+
+  const drawOnline = async () => {
+    const o = state.online;
+    if (!o) { out.innerHTML = ''; return; }
+    if (o.loading) { out.innerHTML = '<p class="note">查詢中…</p>'; return; }
+    if (o.error) {
+      const libs = await loadLibraries();
+      if (state.online !== o || ctx.stale()) return;
+      const links = sortLibraries(libs ?? [], '').filter((l) => l.group !== 'fulltext').map((l) => libraryButton(l, libraryQuery(l, { title: o.q }))).join('');
+      out.innerHTML = `<p class="warn">${MESSAGES[o.error] ?? MESSAGES.http}</p>
+        ${links ? `<p>直接到這些地方查「${esc(o.q)}」：</p><ul class="libs">${links}</ul>` : '<p class="note">圖書館連結清單也暫時載不到，請直接到圖書館網站查詢。</p>'}`;
+      return;
+    }
+    out.innerHTML = o.items.length
+      ? `<p class="note">${esc(o.source)} 找到 ${o.items.length} 筆「${esc(o.q)}」</p><ul class="rows">${o.items.map((it, i) => {
+        const have = store.customBooks().find((c) => sameBook(c, it));
+        return `<li class="row plain"><span class="row-text"><span class="row-title serif">${esc(it.title)}</span>
+          <span class="meta">${[it.author, it.year, it.language].filter(Boolean).map(esc).join('　')}</span></span>
+          ${have ? `<a class="btn ghost" href="#book-${esc(have.id)}">查看</a>` : `<button type="button" class="btn ghost" data-add="${i}">加入書單</button>`}</li>`;
+      }).join('')}</ul>`
+      : `<p>${esc(o.source)} 沒有找到「${esc(o.q)}」。試試原文書名，或到「我的書單」手動新增。</p>`;
+  };
+
+  const run = async () => {
+    const q = input.value.trim();
+    if (!q) { input.focus(); out.innerHTML = '<p class="warn">先在上面的搜尋框輸入書名或作者。</p>'; return; }
+    controller?.abort();
+    controller = new AbortController();
+    const mine = controller;
+    state.online = { q, loading: true };
+    drawOnline();
+    let next;
+    try { next = { q, ...await searchOnline(q, mine.signal) }; } catch (e) { next = { q, error: e.kind ?? 'http' }; }
+    if (mine !== controller) return;
+    state.online = next;
+    // 查詢途中離開頁面就只保留結果，回來再畫
+    if (out.isConnected) drawOnline(); else if (location.hash === '#find') ctx.rerender();
+  };
+
+  local();
+  drawOnline();
+  input.oninput = () => { state.q = input.value; local(); };
+  el.querySelector('#search-form').onsubmit = (e) => { e.preventDefault(); input.blur(); };
+  el.onchange = (e) => { const f = e.target.dataset.f; if (f) { state[f] = e.target.value; local(); } };
+  el.onclick = (e) => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.id === 'go') run();
+    if (t.dataset.add !== undefined) {
+      const book = store.addCustom(state.online.items[Number(t.dataset.add)]);
+      if (!book) return;
+      store.setStatus(book.id, 'want');
+      drawOnline();
+      local();
+      ctx.toast(`已把《${book.title}》加入想讀`, () => { store.remove(book.id, { custom: true }); ctx.rerender(); });
+    }
+  };
+}

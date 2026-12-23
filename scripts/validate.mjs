@@ -61,8 +61,8 @@ for (const id of ids) {
   }
   for (const f of list('fullText', 0, 4)) if (!isText(f?.name) || !/^https:\/\//.test(f?.url ?? '')) err('fullText 要有 name 與 https 網址');
   if (b.fullText?.length && !b.publicDomain) err('非公有領域不可放 fullText');
-  if (!['verified', 'recalled'].includes(b.toc?.status)) err('toc.status 要是 verified 或 recalled');
-  if (b.toc?.status === 'verified' && !/^https?:\/\//.test(b.toc?.source ?? '')) err('verified 必須附來源網址');
+  if (!['verified', 'partial', 'recalled'].includes(b.toc?.status)) err('toc.status 要是 verified、partial 或 recalled');
+  if (['verified', 'partial'].includes(b.toc?.status) && !/^https?:\/\//.test(b.toc?.source ?? '')) err('verified、partial 必須附來源網址');
 
   const { originalTitle, authorOriginal, altTitles, fullText, toc, ...rest } = b;
   const prose = JSON.stringify({ ...rest, chapters: b.chapters?.map(({ originalTitle: _, ...c }) => c) });

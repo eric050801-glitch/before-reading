@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>讀前</title>
+<meta name="description" content="先讀大綱，再決定要不要借。">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171A" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<nav class="tabbar" aria-label="主要分頁">
+  <a href="#shelf" data-tab="shelf">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v15H4zM9.5 7h4v12h-4zM15 6.2l3.6-.9 3 13-3.6.9zM2 21.5h20"/></svg>
+    <span>書架</span></a>
+  <a href="#find" data-tab="find">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+    <span>找書</span></a>
+  <a href="#mine" data-tab="mine">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+    <span>我的書單</span></a>
+</nav>
+<main id="view" tabindex="-1"><p class="loading">書架整理中…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="loading">這個 App 需要開啟 JavaScript。</p></noscript>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

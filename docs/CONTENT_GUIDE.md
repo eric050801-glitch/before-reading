@@ -27,12 +27,12 @@
 | `structureNote` | 說明全書結構，例如「全書四部二十章」 |
 | `chapterUnit` | 章、部、篇、卷、信… |
 | `grouped` | `chapters` 每一條剛好對應原書一個章節時為 `false`；把多章合併成一條時為 `true` |
-| `chapters[]` | `no`、`title`、`originalTitle`（原文非中文時）、`part`（有分部時）、`outline` 90–180 字、`points` 1–3 條 |
+| `chapters[]` | `no`、`title`、`originalTitle`（原文非中文時）、`part`（有分部時）、`outline` 70–180 字（寧短勿湊，不要為了字數補空話或自己編的例子）、`points` 1–3 條 |
 | `forWhom` / `howToRead` / `critique` | 適合誰／建議讀法／爭議與限制。已知的事實錯誤、研究重現失敗、學界批評要寫出來 |
 | `related` | 3–5 本，只能用分派表裡的 `id` |
 | `publicDomain` / `fullText` | 原文已進入公有領域才是 `true`；`fullText` 只放合法公開全文，網址必須查證過，查不到就給空陣列 |
 | `spoiler` | 小說、戲劇、敘事作品填 `true` |
-| `toc` | `status`: `verified`（查到目錄來源）或 `recalled`（憑背景知識）；`source`: 來源網址，沒有就 `null` |
+| `toc` | `status`: `verified`（全部章節都在來源中看到）、`partial`（只看到章數或部分章名，其餘憑背景知識）或 `recalled`（憑背景知識）；`source`: 來源網址，沒有就 `null` |
 
 ## 章節
 
@@ -42,7 +42,7 @@
 ## 正確性（最重要）
 
 1. 每本書先用 WebSearch 查目錄（博客來、誠品、讀冊、出版社、維基百科、Project Gutenberg 等），核對章數、順序、章名。查到就 `verified` 並填來源網址；查了找不到才用 `recalled`。
-2. `verified` 只能用在你真的在搜尋結果裡看到章節資訊的書。**不要假造來源**。`recalled` 不丟臉，App 會照實標示。
+2. `verified` 只能用在你真的在搜尋結果裡看到全部章節資訊的書；只看到章數或部分章名用 `partial`。**不要假造來源**。`recalled` 不丟臉，App 會照實標示。
 3. 不確定的數字、年份、人名、實驗細節就不要寫。寧可少一個細節，不要錯一個細節。
 4. 章名用台灣譯本的章名；查不到譯本章名就自己直譯原文章名。
 

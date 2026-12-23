@@ -1,0 +1,75 @@
+import { catalog, category } from '../data.js';
+import * as store from '../store.js';
+import { esc, spine, cover, bookRow, bandColor } from '../ui.js';
+
+let selected = '';
+
+// 用本地日期決定，同一天固定
+function todays(books) {
+  const d = new Date();
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return books[(Math.imul(day, 2654435761) >>> 0) % books.length];
+}
+
+const SORTS = {
+  title: (a, b) => a.title.localeCompare(b.title, 'zh-Hant-TW'),
+  year: (a, b) => a.year - b.year,
+  difficulty: (a, b) => a.difficulty - b.difficulty || a.year - b.year,
+};
+
+function shelves() {
+  return catalog.categories.filter((c) => !selected || c.id === selected).map((c) => {
+    const books = catalog.books.filter((b) => b.category === c.id);
+    if (!books.length) return '';
+    return `<section class="shelf" aria-label="${esc(c.name)}">
+      <div class="shelf-head"><h2>${esc(c.name)}</h2><button type="button" class="link" data-all="${esc(c.id)}">全部 ${books.length} 本</button></div>
+      <div class="shelf-row" data-scroll="${esc(c.id)}">${books.map(spine).join('')}</div><div class="plank"></div></section>`;
+  }).join('') || '<p class="empty">這一類還沒有書。到「找書」上網查，再加進你的書單。</p>';
+}
+
+function list() {
+  const sort = store.settings().sort;
+  const books = catalog.books.filter((b) => !selected || b.category === selected).sort(SORTS[sort]);
+  return `<div class="wrap"><div class="list-head"><h2>${selected ? esc(category(selected).name) : '全部'}<small>${books.length} 本</small></h2>
+    <label>排序 <select id="sort">${[['title', '書名'], ['year', '年代'], ['difficulty', '難度']]
+    .map(([v, t]) => `<option value="${v}"${v === sort ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <ul class="rows">${books.map((b) => bookRow(b)).join('')}</ul></div>`;
+}
+
+export function render(el, _id, ctx) {
+  const view = store.settings().view;
+  const pick = catalog.books.length ? todays(catalog.books) : null;
+  el.innerHTML = `
+    <header class="masthead wrap"><div><h1>讀前</h1><p>先讀大綱，再決定要不要借</p></div>
+      <div class="segment" role="group" aria-label="顯示方式">${[['spine', '書脊'], ['list', '清單']]
+    .map(([v, t]) => `<button type="button" data-view="${v}" aria-pressed="${v === view}">${t}</button>`).join('')}</div></header>
+    ${pick ? `<a class="today" href="#book-${esc(pick.id)}" style="--band:${bandColor(pick.category)}"><span class="wrap today-in">
+      ${cover(pick, 'large')}<span class="today-text"><span class="today-kicker">今日一本</span><span class="today-title serif">${esc(pick.title)}</span>
+      <span class="today-author">${esc(pick.author)}</span><span class="today-line">${esc(pick.oneLiner)}</span></span></span></a>` : ''}
+    <div class="chips wrap" data-scroll="chips" role="group" aria-label="分類">${[{ id: '', name: '全部' }, ...catalog.categories]
+    .map((c) => `<button type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === selected}">${c.color ? `<i style="background:${esc(c.color)}"></i>` : ''}${esc(c.name)}</button>`).join('')}</div>
+    <div id="books"></div>`;
+
+  const box = el.querySelector('#books');
+  const draw = () => { box.innerHTML = store.settings().view === 'list' ? list() : shelves(); };
+  draw();
+
+  el.onclick = (e) => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.view) store.setSetting('view', t.dataset.view);
+    else if (t.dataset.all !== undefined) { selected = t.dataset.all; store.setSetting('view', 'list'); }
+    else if (t.dataset.cat !== undefined) selected = t.dataset.cat;
+    else return;
+    for (const b of el.querySelectorAll('[data-view]')) b.setAttribute('aria-pressed', b.dataset.view === store.settings().view);
+    for (const b of el.querySelectorAll('[data-cat]')) b.setAttribute('aria-pressed', b.dataset.cat === selected);
+    draw();
+    ctx.fit();
+    if (t.dataset.all !== undefined) el.querySelector('.chips').scrollIntoView({ block: 'start' });
+  };
+  el.onchange = (e) => {
+    if (e.target.id !== 'sort') return;
+    store.setSetting('sort', e.target.value);
+    draw();
+  };
+}

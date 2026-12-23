@@ -1,0 +1,10 @@
+{
+  "name": "before-reading",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-index.mjs",
+    "validate": "node scripts/validate.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node tests/smoke.mjs"
+  }
+}

@@ -1,0 +1,28 @@
+[
+ {"id":"tpml","name":"臺北市立圖書館","group":"library","url":"https://book.tpml.edu.tw/search?searchField=FullText&searchInput={q}","query":"title","note":"可看各分館是否在架，也能預約","home":"https://book.tpml.edu.tw/index","lang":["zh"],"verified":true},
+ {"id":"ntpc","name":"新北市立圖書館","group":"library","url":null,"query":"title","note":"全市分館館藏","home":"https://webpac.ntpclib.gov.tw/Miracle_rwd/","lang":["zh"],"verified":false},
+ {"id":"nlpi","name":"國立公共資訊圖書館","group":"library","url":"https://ipac.nlpi.edu.tw/search?searchField=FullText&searchInput={q}","query":"title","note":"臺中總館與各分館","home":"https://ipac.nlpi.edu.tw/index","lang":["zh"],"verified":true},
+ {"id":"taichung","name":"臺中市立圖書館","group":"library","url":null,"query":"title","note":"全市分館館藏","home":"https://www.library.taichung.gov.tw/","lang":["zh"],"verified":false},
+ {"id":"ksml","name":"高雄市立圖書館","group":"library","url":"https://webpacx.ksml.edu.tw/search?searchField=FullText&searchInput={q}","query":"title","note":"全市分館館藏，可通閱","home":"https://webpacx.ksml.edu.tw/","lang":["zh"],"verified":false},
+ {"id":"ncl","name":"國家圖書館","group":"library","url":null,"query":"title","note":"館內閱覽，不外借","home":"https://ncltw.primo.exlibrisgroup.com/nde/home?vid=886NCL_INST:LIB&lang=zh-tw","lang":["zh"],"verified":false},
+ {"id":"ntu","name":"國立臺灣大學圖書館","group":"library","url":"https://ntu.primo.exlibrisgroup.com/discovery/search?query=any,contains,{q}&tab=LibraryCatalog&search_scope=MyInstitution&vid=886NTU_INST:886NTU_INST","query":"title","note":"原文書多，校外人士請查入館規定","home":"https://ntu.primo.exlibrisgroup.com/discovery/search?vid=886NTU_INST:886NTU_INST","lang":["zh","en"],"verified":true},
+
+ {"id":"hyread-tpml","name":"HyRead 電子書（臺北市圖）","group":"ebook","url":"https://tpml.ebook.hyread.com.tw/searchList.jsp?search_field=FullText&search_input={q}","query":"title","note":"用臺北市圖借閱證登入","home":"https://tpml.ebook.hyread.com.tw/","lang":["zh"],"verified":true},
+ {"id":"hyread-ntpc","name":"HyRead 電子書（新北市圖）","group":"ebook","url":"https://tphcc.ebook.hyread.com.tw/searchList.jsp?search_field=FullText&search_input={q}","query":"title","note":"用新北市圖借閱證登入","home":"https://tphcc.ebook.hyread.com.tw/","lang":["zh"],"verified":true},
+ {"id":"udn-publiclib","name":"udn 讀書館（公共圖書館）","group":"ebook","url":"https://reading.udn.com/udnlib/publiclib/booksearch?sort=all&opt=all&kw={q}","query":"title","note":"用公共圖書館帳號登入","home":"https://reading.udn.com/","lang":["zh"],"verified":true},
+ {"id":"ebookservice","name":"台灣雲端書庫","group":"ebook","url":null,"query":"title","note":"用所在縣市借閱證免費借","home":"https://www.ebookservice.tw/","lang":["zh"],"verified":true},
+ {"id":"kobo","name":"Kobo","group":"ebook","url":"https://www.kobo.com/tw/zh/search?query={q}","query":"title","note":"購買，多數可試讀","home":"https://www.kobo.com/tw/zh","lang":["zh","en","ja"],"verified":true},
+ {"id":"google-play-books","name":"Google Play 圖書","group":"ebook","url":"https://play.google.com/store/search?c=books&q={q}","query":"title","note":"購買，多數可試讀","home":"https://play.google.com/store/books","lang":["zh","en","ja"],"verified":true},
+ {"id":"books-com-tw","name":"博客來","group":"ebook","url":"https://search.books.com.tw/search/query/key/{q}/cat/all","query":"title","note":"紙本與電子書，可看目錄","home":"https://www.books.com.tw/","lang":["zh"],"verified":true},
+
+ {"id":"worldcat","name":"WorldCat","group":"global","url":"https://search.worldcat.org/search?q={q}","query":"original","note":"查全球哪些圖書館有這本書","home":"https://search.worldcat.org/","lang":["en"],"verified":false},
+ {"id":"open-library","name":"Open Library","group":"global","url":"https://openlibrary.org/search?q={q}","query":"original","note":"各版本書目，部分可線上借閱","home":"https://openlibrary.org/","lang":["en"],"verified":true},
+ {"id":"google-books","name":"Google 圖書","group":"global","url":"https://www.google.com/search?tbm=bks&q={q}","query":"title-author","note":"書目與部分內容預覽","home":"https://books.google.com/","lang":["zh","en","ja"],"verified":true},
+ {"id":"internet-archive","name":"Internet Archive","group":"global","url":"https://archive.org/search?query={q}","query":"original","note":"掃描本與公版書","home":"https://archive.org/","lang":["en"],"verified":false},
+ {"id":"ndl","name":"日本國立國會圖書館","group":"global","url":"https://ndlsearch.ndl.go.jp/search?cs=bib&keyword={q}","query":"original","note":"日文書目","home":"https://ndlsearch.ndl.go.jp/","lang":["ja"],"verified":false},
+
+ {"id":"gutenberg","name":"Project Gutenberg","group":"fulltext","url":"https://www.gutenberg.org/ebooks/search/?query={q}","query":"original","note":"公版書免費全文，以英文為主","home":"https://www.gutenberg.org/","lang":["en","fr","de"],"verified":false},
+ {"id":"wikisource-zh","name":"維基文庫","group":"fulltext","url":"https://zh.wikisource.org/w/index.php?search={q}","query":"title","note":"中文公版文獻全文","home":"https://zh.wikisource.org/","lang":["zh"],"verified":false},
+ {"id":"ctext","name":"中國哲學書電子化計劃","group":"fulltext","url":null,"query":"title","note":"先秦兩漢典籍原文","home":"https://ctext.org/zh","lang":["zh"],"verified":true},
+ {"id":"aozora","name":"青空文庫","group":"fulltext","url":null,"query":"original","note":"日文公版書全文","home":"https://www.aozora.gr.jp/","lang":["ja"],"verified":true}
+]
