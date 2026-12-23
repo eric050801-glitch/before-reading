@@ -83,3 +83,22 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
 - 不可用 alert / confirm / prompt；刪除用「復原」提示列。
 - CSP 友善：不用 inline event handler、不用 eval。
 - 程式碼註解用繁體中文，簡短，只寫看不出來的原因。
+
+## 榜單（`data/lists.json`）
+
+讓讀者從各大書單挑書，也讓書籍頁看得出這本書上過哪些榜。
+
+| 欄位 | 說明 |
+|---|---|
+| `id` / `name` / `publisher` / `year` | `year` 是榜單發布年；逐年頒發或持續更新的填 `null` |
+| `kind` | `ranking` 評選榜、`award` 獎項、`recommendation` 推薦書單、`bestseller` 銷售榜 |
+| `ranked` | 條目有名次才是 `true` |
+| `complete` | `false` 表示只節錄（評選榜只放前十名與書架上有的書，完整榜單連回原站），畫面必須講明 |
+| `about` | 誰選的、怎麼選的、有什麼偏向，60–120 字 |
+| `asOf` | 會變動的榜單填查閱日期 `YYYY-MM-DD` |
+| `source` / `sourceName` | 官方或可查證的來源 |
+| `items[]` | `rank` 或 `year`（擇一）、`title`、`original`（可省略）、`author`、`id`（書架上有才填） |
+
+- 名次、年份、書名都要在來源看到才收，看不到就不放。
+- 書架上沒有的書：可以「加入書單」與「查館藏」。
+- `data/index.json` 不含榜單；書籍頁的上榜紀錄在前端由 `lists.json` 反查。

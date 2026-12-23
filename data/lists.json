@@ -1,0 +1,11 @@
+[
+ {"id":"nobel-economics","name":"諾貝爾經濟學獎得主的書","publisher":"瑞典皇家科學院頒獎","year":null,"kind":"award","ranked":false,"complete":false,"about":"獎頒給得主的研究成果，並非頒給書。這裡列出書架上由得主撰寫或合著的書，年份是得獎年。","source":"https://www.nobelprize.org/prizes/lists/all-prizes-in-economic-sciences/","sourceName":"諾貝爾獎官網","items":[
+  {"year":1974,"title":"通往奴役之路","author":"海耶克","id":"road-to-serfdom"},
+  {"year":1998,"title":"經濟發展與自由","author":"沈恩","id":"development-as-freedom"},
+  {"year":2001,"title":"動物本能","author":"艾克羅夫、席勒","id":"animal-spirits"},
+  {"year":2002,"title":"快思慢想","author":"康納曼","id":"thinking-fast-slow"},
+  {"year":2013,"title":"非理性繁榮","author":"席勒","id":"irrational-exuberance"},
+  {"year":2017,"title":"不當行為","author":"塞勒","id":"misbehaving"},
+  {"year":2019,"title":"窮人的經濟學","author":"班納吉、杜芙若","id":"poor-economics"},
+  {"year":2024,"title":"國家為什麼會失敗","author":"艾塞默魯、羅賓森","id":"why-nations-fail"}]}
+]
