@@ -1,0 +1,376 @@
+{
+  "id": "feynman-lectures",
+  "title": "費曼物理學講義",
+  "altTitles": [
+    "費恩曼物理學講義"
+  ],
+  "originalTitle": "The Feynman Lectures on Physics",
+  "author": "理查．費曼、羅伯．雷頓、馬修．山德士",
+  "authorOriginal": "Richard P. Feynman, Robert B. Leighton, Matthew Sands",
+  "year": 1964,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "physics",
+  "classNo": "330",
+  "tags": [
+    "普通物理",
+    "電磁學",
+    "量子力學",
+    "熱力學",
+    "物理經典"
+  ],
+  "difficulty": 3,
+  "oneLiner": "整個物理學可以從少數原理重新推出來，並連成一體。",
+  "guide": [
+    "一九六〇年代初，加州理工學院覺得大一大二的物理課太陳舊，學生唸了兩年還碰不到現代物理。費曼答應從頭教一次，而且只教一次。課堂錄音與黑板照片經雷頓、山德士等人整理，成為這三冊、共 115 章的講義。",
+    "它想回答的問題是：若把二十世紀的理解當成起點，物理學該怎麼教？所以第一章就談原子，機率在第一冊前段登場，量子行為出現在第一冊後半，電磁學與狹義相對論一起講，最小作用量則安排成一場專題演講。",
+    "費曼的論證習慣是先說清楚哪些是實驗事實、哪些可以推導、哪些只是近似，再用好幾種方法得到同一結果。書中到處可見跨領域的連結，例如同一條方程式同時描述靜電、熱流與水流。",
+    "讀的時候注意他何時說「這個我們推不出來」。這些誠實的停頓，往往比推導本身更有啟發。"
+  ],
+  "philosophy": [
+    "費曼相信知識的核心是可以用實驗檢驗的陳述。他在第一章說，若文明毀滅只能留下一句話，他會選擇「萬物由原子構成」，因為從這句話加上一點思考，就能推出極多現象。",
+    "他也反對把物理切成互不相干的科目。自然界只有一個，力學、光學、熱學的界線是人畫的。學生該學的是在不同現象間看出相同的結構，並清楚自己每一步依據的是定律、近似還是猜測。"
+  ],
+  "keyPoints": [
+    {
+      "title": "一切由原子構成",
+      "text": "原子不停運動，稍遠相吸，擠近相斥。蒸發、溶解、壓力、熱與化學反應，都能從這幅圖像得到初步解釋。"
+    },
+    {
+      "title": "守恆比力更根本",
+      "text": "能量守恆不說明能量是什麼，只說有個數字永遠不變。動量與角動量守恆則連到空間的平移與旋轉對稱。"
+    },
+    {
+      "title": "相對論不是附錄",
+      "text": "磁力可以看成電力在不同參考系中的樣子。導線旁移動電荷所受的力，換到隨電荷移動的觀點，就變成純粹的電力。"
+    },
+    {
+      "title": "四條方程式管光電",
+      "text": "馬克士威補上位移電流後，變化的電場與磁場可以彼此維持而向外傳播，速度恰好是光速，光因此是電磁波。"
+    },
+    {
+      "title": "先加再平方",
+      "text": "事件若有多種無法分辨的發生方式，要先把機率幅相加再平方。費曼說雙狹縫實驗包含了量子力學唯一的謎。"
+    },
+    {
+      "title": "雙態系統是鑰匙",
+      "text": "氨分子、氫分子離子、苯環、自旋、K 介子的行為，全都可以用只有兩個狀態的數學描述。學會一個就學會一串。"
+    },
+    {
+      "title": "不可逆來自機率",
+      "text": "微觀定律幾乎不分過去未來，熵增加是因為混亂的排列方式多得太多。宇宙早期為何井然有序，則仍需解釋。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "最小作用量原理",
+      "text": "物體實際走的路徑，會使動能減位能對時間的積分取極值。牛頓定律與場方程式都能改寫成這種形式。"
+    },
+    {
+      "term": "場",
+      "text": "空間中每一點都有的物理量。它帶有能量與動量，因此與粒子一樣真實，也讓作用力不必隔空瞬間傳遞。"
+    },
+    {
+      "term": "向量位勢",
+      "text": "磁場可寫成它的旋度。費曼主張在量子力學中它比磁場更基本，電子未碰到磁場也能受它影響。"
+    },
+    {
+      "term": "波茲曼分布",
+      "text": "溫度固定時，處於能量 E 的機率正比於 e 的 −E/kT 次方。大氣密度、化學反應速率與蒸發都由它決定。"
+    },
+    {
+      "term": "線性系統",
+      "text": "兩個輸入合起來的效果等於各自效果相加。振盪、電路與光學能共用同一套方法，就是因為這個性質。"
+    },
+    {
+      "term": "機率幅",
+      "text": "複數形式的量，絕對值平方為機率。第 III 冊以它為起點，沒有從波動方程式開始。"
+    }
+  ],
+  "structureNote": "三冊共 115 章：第 I 冊 52 章、第 II 冊 42 章、第 III 冊 21 章，本頁依主題合併為 24 條。台灣由天下文化出版中譯本，每卷再拆成數個分冊，借書時請看清楚卷號與章號。章名多處經過簡寫。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {
+      "no": "第 I 冊第 1–3 章",
+      "title": "原子與物理學的全貌",
+      "originalTitle": "Atoms in Motion; Basic Physics; The Relation of Physics to Other Sciences",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "把一滴水不斷放大，看見原子在動，再用這幅圖像解釋蒸發、溶解、壓縮升溫與燃燒。接著對照 1920 年以前與量子力學之後的世界觀：從粒子加上力，變成場與粒子不分，並坦白列出一堆尚未理出頭緒的基本粒子。第三章把物理連到化學、生物、天文、地質與心理學，主張這些分界只是人為方便。",
+      "points": [
+        "原子假說是資訊密度最高的一句話",
+        "學科界線不屬於自然界本身"
+      ]
+    },
+    {
+      "no": "第 I 冊第 4–6 章",
+      "title": "能量守恆、時空尺度與機率",
+      "originalTitle": "Conservation of Energy; Time and Distance; Probability",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "用小孩的積木比喻能量守恆：積木有時藏在箱子或髒水裡，但用公式把每個部分加總，數目永遠不變。再以「永動機不可能」推出槓桿與重力位能的公式。第五章展示從宇宙年齡到原子核、跨越數十個數量級的時間與距離怎麼量。第六章以擲硬幣與隨機漫步說明機率，走 N 步的平均離散程度約為 √N，並預告量子力學無法消除的不確定。",
+      "points": [
+        "守恆律可以在不知機制時就使用",
+        "隨機誤差隨次數的平方根增長"
+      ]
+    },
+    {
+      "no": "第 I 冊第 7–14 章",
+      "title": "牛頓力學",
+      "originalTitle": "Gravitation; Motion; Newton’s Laws; Momentum; Vectors; Force; Work and Potential Energy",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "由克卜勒的行星定律推出反平方重力，牛頓比較月球與蘋果的加速度，確認天上地下是同一種力。力學的用法以數值計算示範：把時間切成小段，逐步算出行星軌道。費曼強調 F = ma 並非定義，力的內容必須由重力、彈簧、摩擦等另外的定律提供。動量守恆由相對性推出，保守力則引出位能與場的概念。",
+      "points": [
+        "同一條重力定律管轄天體與地面",
+        "F = ma 要配上力的定律才有內容"
+      ]
+    },
+    {
+      "no": "第 I 冊第 15–17 章",
+      "title": "狹義相對論",
+      "originalTitle": "The Special Theory of Relativity; Relativistic Energy and Momentum; Space-Time",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "馬克士威方程式在伽利略變換下會變形，邁克生與莫雷又測不出地球的絕對運動，結論是必須改用勞侖茲變換。光鐘的簡單幾何就能推出時間變慢，緲子能從高空抵達地面便是證據。速度相加有新的規則，質量隨能量增加，得到 E = mc²。最後把時間與空間合成四維向量，能量與動量也是同一個向量的不同分量。",
+      "points": [
+        "運動中的時鐘走得較慢",
+        "能量與動量合為一體"
+      ]
+    },
+    {
+      "no": "第 I 冊第 18–25 章",
+      "title": "轉動、振盪與線性系統",
+      "originalTitle": "Rotation; The Harmonic Oscillator; Algebra; Resonance; Transients; Linear Systems",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "力矩與角動量在轉動中扮演力與動量的角色，陀螺受重力拉扯卻往旁邊走，可以由角動量向量的變化直接看出。諧振子則反覆出現在彈簧、電路與原子中。第二十二章從整數加法一路建構到複數，抵達 e 的 iθ 次方等於 cosθ + i sinθ，隨即用來解受力振盪與共振。線性系統可以疊加，所以複雜輸入能拆成簡單成分處理。",
+      "points": [
+        "複數讓振盪問題變成代數",
+        "共振是各領域共通的現象"
+      ]
+    },
+    {
+      "no": "第 I 冊第 26–33 章",
+      "title": "光學與電磁輻射",
+      "originalTitle": "Least Time; Geometrical Optics; Radiation; Interference; Diffraction; Refractive Index; Scattering; Polarization",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "從費馬的最短時間原理導出反射、折射與透鏡，再揭露底下的機制：加速的電荷會輻射。多個波源相加就有干涉與繞射，決定望遠鏡的解析度。折射率的來源是物質中的電子被光帶動而發出新的波，與原波疊加後相位落後，看起來像光變慢。同一套理論解釋天空為何是藍的，因為短波長散射強得多。",
+      "points": [
+        "加速電荷是輻射的來源",
+        "光在物質中變慢是疊加的結果"
+      ]
+    },
+    {
+      "no": "第 I 冊第 34–38 章",
+      "title": "視覺與量子行為",
+      "originalTitle": "Relativistic Effects in Radiation; Color Vision; Mechanisms of Seeing; Quantum Behavior; Wave and Particle Viewpoints",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "先談輻射的相對論效應，如都卜勒頻移與同步輻射，再岔到人眼：三種錐狀細胞如何決定色彩混合，昆蟲複眼的大小怎樣受繞射限制。隨後進入量子行為，比較子彈、水波與電子通過雙狹縫的結果，並說明一旦觀察電子走哪個孔，干涉就消失。不確定性原理可以估算氫原子的大小，也解釋原子為何不會塌掉。",
+      "points": [
+        "色彩部分是眼睛造成的結果",
+        "確認路徑會毀掉干涉"
+      ]
+    },
+    {
+      "no": "第 I 冊第 39–43 章",
+      "title": "分子運動論與統計力學",
+      "originalTitle": "Kinetic Theory of Gases; Statistical Mechanics; Brownian Movement; Applications; Diffusion",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "把氣體壓力算成分子撞擊器壁的總效果，得知溫度就是平均動能的量度。由大氣在重力下的平衡推出波茲曼分布，再推廣到任何能量。古典理論預測的比熱與黑體輻射都不對，普朗克的量子假設才救得回來。布朗運動讓人數出原子的數量。後段用同樣思路處理蒸發、化學反應速率、擴散與氣體導熱。",
+      "points": [
+        "溫度對應分子平均動能",
+        "古典統計的失敗指向量子力學"
+      ]
+    },
+    {
+      "no": "第 I 冊第 44–46 章",
+      "title": "熱力學與棘輪",
+      "originalTitle": "The Laws of Thermodynamics; Illustrations of Thermodynamics; Ratchet and Pawl",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "卡諾的論證不需要知道熱是什麼：若有引擎比可逆引擎更有效率，就能把熱平白搬往高溫處，所以最高效率只由兩個溫度決定。熵由此定義出來。第四十六章設計一個微型棘輪，看似能靠分子亂撞單向轉動而作功，但溫度相同時，掣子自己也會熱得亂跳，結果白忙一場。最後討論時間的方向從哪裡來。",
+      "points": [
+        "可逆引擎的效率是上限",
+        "第二定律的限制在分子層次依然有效"
+      ]
+    },
+    {
+      "no": "第 I 冊第 47–52 章",
+      "title": "聲音、波與對稱性",
+      "originalTitle": "Sound; Beats; Modes; Harmonics; Waves; Symmetry in Physical Laws",
+      "part": "第 I 冊 力學、輻射與熱",
+      "outline": "由氣體的力學推出波動方程式與聲速，兩個相近頻率相加產生拍，也引出群速度與相速度的差異。受限的波只能以特定模式振動，樂音可以拆成諧波，這就是傅立葉分析。最後一章整理物理定律的對稱性與守恆律，並用一個問題收尾：能不能只用語言向外星人說明左與右？弱作用不守宇稱，答案是可以。",
+      "points": [
+        "受限的波產生分立的模式",
+        "弱作用能分辨左右"
+      ]
+    },
+    {
+      "no": "第 II 冊第 1–4 章",
+      "title": "場與向量微積分",
+      "originalTitle": "Electromagnetism; Differential Calculus of Vector Fields; Vector Integral Calculus; Electrostatics",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "第一章先預覽整個電磁學，指出電力與重力同為反平方但強得驚人，物質之所以看來中性，是正負抵銷得極準確。接著建立工具：梯度、散度、旋度各代表什麼，高斯定理與斯托克斯定理如何把局部變化與邊界總量連起來。最後以庫侖定律與疊加原理處理靜電，得到電位與高斯定律。費曼要求讀者先能用畫面理解方程式。",
+      "points": [
+        "散度是源，旋度是環流",
+        "向量微積分是場的自然語言"
+      ]
+    },
+    {
+      "no": "第 II 冊第 5–12 章",
+      "title": "靜電學及其類比",
+      "originalTitle": "Gauss’ Law; The Electric Field in Various Circumstances; Electrostatic Energy; Dielectrics; Electrostatic Analogs",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "用高斯定律解對稱問題，並說明封閉導體空腔內沒有電場，是檢驗反平方律的精密方法。偶極、鏡像電荷、柵網等例子展示各種求解技巧。大氣電學一章講晴天的電場與雷雨雲如何替地球充電。介電質的行為由原子極化解釋。第十二章點出，熱傳導、薄膜形變、中子擴散與靜電服從同一條方程式，因此解也相同。",
+      "points": [
+        "空腔實驗能精確檢驗反平方律",
+        "相同的方程式有相同的解"
+      ]
+    },
+    {
+      "no": "第 II 冊第 13–17 章",
+      "title": "磁場與電磁感應",
+      "originalTitle": "Magnetostatics; The Magnetic Field; The Vector Potential; Induced Currents; The Laws of Induction",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "以載流導線旁的移動電荷說明，磁力與電力是同一件事在不同參考系的樣子。向量位勢看似計算工具，但阿哈諾夫－玻姆效應顯示，電子即使只經過磁場為零的區域，干涉條紋仍會移動，因此它具有物理意義。感應部分從法拉第的實驗談到馬達與發電機，並指出磁通量規則其實合併了兩種不同機制，還有失效的例外。",
+      "points": [
+        "電場與磁場的劃分取決於參考系",
+        "向量位勢在量子力學中不可少"
+      ]
+    },
+    {
+      "no": "第 II 冊第 18–21 章",
+      "title": "馬克士威方程組與最小作用量",
+      "originalTitle": "The Maxwell Equations; The Principle of Least Action; Solutions in Free Space; Solutions with Currents and Charges",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "舊的定律與電荷守恆互相矛盾，馬克士威補上隨時間變化的電場一項，矛盾消失，還多出以光速行進的波。第十九章是專題演講：物體為何彷彿知道哪條路徑的作用量最小？費曼說明量子力學的答案是所有路徑都有貢獻。隨後求出真空中的波，以及任意運動電荷的推遲位勢，看見影響總是延後抵達。",
+      "points": [
+        "位移電流使方程式自洽並預言電磁波",
+        "作用量原理可由量子路徑相加理解"
+      ]
+    },
+    {
+      "no": "第 II 冊第 22–24 章",
+      "title": "電路、共振腔與波導",
+      "originalTitle": "AC Circuits; Cavity Resonators; Waveguides",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "平常的電路理論是場論在低頻時的近似。費曼從阻抗與克希荷夫規則開始，再問電容器的頻率一直提高會怎樣：變化的電場產生磁場，磁場又修正電場，逐項加總後，兩片平板之間成了自行振盪的空腔。於是電路元件逐漸變成一個金屬罐。波導同樣有最低的截止頻率，低於它的波進不去。",
+      "points": [
+        "電路定律有適用的頻率範圍",
+        "電容器在高頻時變成共振腔"
+      ]
+    },
+    {
+      "no": "第 II 冊第 25–29 章",
+      "title": "相對論電動力學與場的能量",
+      "originalTitle": "Electrodynamics in Relativistic Notation; Transformations of the Fields; Field Energy and Momentum; Electromagnetic Mass; Motion of Charges",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "用四維向量改寫後，電磁定律明顯對所有等速觀察者相同，電場與磁場合成一個張量。場帶有能量與動量，坡印廷向量給出能量流向，有時結果很違反直覺，例如導線的能量從側面流入。計算點電荷自身場的能量會得到無限大，各種補救都不能令人滿意，費曼承認問題尚未解決。末章談帶電粒子在加速器中的聚焦。",
+      "points": [
+        "場本身攜帶動量與角動量",
+        "點電荷的自能困難延續到量子理論"
+      ]
+    },
+    {
+      "no": "第 II 冊第 30–33 章",
+      "title": "晶體、張量與折射反射",
+      "originalTitle": "The Internal Geometry of Crystals; Tensors; Refractive Index of Dense Materials; Reflection from Surfaces",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "晶體的週期排列只允許有限種對稱，差排則說明真實金屬為何比理論值軟。許多材料在不同方向上反應不同，力與變形或電場與極化之間的關係必須用張量表達。稠密物質中，原子感受到的電場受到鄰居影響，折射率公式要修正；金屬的折射率為複數，光因此只能穿入極淺一層，也因此反光。",
+      "points": [
+        "各向異性需要張量描述",
+        "複數折射率代表吸收"
+      ]
+    },
+    {
+      "no": "第 II 冊第 34–37 章",
+      "title": "物質的磁性",
+      "originalTitle": "The Magnetism of Matter; Paramagnetism and Magnetic Resonance; Ferromagnetism; Magnetic Materials",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "費曼先證明古典物理在熱平衡下得不出任何磁性，抗磁與順磁都必須靠量子力學。原子磁矩在磁場中只有分立的能階，照射適當頻率的電波可使它躍遷，這就是磁共振。鐵磁性來自電子自旋傾向同向排列，超過居禮溫度便瓦解。磁鐵分成許多磁區以降低能量，磁滯則來自磁區邊界移動時的阻礙。",
+      "points": [
+        "磁性本質上是量子現象",
+        "磁區解釋了磁化曲線與磁滯"
+      ]
+    },
+    {
+      "no": "第 II 冊第 38–41 章",
+      "title": "彈性與流體",
+      "originalTitle": "Elasticity; Elastic Materials; The Flow of Dry Water; The Flow of Wet Water",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "虎克定律推廣到立體材料後，可以算出樑的彎曲與挫曲，以及固體中的縱波與橫波。流體分兩章：先談沒有黏性的「乾水」，得到白努利定理與渦旋的行為，但它推論出的物體不受阻力，明顯不合事實。加入黏性成為「濕水」，流動形態由雷諾數決定，從平滑到產生渦流再到亂流。費曼說方程式已知，我們卻看不出它包含這些花樣。",
+      "points": [
+        "忽略黏性會得到荒謬結論",
+        "知道方程式不等於理解它的解"
+      ]
+    },
+    {
+      "no": "第 II 冊第 42 章",
+      "title": "彎曲空間",
+      "originalTitle": "Curved Space",
+      "part": "第 II 冊 電磁與物質",
+      "outline": "三種小蟲分別住在平面、球面與溫度不均的熱板上，牠們只靠量三角形與圓就能發現空間是否彎曲，而熱板與球面無法區分。愛因斯坦的重力理論說，質量讓周圍空間的球體半徑比由表面積推算的稍大。再由等效原理推出高處的鐘走得較快。自由運動的物體所走的路徑，會使自身時鐘經過的時間最長，重力於是化為幾何。",
+      "points": [
+        "內部測量就能得知空間彎曲",
+        "自由落體走固有時間最長的路"
+      ]
+    },
+    {
+      "no": "第 III 冊第 1–4 章",
+      "title": "機率幅與全同粒子",
+      "originalTitle": "Quantum Behavior; Wave and Particle Viewpoints; Probability Amplitudes; Identical Particles",
+      "part": "第 III 冊 量子力學",
+      "outline": "前兩章重述雙狹縫與不確定性，第三章訂出規則：機率是機率幅絕對值的平方，分不清的過程相加機率幅，分得清的相加機率。中子在晶體上的散射是好例子，自旋若翻轉就留下記號，干涉便消失。兩個全同粒子互換時機率幅可能相加或相減，分別是玻色子與費米子，前者造就雷射與超流氦，後者造就原子結構與物質的硬度。",
+      "points": [
+        "能否原則上分辨決定是否干涉",
+        "交換的正負號左右物質的性質"
+      ]
+    },
+    {
+      "no": "第 III 冊第 5–11 章",
+      "title": "自旋與雙態系統",
+      "originalTitle": "Spin One; Spin One-Half; Dependence of Amplitudes on Time; The Hamiltonian Matrix; The Ammonia Maser; Two-State Systems",
+      "part": "第 III 冊 量子力學",
+      "outline": "用串接的斯特恩－革拉赫儀器介紹基底狀態，只靠空間旋轉的要求就推導出自旋二分之一的轉換規則。時間變化由哈密頓矩陣掌管。氨分子的氮原子可以在平面上下兩側，兩個狀態互相滲透而使能階分裂，邁射便利用這兩個能階。同樣的數學解釋氫分子離子的鍵結、苯環的穩定、光的偏振，以及中性 K 介子的奇特振盪。",
+      "points": [
+        "基底的選擇類似座標軸",
+        "兩態互通必然造成能階分裂"
+      ]
+    },
+    {
+      "no": "第 III 冊第 12–15 章",
+      "title": "超精細分裂、晶格與半導體",
+      "originalTitle": "The Hyperfine Splitting in Hydrogen; Propagation in a Crystal Lattice; Semiconductors; The Independent Particle Approximation",
+      "part": "第 III 冊 量子力學",
+      "outline": "氫原子中電子與質子的自旋作用，把基態分成相距極小的能階，對應天文學家使用的 21 公分電波。晶格裡，電子有機率幅跳到鄰近原子，結果像波一樣自由穿過完美晶體，能量限制在一段能帶內。加入雜質便成為半導體，接面可以整流，兩個接面組成電晶體。最後把同樣方法用在自旋波與有機分子的共軛鍵。",
+      "points": [
+        "完美晶格不會阻擋電子",
+        "能帶與雜質決定半導體的特性"
+      ]
+    },
+    {
+      "no": "第 III 冊第 16–21 章",
+      "title": "從波函數到氫原子與超導",
+      "originalTitle": "Dependence of Amplitudes on Position; Symmetry and Conservation Laws; Angular Momentum; The Hydrogen Atom; Operators; Superconductivity",
+      "part": "第 III 冊 量子力學",
+      "outline": "把晶格間距縮到零，機率幅的方程式就成為薛丁格方程式，費曼提醒它無法從已知事物推導出來。接著把守恆律連到對稱性，解出氫原子並說明週期表。最後的專題講超導：大量電子對處於同一狀態時，波函數具有巨觀意義，可以解釋磁場被排出、環中磁通量只能取分立的值，以及兩塊超導體之間的約瑟夫森電流。",
+      "points": [
+        "對稱性在量子力學中直接給出守恆",
+        "超導讓量子波函數顯現在巨觀尺度"
+      ]
+    }
+  ],
+  "forWhom": "修過普通物理、想重新理解一遍的學生與教師，以及有微積分基礎的自學者。完全沒學過物理的人可從天下文化的《費曼的 6 堂 Easy 物理課》開始。",
+  "howToRead": "加州理工學院的網站 feynmanlectures.caltech.edu 提供英文版全文，可合法免費線上閱讀；此書仍受著作權保護，不屬於公有領域。不必從頭讀到尾：先挑第 I 冊第 1–4、7、22、26、37 章，第 II 冊第 12、19、42 章與第 III 冊第 1 章。書中習題很少，要另外找題目練習。",
+  "critique": "它當教科書的效果有爭議。費曼在序言中說自己對教學成效感到悲觀；1989 年版的序稱修課學生大量流失、旁聽的教師與研究生補上，共同作者山德士後來否認這種說法。許多教師認為它更適合已經學過一遍的人。內容停在一九六〇年代初：夸克、標準模型、微波背景輻射與混沌都不在內。個別論證也受過修正，1996 年帕龍多與埃斯帕尼奧爾指出，第 I 冊第 46 章的棘輪同時接觸兩個熱源，不可能可逆運轉，達不到費曼所說的卡諾效率。初版的不少錯誤已在後來版本更正。",
+  "related": [
+    "qed",
+    "griffiths-quantum-mechanics",
+    "quantum-theoretical-minimum",
+    "relativity",
+    "road-to-reality"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://en.wikipedia.org/wiki/The_Feynman_Lectures_on_Physics"
+  }
+}
