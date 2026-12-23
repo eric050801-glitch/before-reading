@@ -79,7 +79,7 @@ for (const [width, height] of [[390, 844], [360, 740], [820, 1180], [1280, 800]]
       await go(page, '#mine', `input[value=${size}]`);
       await page.check(`input[value=${size}]`);
       for (const [hash, sel] of [['#shelf', '.spine'], ['#find', '#q'], ['#mine', '.group'], ['#add', 'form.add'], ['#lists', '.list-link'],
-        [`#list-${realLists[0].id}`, '.entry'], ['#book-on-liberty', '[role=tab]']]) {
+        [`#list-${realLists[0].id}`, '.entry'], ['#book-bible', '[role=tab]'], ['#book-on-liberty', '[role=tab]']]) {
         await go(page, hash, sel);
         assert.deepEqual(await layout(page), clean, `${size} ${hash}`);
       }

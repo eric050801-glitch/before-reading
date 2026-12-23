@@ -233,7 +233,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 .hero-text h1 { margin: 2px 0 0; font-size: 1.55rem; line-height: 1.3; }
 .hero-text .hero-cat { margin: 0; font-weight: 600; }
 .hero-text .orig { font-style: italic; }
-.hero-text .facts span { white-space: nowrap; }
+.hero-text .facts span { display: inline-block; }
 .hero-text .facts span:not(:last-child)::after { content: "・"; opacity: .6; }
 .stamp-slot { position: absolute; top: calc(12px + env(safe-area-inset-top)); right: 18px; }
 .desk { max-width: 760px; margin-inline: auto; padding: 24px 18px 6px; }
