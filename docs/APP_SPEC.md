@@ -51,7 +51,7 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
 
 ### 找書
 - 一個搜尋框，邊打邊搜站內書（書名、別名、原文名、作者、標籤、一句話；不分大小寫、全半形、忽略空白與標點），可用語言、難度、分類篩選。
-- 下方「上網找更多書」：按下後查 Open Library（`https://openlibrary.org/search.json?q=…&limit=20&fields=key,title,author_name,first_publish_year,language,cover_i,isbn,edition_count,subject`），失敗再試 Google Books（`https://www.googleapis.com/books/v1/volumes?q=…&maxResults=20`）。10 秒逾時，可取消前一次。離線、被擋、429 都要有清楚的說明，並直接給圖書館查詢連結當替代。結果可「加入書單」，加入後成為自訂書（id 前綴 `u-`），有自己的書籍頁。
+- 下方「上網找更多書」：按下後查 Open Library（`https://openlibrary.org/search.json?q=…&limit=20&fields=key,title,author_name,first_publish_year,language,cover_i,isbn,edition_count,subject`），失敗或查無結果再試 Google Books；書名只有一兩個字時改查 `title:"…"`，因為 Open Library 會拒絕太短的查詢（`https://www.googleapis.com/books/v1/volumes?q=…&maxResults=20`）。10 秒逾時，可取消前一次。離線、被擋、429 都要有清楚的說明，並直接給圖書館查詢連結當替代。結果可「加入書單」，加入後成為自訂書（id 前綴 `u-`），有自己的書籍頁。
 - 自訂書還沒有大綱時，書籍頁顯示：「複製提示詞」（內含本專案 JSON 格式要求與該書資訊，拿去問任何 AI）與「貼上大綱」（貼 JSON，驗證後存入；錯誤訊息要說得出哪個欄位有問題；可容忍外層 ```json 包裹）。
 
 ### 我的書單
