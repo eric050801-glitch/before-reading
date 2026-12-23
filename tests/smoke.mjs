@@ -128,7 +128,11 @@ await test('書籍頁：分頁鍵盤切換、章節進度、狀態、筆記、�
   assert.ok(borrow.indexOf('Project Gutenberg（英文）') < borrow.indexOf('免費全文搜尋'));
   const tpml = await page.getAttribute('#panel-borrow a[href*="book.tpml"]', 'href');
   assert.ok(tpml.includes(encodeURIComponent('論自由')));
-  assert.equal(await page.locator('#panel-borrow a[href*="ntpclib"]').getAttribute('data-copy'), '論自由');
+  const ntpc = page.locator('#panel-borrow a[href*="ntpclib"]');
+  assert.ok((await ntpc.getAttribute('href')).includes(encodeURIComponent('論自由')));
+  assert.equal(await ntpc.getAttribute('data-copy'), null);
+  // 沒有查詢網址的圖書館：複製書名並開首頁
+  assert.equal(await page.locator('#panel-borrow a[href*="www.library.taichung.gov.tw"]').getAttribute('data-copy'), '論自由');
   await page.reload();
   await page.waitForSelector('[role=tab]');
   assert.equal(await page.inputValue('#note'), '第二章再讀一次');
@@ -244,6 +248,24 @@ await test('線上查書成功、加入書單', {
   await page.click('#online a[href^="#book-u-"]');
   await page.waitForSelector('#paste');
   assert.match(await page.textContent('.hero'), /原文英文/);
+});
+
+const asked = [];
+await test('線上查書：兩個字的書名改查書名欄位', {
+  routes: (c) => c.route(OL, (r) => {
+    const q = new URL(r.request().url()).searchParams.get('q');
+    asked.push(q);
+    // 和真的 Open Library 一樣，太短的一般查詢會回 422
+    if (!q.startsWith('title:') && [...q].length < 3) return r.fulfill({ status: 422, headers: cors, json: { detail: [] } });
+    return r.fulfill({ headers: cors, json: { docs: [{ title: '三体', author_name: ['刘慈欣'], first_publish_year: 2008, language: ['chi'] }] } });
+  }),
+}, async (page) => {
+  await go(page, '#find', '#q');
+  await page.fill('#q', '三體');
+  await page.click('#go');
+  await page.waitForSelector('[data-add="0"]');
+  assert.deepEqual(asked, ['title:"三體"']);
+  assert.ok(await page.locator('#online .elsewhere .lib').count() > 3);
 });
 
 await test('線上查書 429', {

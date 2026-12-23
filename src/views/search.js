@@ -48,22 +48,20 @@ export function render(el, _id, ctx) {
     const o = state.online;
     if (!o) { out.innerHTML = ''; return; }
     if (o.loading) { out.innerHTML = '<p class="note">查詢中…</p>'; return; }
-    if (o.error) {
-      const libs = await loadLibraries();
-      if (state.online !== o || ctx.stale()) return;
-      const links = sortLibraries(libs ?? [], '').filter((l) => l.group !== 'fulltext').map((l) => libraryButton(l, libraryQuery(l, { title: o.q }))).join('');
-      out.innerHTML = `<p class="warn">${MESSAGES[o.error] ?? MESSAGES.http}</p>
-        ${links ? `<p>直接到這些地方查「${esc(o.q)}」：</p><ul class="libs">${links}</ul>` : '<p class="note">圖書館連結清單也暫時載不到，請直接到圖書館網站查詢。</p>'}`;
-      return;
-    }
+    const libs = await loadLibraries();
+    if (state.online !== o || ctx.stale()) return;
+    const links = sortLibraries(libs ?? [], '').filter((l) => l.group !== 'fulltext').map((l) => libraryButton(l, libraryQuery(l, { title: o.q }))).join('');
+    const elsewhere = (open) => (links ? `<details class="elsewhere"${open ? ' open' : ''}><summary>到圖書館或書店查「${esc(o.q)}」</summary><ul class="libs">${links}</ul></details>`
+      : '<p class="note">圖書館連結清單暫時載不到，請直接到圖書館網站查詢。</p>');
+    if (o.error) { out.innerHTML = `<p class="warn">${MESSAGES[o.error] ?? MESSAGES.http}</p>${elsewhere(true)}`; return; }
     out.innerHTML = o.items.length
       ? `<p class="note">${esc(o.source)} 找到 ${o.items.length} 筆「${esc(o.q)}」</p><ul class="rows">${o.items.map((it, i) => {
         const have = store.customBooks().find((c) => sameBook(c, it));
         return `<li class="row plain"><span class="row-text"><span class="row-title serif">${esc(it.title)}</span>
           <span class="meta">${[it.author, it.year, it.language].filter(Boolean).map(esc).join('　')}</span></span>
           ${have ? `<a class="btn ghost" href="#book-${esc(have.id)}">查看</a>` : `<button type="button" class="btn ghost" data-add="${i}">加入書單</button>`}</li>`;
-      }).join('')}</ul>`
-      : `<p>${esc(o.source)} 沒有找到「${esc(o.q)}」。試試原文書名，或到「我的書單」手動新增。</p>`;
+      }).join('')}</ul>${elsewhere(false)}`
+      : `<p>線上書目沒有找到「${esc(o.q)}」。試試原文書名，或到「我的書單」手動新增。</p>${elsewhere(true)}`;
   };
 
   const run = async () => {

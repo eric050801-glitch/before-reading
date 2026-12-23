@@ -37,24 +37,36 @@ function item(title, authors, year, langs, isbn) {
   };
 }
 
+async function openLibrary(q, signal) {
+  // Open Library 不收三個字以下的一般查詢，但中文書名常常只有兩個字，改成指定書名欄位就可以
+  const text = [...q].length < 3 ? `title:"${q.replace(/["\\]/g, '')}"` : q;
+  const d = await getJson(`https://openlibrary.org/search.json?q=${encodeURIComponent(text)}&limit=20&fields=key,title,author_name,first_publish_year,language,isbn`, signal);
+  return { source: 'Open Library', items: (d.docs ?? []).map((x) => item(x.title, x.author_name, x.first_publish_year, x.language, x.isbn?.[0])).filter((x) => x.title) };
+}
+
+async function googleBooks(q, signal) {
+  const d = await getJson(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=20`, signal);
+  return {
+    source: 'Google Books',
+    items: (d.items ?? []).map(({ volumeInfo: v = {} }) => item(v.title, v.authors, parseInt(v.publishedDate, 10), v.language ? [v.language] : [], v.industryIdentifiers?.[0]?.identifier)).filter((x) => x.title),
+  };
+}
+
 export async function searchOnline(q, signal) {
-  const query = encodeURIComponent(q);
+  let first;
   try {
-    const d = await getJson(`https://openlibrary.org/search.json?q=${query}&limit=20&fields=key,title,author_name,first_publish_year,language,cover_i,isbn,edition_count,subject`, signal);
-    return { source: 'Open Library', items: (d.docs ?? []).map((x) => item(x.title, x.author_name, x.first_publish_year, x.language, x.isbn?.[0])).filter((x) => x.title) };
-  } catch (first) {
-    if (first.kind === 'cancelled' || first.kind === 'offline') throw first;
-    try {
-      const d = await getJson(`https://www.googleapis.com/books/v1/volumes?q=${query}&maxResults=20`, signal);
-      return {
-        source: 'Google Books',
-        items: (d.items ?? []).map(({ volumeInfo: v = {} }) => item(v.title, v.authors, parseInt(v.publishedDate, 10), v.language ? [v.language] : [], v.industryIdentifiers?.[0]?.identifier)).filter((x) => x.title),
-      };
-    } catch (second) {
-      if (second.kind === 'cancelled') throw second;
-      // 任一邊是限流或逾時，比「被擋」更能說明狀況
-      const kinds = [first.kind, second.kind];
-      throw new SearchError(['ratelimit', 'timeout', 'offline', 'blocked', 'http'].find((k) => kinds.includes(k)));
-    }
+    first = await openLibrary(q, signal);
+    if (first.items.length) return first;
+  } catch (e) {
+    if (e.kind === 'cancelled' || e.kind === 'offline') throw e;
+    first = e;
+  }
+  // 查不到也換 Google Books 再試一次，它的中文書比較多
+  try { return await googleBooks(q, signal); } catch (second) {
+    if (second.kind === 'cancelled') throw second;
+    if (!(first instanceof SearchError)) return first;
+    // 任一邊是限流或逾時，比「被擋」更能說明狀況
+    const kinds = [first.kind, second.kind];
+    throw new SearchError(['ratelimit', 'timeout', 'offline', 'blocked', 'http'].find((k) => kinds.includes(k)));
   }
 }

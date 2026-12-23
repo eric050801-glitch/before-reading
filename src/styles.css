@@ -181,7 +181,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 .no-outline .btn { margin-bottom: 1rem; }
 .paste label, .add label, .book-foot label, .box label { display: block; font-weight: 700; margin: 12px 0 4px; }
 .paste .btn, .box .btn { margin-top: 10px; }
-.repaste summary { min-height: 44px; cursor: pointer; color: var(--accent); }
+.repaste summary, .elsewhere summary { min-height: 44px; cursor: pointer; color: var(--accent); }
 
 .progress { display: flex; align-items: center; gap: 12px; font-size: max(13px, .85rem); }
 .progress progress { flex: 1; }
