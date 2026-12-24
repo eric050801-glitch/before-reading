@@ -261,7 +261,8 @@
         "rank": 2,
         "title": "宗教經驗之種種",
         "original": "The Varieties of Religious Experience",
-        "author": "威廉．詹姆斯"
+        "author": "威廉．詹姆斯",
+        "id": "varieties-of-religious-experience"
       },
       {
         "rank": 3,
@@ -1251,7 +1252,8 @@
       {
         "rank": 8,
         "title": "窮查理的普通常識",
-        "author": "查理．蒙格"
+        "author": "查理．蒙格",
+        "id": "poor-charlies-almanack"
       },
       {
         "rank": 9,

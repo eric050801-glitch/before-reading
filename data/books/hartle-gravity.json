@@ -307,6 +307,6 @@
   "spoiler": false,
   "toc": {
     "status": "verified",
-    "source": "https://api.crossref.org/works?filter=isbn:9781009042604&rows=60"
+    "source": "https://doi.org/10.1017/9781009042604"
   }
 }

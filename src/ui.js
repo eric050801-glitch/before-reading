@@ -98,7 +98,9 @@ export function fitSpines(root = document) {
 
 // 小書封只當色塊認書，書名就在旁邊，不重複塞字
 export function cover(b, kind = 'small') {
-  const title = kind === 'large' ? `<span class="cover-title">${columns(shortTitle(b.title)).map((c) => `<span>${esc(c)}</span>`).join('')}</span>` : '';
+  // 封面比書脊矮，太長的一欄再拆開，字才不會縮到看不清
+  const cols = columns(shortTitle(b.title)).flatMap((c) => (widthOf(c) > 9 ? columns(c) : [c]));
+  const title = kind === 'large' ? `<span class="cover-title">${cols.map((c) => `<span>${esc(c)}</span>`).join('')}</span>` : '';
   return `<span class="cover cover-${kind} ${bindingOf(b)}" style="${clothStyle(b)}" aria-hidden="true">${title}</span>`;
 }
 

@@ -1,0 +1,211 @@
+{
+  "id": "maybe-you-should-talk-to-someone",
+  "title": "也許你該找人聊聊",
+  "originalTitle": "Maybe You Should Talk to Someone: A Therapist, HER Therapist, and Our Lives Revealed",
+  "author": "蘿蕊．葛利布",
+  "authorOriginal": "Lori Gottlieb",
+  "year": 2019,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "psychology",
+  "classNo": "170",
+  "tags": [
+    "心理治療",
+    "回憶錄",
+    "失落",
+    "改變",
+    "人際關係"
+  ],
+  "difficulty": 1,
+  "oneLiner": "心理師自己也去接受治療，從診療椅兩側看人怎麼面對失落與改變。",
+  "guide": [
+    "葛利布是洛杉磯的心理師，也是專欄作家。交往兩年、準備結婚的男友突然提分手，她崩潰到連工作都受影響，於是去找一位叫溫德爾的心理師。這本回憶錄同時寫兩件事：她怎麼治療別人，別人怎麼治療她。",
+    "書中主要跟著四位個案：說話刻薄的電視編劇約翰、新婚就得知罹癌的茱莉、快滿七十歲且滿心悔恨的麗塔、總是選錯對象的夏綠蒂。五條線交錯前進，中間插入她從影視業、醫學院轉行的經過。",
+    "它回答的問題很實際：心理治療到底在做什麼，為什麼聊天能讓人改變？作者把理論藏在對話後面，讀起來像小說。",
+    "讀的時候可以留意，每個人一開始說的困擾，和後來真正談到的事，中間差了多少；也看看治療師在哪些時刻選擇不說話。"
+  ],
+  "philosophy": [
+    "作者相信，心理師與個案同樣會害怕、自欺、想要被喜歡，治療有效的一大部分來自兩個人之間真實的關係。知道自己為什麼這樣還不夠，要在生活裡做出不同的事。",
+    "她也認為人常把自己困在一個說了太久的故事裡，別人成了反派，自己成了受害者。治療師像編輯，幫忙看出故事漏掉的情節。死亡、孤獨、自由與意義這些終極問題，會躲在日常抱怨的底下。"
+  ],
+  "keyPoints": [
+    {
+      "title": "表面問題只是入口",
+      "text": "個案帶來的困擾常常不是最痛的地方。作者自己以為在哀悼分手，後來才發現還有更大的失落與恐懼。"
+    },
+    {
+      "title": "關係就是工具",
+      "text": "個案會把平常待人的方式帶進診間。治療師指出此刻兩人之間發生的事，往往比給建議更有用。"
+    },
+    {
+      "title": "愚蠢的慈悲",
+      "text": "朋友為了安慰而一味附和，可能讓人繼續卡住。有智慧的慈悲則會溫和地說出對方不想聽的話。"
+    },
+    {
+      "title": "改變也是失去",
+      "text": "即使真心想要改變，人也會捨不得熟悉的痛苦。猶豫、停頓和退步都屬於改變過程的一部分。"
+    },
+    {
+      "title": "痛苦不必比大小",
+      "text": "癌症與失戀看似不能相比，但拿別人更慘的遭遇來否定自己的感受，只會讓人更難處理它。"
+    },
+    {
+      "title": "自由在反應之間",
+      "text": "很多時候困住人的是想像出來的牢籠，旁邊其實有出口。走出去代表要為自己的生活負責。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "主訴",
+      "text": "讓人決定來求助的問題，可能是恐慌、分手，也可能只是一種卡住的感覺。"
+    },
+    {
+      "term": "移情與反移情",
+      "text": "個案把過去對重要他人的感受放到治療師身上，治療師對個案產生的個人反應則是反移情。"
+    },
+    {
+      "term": "改變階段",
+      "text": "普羅查斯卡等人的模型，把改變分成懵懂、沉思、準備、行動、維持等階段。"
+    },
+    {
+      "term": "終極關懷",
+      "text": "亞隆整理的四個人生根本課題：死亡、孤獨、自由、無意義。"
+    },
+    {
+      "term": "同儕諮詢",
+      "text": "治療師定期聚會討論困難個案，藉同行的眼光發現自己的盲點。"
+    }
+  ],
+  "structureNote": "原書五十八個短章，每章各有標題，分成四個部分，幾位個案的故事交錯出現。這裡依內容把相鄰章節合併成十一條，標題為整理時所加。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {
+      "no": "第 1–3 章",
+      "title": "刻薄的個案與突來的分手",
+      "originalTitle": "Idiots; If the Queen Had Balls; The Space of a Step",
+      "outline": "約翰第一次來，不停罵身邊的人都是白痴，還說寧可付現金，免得太太知道他在看心理師。同一段時間，作者的男友在睡前宣布，他不想再和一個八歲孩子同住，兩人因此分手。她隔天還要準備早餐、送兒子上學，並且照常看診，專業角色與私人崩潰擠在同一天。",
+      "points": [
+        "毒舌往往是保護自己的方法",
+        "心理師懂道理也照樣會痛"
+      ]
+    },
+    {
+      "no": "第 4–7 章",
+      "title": "承認自己需要幫助",
+      "originalTitle": "The Smart One or the Hot One; Namast'ay in Bed; Finding Wendell; The Beginning of Knowing",
+      "outline": "作者反覆偵查前男友的動態，向朋友討安慰，大家都罵他混蛋，她卻沒有好轉。朋友提議她找人聊聊，她為此編了藉口，說是替別人打聽，才找到溫德爾。頭幾次會談她滔滔不絕地控訴，只想讓對方同意男友有錯。溫德爾沒有附和，反而說她哀悼的事情可能比分手更大。",
+      "points": [
+        "附和不一定是幫忙",
+        "找心理師的人也會隱瞞真正目的"
+      ]
+    },
+    {
+      "no": "第 8–12 章",
+      "title": "個案登場與轉行的往事",
+      "originalTitle": "Rosie; Snapshots of Ourselves; The Future Is Also the Present; Goodbye, Hollywood; Welcome to Holland",
+      "outline": "約翰寧可談家裡的狗，也不談自己。作者回憶曾在電視台參與醫療影集，因為對真實病人著迷而去念醫學院。茱莉在蜜月期間發現罹癌，她要的是一位肯陪她面對的人，不必是癌症專家。兩人讀到一篇以荷蘭為喻的短文：原本計畫去義大利，飛機卻降落在別處，只能學著認識這裡。",
+      "points": [
+        "人用什麼話題迴避也是線索",
+        "失去計畫中的未來也需要哀悼"
+      ]
+    },
+    {
+      "no": "第 13–17 章",
+      "title": "孩子、生育與放下預設",
+      "originalTitle": "How Kids Deal with Grief; Harold and Maude; Hold the Mayo; The Whole Package; Without Memory or Desire",
+      "outline": "作者思考兒子如何面對男友離開，並回顧自己離開醫學院改做記者，接近四十歲時以捐精懷孕、獨自生子，後來才走向臨床心理。她引用精神分析師比昂的提醒：治療師進診間時要放下記憶與欲望，不要帶著預設的劇本去聽。",
+      "points": [
+        "孩子需要誠實而簡短的說明",
+        "轉行常是多次修正的結果"
+      ]
+    },
+    {
+      "no": "第 18–24 章",
+      "title": "諮詢小組與各自的牢籠",
+      "originalTitle": "Fridays at Four; What We Dream Of; The First Confession; Therapy with a Condom On; Jail; Trader Joe's; Hello, Family",
+      "outline": "每週五下午作者與同行討論個案，也討論該不該終止治療。約翰人在片場，兩人只好用視訊會談，隔著螢幕少了很多訊息。溫德爾用一幅漫畫提醒她：囚犯緊抓鐵欄搖晃，左右兩側其實沒有柵欄。茱莉決定去超市當收銀員，麗塔則隔著門羨慕鄰居一家人回家時的熱鬧。",
+      "points": [
+        "牢籠旁邊可能就有出口",
+        "時間有限時想做的事會改變"
+      ]
+    },
+    {
+      "no": "第 25–30 章",
+      "title": "界線、偷查與癮",
+      "originalTitle": "The UPS Guy; Embarrassing Public Encounters; Wendell's Mother; Addicted; The Rapist; On the Clock",
+      "outline": "治療師在街上、餐廳碰到個案時該怎麼辦？作者自己也越了線，深夜上網搜尋溫德爾，讀到他母親談家庭的訪問，之後說話變得不自然，最後只好坦白。夏綠蒂只承認喝一點酒，卻在候診室認識同樣在看診的男子，重演舊有的選擇。這幾章也談收費與時間限制的意義。",
+      "points": [
+        "祕密會改變診間裡的關係",
+        "熟悉感可能把人帶回舊傷"
+      ]
+    },
+    {
+      "no": "第 31–36 章",
+      "title": "找不到原因的病與想要的速度",
+      "originalTitle": "My Wandering Uterus; Emergency Session; Karma; Just Be; Would You Rather?; The Speed of Want",
+      "outline": "作者一直有疲倦、起疹子等症狀，看過多位醫師仍無診斷，有人暗示是心理因素，她不敢告訴別人。這讓她體會到被懷疑的感受，也明白自己為何急著抓住婚姻。其他線上，幾位個案都在學著忍受不確定。她並批評速效文化：人們想立刻解決痛苦，診所也被要求像商品一樣推銷自己。",
+      "points": [
+        "不明的身體症狀會讓人孤立",
+        "速效期待和治療的節奏衝突"
+      ]
+    },
+    {
+      "no": "第 37–41 章",
+      "title": "約翰的祕密與改變的階段",
+      "originalTitle": "Ultimate Concerns; Legoland; How Humans Change; Fathers; Integrity Versus Despair",
+      "outline": "約翰終於說出他一直不提的事：一次開車去樂高樂園的路上發生車禍，年幼的兒子蓋比過世，他多年來都在自責。作者以亞隆的四項終極關懷與改變階段模型，解釋為什麼人要花那麼久才開口。麗塔的部分引用艾瑞克森，她在老年回顧一生只看見悔恨，並覺得不值得過好日子。",
+      "points": [
+        "刻薄底下可能是沒說出的哀悼",
+        "自我懲罰也會變成習慣"
+      ]
+    },
+    {
+      "no": "第 42–45 章",
+      "title": "面對死亡時說什麼",
+      "originalTitle": "My Neshama; What Not to Say to a Dying Person; Boyfriend's Email; Wendell's Beard",
+      "outline": "茱莉的癌症復發，親友急著說樂觀的話或給療法建議，讓她更孤單。她開始規畫自己的告別式，也談丈夫往後的生活，治療師能做的多半是陪著，不急著修補。作者自己也重讀前男友的信件，看出當初雙方都在迴避不合的地方，她的憤怒慢慢鬆開。",
+      "points": [
+        "承認無能為力有時就是安慰",
+        "回頭看會發現自己也參與了迴避"
+      ]
+    },
+    {
+      "no": "第 46–51 章",
+      "title": "鬆動的防衛",
+      "originalTitle": "The Bees; Kenya; Psychological Immune System; Counseling Versus Therapy; Deathzilla; Dear Myron",
+      "outline": "作者介紹心理免疫系統的概念，人對挫折的復原通常比自己預期的快。約翰願意讓太太一起來談，兩人終於能談兒子。茱莉以黑色幽默打理後事。麗塔與鄰居邁倫漸漸親近，卻因害怕而退開；她寫下一封長信，承認過去沒有在丈夫傷害孩子時挺身保護他們。",
+      "points": [
+        "分享哀傷能讓伴侶重新靠近",
+        "道歉不能要求對方原諒"
+      ]
+    },
+    {
+      "no": "第 52–58 章",
+      "title": "告別與句點",
+      "originalTitle": "Mothers; The Hug; Don't Blow It; It's My Party and You'll Cry if You Want To; Happiness Is Sometimes; Wendell; A Pause in the Conversation",
+      "outline": "茱莉過世，作者參加告別式，並思考治療師能怎麼哀悼個案。麗塔原先打算滿七十歲時若仍不快樂就結束生命，生日那天卻有一群新朋友陪她慶祝。夏綠蒂開始做出不同的選擇。作者也準備結束和溫德爾的會談，把治療的結束看成一段可以再接上的對話。",
+      "points": [
+        "結束也是治療的一部分",
+        "快樂是有時出現，不會一直都在"
+      ]
+    }
+  ],
+  "forWhom": "好奇心理治療在做什麼、正在考慮求助，或剛經歷分手與失去的人。書中談到癌症、喪子、自殺念頭與家庭暴力，狀態不好時可以慢慢讀。",
+  "howToRead": "照順序讀，因為個案的故事分散在各章。章節很短，適合一次讀幾章。不想看作者轉行經歷的人可略過第 11、16 章前後的回顧。喜歡這種寫法可接著讀亞隆《愛情劊子手》。",
+  "critique": "這是回憶錄，不是療效研究。作者說明個案的身分與細節經過更動，也有把不同人的經歷合併的情形，所以故事的完整轉折不能當成證據。書中個案多半負擔得起長期自費會談，對等不到或付不起治療的人著墨很少。改變階段模型流傳很廣，但各階段的界線與依階段介入的效果在研究上有爭議。治療關係與療效有關，這點有相當多研究支持，不過關聯多半來自相關資料，不同疾患也可能需要特定療法或藥物。另有讀者對公開個案故事、上網搜尋自己的心理師等行為感到不安，作者本人也在書中承認後者的問題。",
+  "related": [
+    "loves-executioner",
+    "body-keeps-the-score",
+    "mans-search-for-meaning",
+    "road-less-traveled",
+    "courage-to-be-disliked"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "partial",
+    "source": "https://www.inquirer.com/arts/books/lori-gottlieb-book-review-maybe-you-should-talk-to-someone-20190821.html"
+  }
+}

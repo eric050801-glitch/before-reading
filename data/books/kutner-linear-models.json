@@ -1,0 +1,69 @@
+{
+  "id": "kutner-linear-models",
+  "title": "應用線性統計模型",
+  "altTitles": ["ALSM", "KNNL"],
+  "originalTitle": "Applied Linear Statistical Models",
+  "author": "麥可．庫特納、克里斯多福．納赫茲海姆、約翰．內特、威廉．李",
+  "authorOriginal": "Michael H. Kutner, Christopher J. Nachtsheim, John Neter, William Li",
+  "year": 1974,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "statistics",
+  "classNo": "510",
+  "tags": ["迴歸分析", "變異數分析", "實驗設計", "模型診斷", "教科書"],
+  "difficulty": 2,
+  "oneLiner": "迴歸與變異數分析是同一個線性模型，重點在配適後怎麼檢查與補救。",
+  "guide": [
+    "廣告費和銷售額有什麼關係？四種包裝哪一種賣得最好？前者用迴歸，後者用變異數分析，課堂上常當成兩門課。這本近一千四百頁的教科書把兩者放進同一個線性模型架構，並回答實務上最麻煩的問題：模型假設不成立時怎麼辦？",
+    "前半是迴歸：先用一個解釋變數把估計、檢定、診斷講到底，再推廣到多元迴歸、選模型、共線性、自相關與邏輯斯迴歸。後半是變異數分析與實驗設計：從單因子、雙因子到隨機效果、區集、重複測量與反應曲面。",
+    "書的寫法很固定：模型、假設、估計、推論、診斷、補救，再配一個從頭算到尾的小型資料。讀每章時可以先找出模型的假設有哪幾條，再看作者用哪種圖或檢定逐條檢查，以及違反時改用什麼方法。"
+  ],
+  "philosophy": [
+    "作者重視應用與理解的平衡：給出公式與主要推導，但每一步都用真實情境說明用途。他們認為殘差分析與補救措施和參數估計同樣重要，因此另立多章處理。",
+    "內容寧可寫得詳細重複，也不求簡潔，讓學生能自學，也讓從業者查閱。電腦輸出用來示範解讀，不綁定單一軟體。"
+  ],
+  "keyPoints": [
+    {"title": "先畫圖再下結論", "text": "殘差對配適值的散布圖能看出非線性、變異不等與離群值，應該在相信任何 p 值之前完成。"},
+    {"title": "係數是條件效果", "text": "多元迴歸的係數，是其他變數固定時的平均變化。加入或移除相關的變數，係數大小甚至正負號都可能改變。"},
+    {"title": "額外平方和", "text": "比較完整模型與縮減模型的誤差平方和，就能檢定任何一組係數，這個想法統一了書中大多數 F 檢定。"},
+    {"title": "共線性的影響", "text": "解釋變數高度相關時，個別係數的標準誤會變大、估計不穩定，但在原資料範圍內的預測未必變差。"},
+    {"title": "變異數分析也是迴歸", "text": "把組別編碼成指標變數後，變異數分析就是迴歸。各格樣本數不等時，這種寫法特別有用。"},
+    {"title": "多重比較要付代價", "text": "同時做很多比較會提高整體犯錯率。Tukey 適合兩兩比較，Scheffé 適合任意對比，邦費羅尼適合事先指定的少數比較。"}
+  ],
+  "concepts": [
+    {"term": "一般線性檢定", "text": "以縮減模型與完整模型的誤差平方和差距構成 F 統計量，用來判斷限制條件是否合理。"},
+    {"term": "變異數膨脹因子", "text": "因解釋變數彼此相關，使某係數的變異數放大的倍數，常用來診斷共線性。"},
+    {"term": "槓桿值與 Cook 距離", "text": "槓桿值衡量某筆資料的解釋變數離中心多遠，Cook 距離衡量刪掉它之後配適值整體改變多少。"},
+    {"term": "Box–Cox 轉換", "text": "以概似法挑選反應變數的冪次轉換，改善殘差的常態性與變異數相等。"},
+    {"term": "共變異數分析", "text": "在比較各組時同時調整一個連續變數，以減少誤差變異，前提是各組斜率相同。"}
+  ],
+  "structureNote": "依第 5 版（McGraw-Hill，2005）：六部三十章，前十四章另以《Applied Linear Regression Models》單獨出版。第 1 版於 1974 年由內特與瓦瑟曼合著，庫特納等人後來加入。以下按主題合併為十六條；第 1–18 章章名經比對，第 19–30 章的章名未能逐一核對。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {"no": "第 1–2 章", "title": "簡單線性迴歸與推論", "originalTitle": "Linear Regression with One Predictor Variable; Inferences in Regression and Correlation Analysis", "part": "第一部 簡單線性迴歸", "outline": "以零件批量與所需工時的資料，用最小平方法估計直線，再加入常態誤差假設，推導斜率的 t 檢定與信賴區間。區分平均反應的信賴區間與單一新觀測值的預測區間，並用變異數分析表與一般線性檢定重述同一個檢定，最後談相關係數。", "points": ["預測區間永遠比信賴區間寬", "關聯不代表因果"]},
+    {"no": "第 3 章", "title": "診斷與補救", "originalTitle": "Diagnostics and Remedial Measures", "part": "第一部 簡單線性迴歸", "outline": "列出模型可能出錯的幾種方式：關係非線性、誤差變異不等、誤差相關、離群值、非常態與漏掉變數，各配一種殘差圖。再介紹 Brown–Forsythe、Breusch–Pagan 與配適不足檢定。補救方法包括轉換變數、Box–Cox 法，以及 lowess 平滑曲線。", "points": ["轉換 X 處理曲線，轉換 Y 處理變異不等"]},
+    {"no": "第 4–5 章", "title": "聯合推論與矩陣表示", "originalTitle": "Simultaneous Inferences and Other Topics in Regression Analysis; Matrix Approach to Simple Linear Regression Analysis", "part": "第一部 簡單線性迴歸", "outline": "同時估計截距與斜率、或同時預測多個點時，用邦費羅尼、Working–Hotelling 與 Scheffé 法維持整體信心水準，也談過原點的迴歸與由 Y 反推 X。接著補足矩陣運算，把最小平方估計、殘差與變異數改寫成矩陣形式，並定義帽子矩陣。", "points": ["矩陣寫法讓多元迴歸不需重新推導"]},
+    {"no": "第 6–7 章", "title": "多元迴歸", "originalTitle": "Multiple Regression I; Multiple Regression II", "part": "第二部 多元線性迴歸", "outline": "以兒童攝影連鎖店的銷售資料示範多元迴歸的估計、檢定與預測。再引入額外平方和，拆解每個變數在其他變數之後的貢獻，由此檢定單一或一組係數，並定義偏判定係數。最後以體脂肪資料展示共線性如何讓係數與檢定變得不穩定。", "points": ["變數進入順序會影響額外平方和", "整體顯著但個別不顯著，常是共線性"]},
+    {"no": "第 8 章", "title": "定量與定性解釋變數", "originalTitle": "Regression Models for Quantitative and Qualitative Predictors", "part": "第二部 多元線性迴歸", "outline": "曲線關係可用多項式表示，變數先置中以減輕共線性。兩個變數的效果互相影響時，加入乘積項。類別變數編成指標變數，若有 c 類就用 c − 1 個，並透過和連續變數的交互作用，比較不同組別的截距與斜率是否相同。", "points": ["指標變數比類別數少一個"]},
+    {"no": "第 9 章", "title": "模型選擇與驗證", "originalTitle": "Building the Regression Model I: Model Selection and Validation", "part": "第二部 多元線性迴歸", "outline": "以手術病人存活時間的資料走完建模流程。比較調整後判定係數、Mallows Cp、AIC、SBC 與 PRESS 等準則，並說明所有子集與逐步迴歸兩種自動搜尋。選出的模型要用新資料或保留的樣本驗證，因為同一份資料選出來的模型會顯得過於樂觀。", "points": ["逐步迴歸只給一個模型，容易錯過好選擇"]},
+    {"no": "第 10–11 章", "title": "進階診斷與補救", "originalTitle": "Building the Regression Model II: Diagnostics; Building the Regression Model III: Remedial Measures", "part": "第二部 多元線性迴歸", "outline": "用添加變數圖看某變數的邊際作用，以學生化刪除殘差找 Y 的離群值、槓桿值找 X 的離群值，再以 DFFITS、Cook 距離、DFBETAS 判斷影響力，並用變異數膨脹因子診斷共線性。補救有加權最小平方、脊迴歸、穩健迴歸、迴歸樹與拔靴法。", "points": ["離群值不一定有影響力", "變異不等時可用加權最小平方"]},
+    {"no": "第 12 章", "title": "時間序列資料的自相關", "originalTitle": "Autocorrelation in Time Series Data", "part": "第二部 多元線性迴歸", "outline": "資料依時間排列時，誤差常呈正相關，最小平方估計雖仍不偏，標準誤卻會低估。以一階自迴歸誤差模型描述，用 Durbin–Watson 檢定偵測，再以 Cochrane–Orcutt、Hildreth–Lu 或一階差分法修正，並說明如何利用自相關改善預測。", "points": ["正自相關會讓檢定過度樂觀"]},
+    {"no": "第 13–14 章", "title": "非線性迴歸與廣義線性模型", "originalTitle": "Introduction to Nonlinear Regression and Neural Networks; Logistic Regression, Poisson Regression, and Generalized Linear Models", "part": "第三部 非線性迴歸", "outline": "參數以非線性方式進入模型時，用高斯－牛頓法疊代求解，並簡介單隱藏層神經網路與懲罰最小平方。二元結果改用邏輯斯迴歸，以最大概似估計，係數解讀為勝算比，再談多類別、配適度與診斷。計數資料用卜瓦松迴歸，最後統整為廣義線性模型。", "points": ["二元結果的誤差不是常態，變異也不固定"]},
+    {"no": "第 15–16 章", "title": "研究設計與單因子研究", "originalTitle": "Introduction to the Design of Experimental and Observational Studies; Single-Factor Studies", "part": "第四部 單因子研究的設計與分析", "outline": "先比較實驗與觀察研究能支持的結論，概覽各種設計。再以四種麥片包裝的銷售量建立單因子模型，把總變異拆成處理與誤差兩部分做 F 檢定，並示範同一分析的迴歸寫法、隨機化檢定，以及如何依檢定力決定樣本數。", "points": ["隨機分派才能支持因果結論"]},
+    {"no": "第 17–18 章", "title": "因子水準比較與診斷", "originalTitle": "Analysis of Factor Level Means; ANOVA Diagnostics and Remedial Measures", "part": "第四部 單因子研究的設計與分析", "outline": "F 檢定顯著後，用 Tukey、Scheffé 或邦費羅尼程序比較各組平均與對比，並說明何時用哪一種。診斷部分以殘差圖、Hartley 與 Brown–Forsythe 檢定檢查變異數相等，補救方式有加權最小平方、變數轉換，以及無母數的等級檢定。", "points": ["事後看到差異才挑的比較，要用 Scheffé"]},
+    {"no": "第 19–20 章", "title": "雙因子研究", "originalTitle": "Two-Factor Studies with Equal Sample Sizes; Two-Factor Studies: One Case per Treatment", "part": "第五部 多因子研究", "outline": "同時研究兩個因子，各格樣本數相等時，總變異可拆成兩個主效果、交互作用與誤差。先檢定交互作用，再決定比較主效果或個別格平均。若每格只有一筆資料，誤差與交互作用無法分開，須假設沒有交互作用，可用 Tukey 的可加性檢定檢查。", "points": ["先看交互作用，再談主效果"]},
+    {"no": "第 21–22 章", "title": "隨機區集與共變異數分析", "originalTitle": "Randomized Complete Block Designs; Analysis of Covariance", "part": "第五部 多因子研究", "outline": "兩種降低誤差變異的方法。區集設計在實驗前把相似的單位分在一組，再於組內隨機分派處理；共變異數分析則在分析時以迴歸調整事前測得的連續變數。後者要求各組迴歸線平行，而且共變量不受處理影響。", "points": ["區集在設計階段，共變量在分析階段"]},
+    {"no": "第 23–24 章", "title": "不等樣本數與多因子研究", "originalTitle": "Two-Factor Studies with Unequal Sample Sizes; Multi-Factor Studies", "part": "第五部 多因子研究", "outline": "各格樣本數不等時，各效果的平方和不再互相獨立，也加不回總和，因此用迴歸形式比較完整與縮減模型。若有空格，只能檢定部分對比。再推廣到三個因子，解讀三因子交互作用：兩因子的交互作用隨第三個因子而改變。", "points": ["不平衡資料用迴歸方式分析較清楚"]},
+    {"no": "第 25–27 章", "title": "隨機效果、巢狀與重複測量", "originalTitle": "Random and Mixed Effects Models; Nested Designs, Subsampling, and Partially Nested Designs; Repeated Measures and Related Designs", "part": "第五、六部 多因子研究與特殊設計", "outline": "因子水準由母體隨機抽出時，推論對象變成變異數分量，F 檢定的分母由期望均方決定。巢狀設計中，各訓練師只屬於某所學校，不能當成交叉因子。重複測量讓同一受試者接受多種處理，以自己當對照，但要留意順序與殘留效應，裂區設計也屬相關形式。", "points": ["檢定的分母取決於效果是固定或隨機"]},
+    {"no": "第 28–30 章", "title": "不完全區集、部分因子與反應曲面", "originalTitle": "Balanced Incomplete Block, Latin Square, and Related Designs; Exploratory Experiments: Two-Level Factorial and Fractional Factorial Designs; Response Surface Methodology", "part": "第六部 特殊研究設計", "outline": "區集放不下全部處理時用平衡不完全區集，有兩個干擾來源時用拉丁方格。因子很多而預算有限時，先做二水準部分因子實驗篩選，代價是效果互相混淆。最後以中央合成設計配適二階反應曲面，並沿最陡上升方向尋找最佳操作條件。", "points": ["篩選實驗之後再做最佳化"]}
+  ],
+  "forWhom": "統計、商管、心理、農業、公衛與工程領域的高年級生及研究生。只需修過基礎統計與高中代數，矩陣在第 5 章才介紹；微積分有助於理解推導，但不是必要。",
+  "howToRead": "當迴歸課本，讀第 1–11 章；當變異數分析課本，讀第 15–22 與 25 章，其餘查閱即可。每章的例題自己用 R 或其他軟體重算，比抄公式有效。篇幅很厚，第一遍可跳過標為選讀的推導。想要更現代的程式做法，可搭配《用 R 擴展線性模型》。",
+  "critique": "2005 年後沒有新版，篇幅與價格都偏高，內容不時重複。變數選擇仍以逐步法與所有子集為主，未談套索法，也沒有強調選模型之後 p 值會失準。混合模型以平方和拆解為中心，現在多改用限制最大概似法。因果推論只有研究設計的概論，沒有潛在結果或因果圖。",
+  "related": ["faraway-extending-linear-model", "montgomery-design-of-experiments", "agresti-categorical", "mostly-harmless-econometrics", "intro-to-statistical-learning"],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {"status": "partial", "source": "https://rpubs.com/bryangoodrich"}
+}
