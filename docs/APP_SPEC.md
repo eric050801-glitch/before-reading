@@ -10,7 +10,7 @@ src/app.js              啟動、hash 路由、分頁列狀態
 src/data.js             載入 data/*.json，快取；書目搜尋
 src/store.js            localStorage 讀寫（書單、進度、筆記、設定、自訂書）
 src/online.js           Open Library / Google Books 查書
-src/views/*.js          home、book、search、mine、add
+src/views/*.js          home、book、search、mine、add、lists、journals
 src/ui.js               共用元件與 escapeHtml
 src/styles.css
 sw.js                   離線快取
@@ -34,7 +34,7 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
 ### 書架
 1. 小標題列：App 名「讀前」，一行說明「先讀大綱，再決定要不要借」。
 2. 今日一本：用日期決定一本（同一天固定），書立在一條層板上，左邊大書封（CSS 畫），右邊書名、作者、`oneLiner`。整塊可點。
-3. 分類列：可橫捲的分類 chips（全部＋各分類）。
+3. 分類列：可橫捲的分類 chips（全部＋八組）。`categories.json` 每一類都要有 `group`，組名與順序在 `src/data.js` 的 `GROUPS`；選了某組才出現第二排類型，書架仍是一類一層。
 4. 每一類一層書架，橫向捲動，書以**書脊**呈現：直排中文書名（`writing-mode: vertical-rl`）、底部分類號、寬度依書名長短在 40–66px 變化、高度在 178–232px 變化。布色、字體與裝幀（燙金線、題簽、拼布、線環）依 id 固定，布色不跟分類走，並避開同排前三本。每排最後一本斜靠著前一本。已加入書單的書，書脊頂端露出絲帶。每層標題右側有「全部 8 本」切到該分類的清單檢視。
 5. 右上有「書脊／清單」切換；清單檢視一列一本：小書封、書名、作者、年代、一句話。選某分類時只顯示該類，清單檢視可再依 書名／年代／難度 排序。
 
@@ -50,7 +50,7 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
 - 每本書頁尾標示：「大綱由 AI 依公開資料與背景知識撰寫，非原書內容；引用前請查閱原書。」
 
 ### 找書
-- 一個搜尋框，邊打邊搜站內書（書名、別名、原文名、作者、標籤、一句話；不分大小寫、全半形、忽略空白與標點），可用語言、難度、分類篩選。
+- 一個搜尋框，邊打邊搜站內書（書名、別名、原文名、作者、標籤、一句話；不分大小寫、全半形、忽略空白與標點），可用語言、難度、分類篩選；分類選單依組別分段，每組另有「全部」選項。
 - 下方「上網找更多書」：按下後查 Open Library（`https://openlibrary.org/search.json?q=…&limit=20&fields=key,title,author_name,first_publish_year,language,cover_i,isbn,edition_count,subject`），失敗或查無結果再試 Google Books；書名只有一兩個字時改查 `title:"…"`，因為 Open Library 會拒絕太短的查詢（`https://www.googleapis.com/books/v1/volumes?q=…&maxResults=20`）。10 秒逾時，可取消前一次。離線、被擋、429 都要有清楚的說明，並直接給圖書館查詢連結當替代。結果可「加入書單」，加入後成為自訂書（id 前綴 `u-`），有自己的書籍頁。
 - 自訂書還沒有大綱時，書籍頁顯示：「複製提示詞」（內含本專案 JSON 格式要求與該書資訊，拿去問任何 AI）與「貼上大綱」（貼 JSON，驗證後存入；錯誤訊息要說得出哪個欄位有問題；可容忍外層 ```json 包裹）。
 
@@ -105,3 +105,12 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
 - 名次、年份、書名都要在來源看到才收，看不到就不放。
 - 書架上沒有的書：可以「加入書單」與「查館藏」。
 - `data/index.json` 不含榜單；書籍頁的上榜紀錄在前端由 `lists.json` 反查。
+
+## 期刊與雜誌（`data/journals.json`、`data/digests.json`）
+
+`#journals` 總覽、`#journal-<id>` 單一刊物、`#digest-<id>` 一份導讀，都從書架上方進入。
+
+- `journals.json` 每筆：`id`、`name`、`original`、`place`（`tw`／`intl`）、`field`（九個領域，見 `src/views/journals.js`）、`kind`、`frequency`、`since`、`publisher`、`level`、`issn`、`home`、`latest`、`access`、`about`、`read`、`caution`。
+- `issn` 有值時，刊物頁即時向 Crossref 查最新文章，只送出 ISSN；更正啟事之類不列。查不到時說明原因並可重試，官網連結一直都在。沒有 DOI 的刊物填 `null`。
+- `digests.json` 每份：`id`、`title`、`month`（`YYYY-MM`；經典論文填 `null`）、`journals`、`about`、`asOf`、`items[]`（`title` 中文重點、`original`、`where`、`date`、`url`、`field`、`summary`、`why`）。每篇都要讀過摘要才寫，附原文連結；預印本要註明未經審查。
+- 每月新增一份就加在 `digests.json`，不覆蓋舊的，並把 `sw.js` 的 `VERSION` 加一。

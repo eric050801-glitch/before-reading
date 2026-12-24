@@ -1,7 +1,7 @@
 import { catalog, searchBooks, loadLibraries, normalize } from '../data.js';
 import * as store from '../store.js';
 import { searchOnline } from '../online.js';
-import { esc, bookRow, libraryButton, libraryQuery, sortLibraries, DIFFICULTY } from '../ui.js';
+import { esc, bookRow, categoryOptions, libraryButton, libraryQuery, sortLibraries, DIFFICULTY } from '../ui.js';
 
 // 返回時保留上次的查詢
 const state = { q: '', lang: '', difficulty: '', cat: '', online: null };
@@ -35,7 +35,7 @@ export function render(el, _id, ctx) {
     <div class="filters">
       <label class="sr" for="f-lang">語言</label><select id="f-lang" data-f="lang">${options(langs.map((l) => [l, l]), state.lang, '語言')}</select>
       <label class="sr" for="f-diff">難度</label><select id="f-diff" data-f="difficulty">${options(Object.entries(DIFFICULTY), state.difficulty, '難度')}</select>
-      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat">${options(catalog.categories.filter((c) => pool().some((b) => b.category === c.id)).map((c) => [c.id, c.name]), state.cat, '分類')}</select>
+      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat"><option value="">分類</option>${categoryOptions(catalog.categories.filter((c) => pool().some((b) => b.category === c.id)), state.cat, true)}</select>
     </div>
     <p class="note" id="count" aria-live="polite"></p><ul class="rows" id="results"></ul>
     <section class="online"><h2>上網找更多書</h2><p class="note">查 Open Library 和 Google Books 的書目，找到後可以加進書單。</p>

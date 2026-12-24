@@ -1,0 +1,265 @@
+{
+ "id": "ai-guide-for-thinking-humans",
+ "title": "人工智慧：給思考者的指南",
+ "altTitles": [
+  "AI 3.0"
+ ],
+ "originalTitle": "Artificial Intelligence: A Guide for Thinking Humans",
+ "author": "梅拉妮．米歇爾",
+ "authorOriginal": "Melanie Mitchell",
+ "year": 2019,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "ai",
+ "classNo": "310",
+ "tags": [
+  "科普",
+  "深度學習",
+  "常識推理",
+  "AI 評估",
+  "認知科學"
+ ],
+ "difficulty": 2,
+ "oneLiner": "冷靜說明 AI 能做什麼、為何仍缺乏像人一樣的理解。",
+ "guide": [
+  "這本書回答：當機器能辨識影像、下贏圍棋、翻譯文章時，它們到底懂了多少。作者是研究複雜系統與類比推理的電腦科學家，想幫讀者分清實際成就和過度宣傳。這些問題關係到哪些工作可以放心交給機器。",
+  "全書依能力分區。先交代 AI 的歷史與神經網路，再依序看視覺、遊戲與機器人、自然語言，每一區都解釋方法怎麼運作、成績怎麼量、在哪裡失靈，最後回到理解、常識與抽象類比。每一區都先用簡單例子建立直覺，再檢視代表性的系統與新聞中常被引用的成績。",
+  "讀的時候可以對每項成果追問：測試資料像不像真實世界，換個情境還行不行，系統依靠的是任務本身的道理還是表面線索，報導用的詞有沒有超出證據。"
+ ],
+ "philosophy": [
+  "作者認為人類的智慧建立在常識、身體經驗、抽象與類比之上，只靠擴大資料與算力未必能得到這些能力。",
+  "她重視可檢驗的證據，對進步感興趣，也認為人們容易高估 AI、低估日常認知的難度。眼前較大的風險是把不可靠的系統交付重要工作。"
+ ],
+ "keyPoints": [
+  {
+   "title": "冷熱循環",
+   "text": "AI 史上多次出現高度期待與失望交替。早期研究者常低估看似簡單的任務。"
+  },
+  {
+   "title": "學習方式不同",
+   "text": "監督式深度學習仰賴大量標註資料與人為設定，和兒童從少量經驗學習有明顯差異。"
+  },
+  {
+   "title": "長尾難題",
+   "text": "現實中罕見情況加起來很多，訓練資料難以涵蓋，系統遇到時可能出錯。"
+  },
+  {
+   "title": "容易被騙",
+   "text": "對影像或文字做人幾乎不在意的小改動，就可能讓模型給出完全錯誤的答案。"
+  },
+  {
+   "title": "高分與理解",
+   "text": "基準測試超越人類，可能是利用了資料中的捷徑；單一分數不足以證明系統懂得內容。"
+  },
+  {
+   "title": "意義的障礙",
+   "text": "要可靠地應對新情境，需要常識、抽象與類比能力，這仍是未解問題。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "監督式學習",
+   "text": "用附有正確答案的資料訓練模型，使它對新輸入做出預測。"
+  },
+  {
+   "term": "卷積神經網路",
+   "text": "以共享權重的濾波器逐層擷取局部特徵的網路，常用於影像。"
+  },
+  {
+   "term": "對抗樣本",
+   "text": "刻意微調過、使模型判斷出錯的輸入。"
+  },
+  {
+   "term": "遷移學習",
+   "text": "把在一項任務學到的能力用到另一項任務上。"
+  },
+  {
+   "term": "類比",
+   "text": "看出不同情境之間抽象的相似關係，並據以推想。"
+  }
+ ],
+ "structureNote": "依 2019 年初版：序章與五部分共十六章，分別為背景、觀看、遊戲、自然語言與意義的障礙。2025 年有加上新序的版本。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "AI 的根源",
+   "originalTitle": "The Roots of Artificial Intelligence",
+   "part": "背景",
+   "outline": "從 1956 年達特茅斯研討會講起，介紹符號式 AI 與受神經元啟發的感知器兩條路線，以及它們的消長。",
+   "points": [
+    "符號與次符號兩種取向"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "神經網路與機器學習的興起",
+   "originalTitle": "Neural Networks and the Ascent of Machine Learning",
+   "part": "背景",
+   "outline": "說明多層網路如何靠反向傳播調整權重，以手寫數字辨識為例，並談連結主義重新受重視的過程。也比較它和早期感知器的不同。",
+   "points": [
+    "隱藏層與反向傳播"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "AI 的春天",
+   "originalTitle": "AI Spring",
+   "part": "背景",
+   "outline": "描述近年熱潮與樂觀預測，區分弱 AI 與強 AI，介紹圖靈測試和關於奇點的爭論。作者同時指出預測屢屢落空的歷史。",
+   "points": [
+    "期待與懷疑並存"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "何人何事何時何地與為何",
+   "originalTitle": "Who, What, When, Where, Why",
+   "part": "觀看與看見",
+   "outline": "人看一張照片立刻理解場景，電腦做起來很難。由此介紹物件辨識的難處與深度學習突破的前奏。早年以為很快能解決的問題拖了數十年。",
+   "points": [
+    "視覺理解不只辨識物體"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "卷積網路與 ImageNet",
+   "originalTitle": "ConvNets and ImageNet",
+   "part": "觀看與看見",
+   "outline": "解釋卷積網路的運作與大腦視覺研究的淵源，以及 ImageNet 競賽如何讓深度學習成為主流。作者說明資料與圖形處理器的作用。",
+   "points": [
+    "層層組合出特徵"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "細看會學習的機器",
+   "originalTitle": "A Closer Look at Machines That Learn",
+   "part": "觀看與看見",
+   "outline": "檢視學習的實際條件：人工收集標註與調參、長尾情況、模型學到無關線索、資料偏見，以及對抗樣本。這些問題說明高準確率背後仍有隱憂。",
+   "points": [
+    "訓練需要大量人力",
+    "模型可能學錯重點"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "可信賴與合乎倫理的 AI",
+   "originalTitle": "On Trustworthy and Ethical AI",
+   "part": "觀看與看見",
+   "outline": "以人臉辨識等應用討論監管、責任與偏見，列舉支持與反對的考量，再問能否把道德規則教給機器，以及這件事牽涉的常識與判斷。",
+   "points": [
+    "部署前要問是否可靠"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "給機器人的獎賞",
+   "originalTitle": "Rewards for Robots",
+   "part": "學著下棋與遊戲",
+   "outline": "用訓練機器狗踢球的簡化例子解釋強化學習、價值表與探索，並說明用到真實機器人時的困難。也指出它和監督式學習的差別在哪裡。",
+   "points": [
+    "以獎賞學習行動"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "遊戲開始",
+   "originalTitle": "Game On",
+   "part": "學著下棋與遊戲",
+   "outline": "介紹深度強化學習玩 Atari 遊戲、西洋跳棋與西洋棋程式的歷史，以及 AlphaGo 結合網路與樹搜尋的做法。",
+   "points": [
+    "深度 Q 學習",
+    "搜尋與自我對弈"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "遊戲之外",
+   "originalTitle": "Beyond Games",
+   "part": "學著下棋與遊戲",
+   "outline": "追問遊戲裡的本領能否帶到別處：系統換個任務或微小改動就可能失靈，現實世界的狀態與回饋也遠比棋盤模糊。",
+   "points": [
+    "遷移能力有限"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "詞語與它的鄰居",
+   "originalTitle": "Words, and the Company They Keep",
+   "part": "人工智慧遇上自然語言",
+   "outline": "說明語言的歧義，以及語音辨識、情感分析的做法，再介紹用向量表示詞義與其中的偏見。作者藉此質疑通用能力的說法。",
+   "points": [
+    "由上下文得到詞向量"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "翻譯即編碼與解碼",
+   "originalTitle": "Translation as Encoding and Decoding",
+   "part": "人工智慧遇上自然語言",
+   "outline": "解釋神經機器翻譯的編碼器與解碼器、翻譯品質怎麼評分，並用實例看系統如何誤解語意；也談影像自動配文字。",
+   "points": [
+    "流暢不代表理解"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "有問必答",
+   "originalTitle": "Ask Me Anything",
+   "part": "人工智慧遇上自然語言",
+   "outline": "從 IBM Watson 參加益智節目談到閱讀理解測驗與需要常識的指代問題，檢視高分背後的實力。人工評分與自動指標常有落差。",
+   "points": [
+    "問答成績可能高估理解"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "論理解",
+   "originalTitle": "On Understanding",
+   "part": "意義的障礙",
+   "outline": "整理人類理解情境所用的基本知識，例如物體與因果的直覺、心智模擬、隱喻與抽象。系統答對與讀懂之間仍有距離。",
+   "points": [
+    "理解依賴常識與身體經驗"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "知識、抽象與類比",
+   "originalTitle": "Knowledge, Abstraction, and Analogy in Artificial Intelligence",
+   "part": "意義的障礙",
+   "outline": "回顧為機器建立常識知識庫的嘗試，介紹字串類比與視覺謎題等小型問題，說明抽象推理為何對現有系統困難。這些知識多半不會寫在文字裡。",
+   "points": [
+    "Copycat 類比程式"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "問題、解答與臆測",
+   "originalTitle": "Questions, Answers, and Speculations",
+   "part": "意義的障礙",
+   "outline": "以問答方式談自駕車、工作、創造力、通用智慧的距離與風險，給出作者的判斷和保留。其中也問到機器何時可能大規模取代人力。",
+   "points": [
+    "通用智慧仍很遙遠"
+   ]
+  }
+ ],
+ "forWhom": "想分辨 AI 新聞虛實的大學生、研究生與一般讀者。不需要程式或數學背景。",
+ "howToRead": "依序讀；熟悉神經網路的人可略讀第 2、5 章，重點放在第 6、10 章與第五部分。讀完可拿今天的聊天機器人重試書中的難題。",
+ "critique": "書中的系統與例子停在 2019 年前後，大型語言模型之後許多語言與推理任務的表現大幅改變，不能直接套用當時的結論；至於這是否等於理解，仍在爭論。作者用來界定理解的概念不易量化，支持與反對者對證據的解讀不同。",
+ "related": [
+  "alignment-problem",
+  "human-compatible",
+  "worlds-i-see",
+  "aima",
+  "thinking-fast-slow"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "partial",
+  "source": "https://melaniemitchell.me/aibook/"
+ }
+}

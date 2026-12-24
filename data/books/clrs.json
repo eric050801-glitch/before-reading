@@ -1,0 +1,54 @@
+{
+ "id": "clrs", "title": "演算法導論", "altTitles": ["CLRS"],
+ "originalTitle": "Introduction to Algorithms", "author": "湯瑪斯．柯曼、查爾斯．雷瑟森、羅納德．李維斯特、克利福德．史坦", "authorOriginal": "Thomas H. Cormen、Charles E. Leiserson、Ronald L. Rivest、Clifford Stein",
+ "year": 1990,
+ "language": "英文", "languageCode": "en", "category": "cs", "classNo": "310",
+ "tags": ["演算法", "資料結構", "複雜度分析", "圖論", "教科書"], "difficulty": 3,
+ "oneLiner": "大學與研究所通用的演算法教科書兼查閱手冊，重視證明",
+ "guide": [
+  "這本書回答的問題是：面對一個計算問題，怎麼設計出正確而且夠快的方法，又怎麼證明它正確、估出它要花多少時間。每個演算法用虛擬碼描述，不綁定任何程式語言，接著給出正確性論證和執行時間分析。",
+  "內容從漸近符號、分治法和機率分析起步，依序進入排序、資料結構、動態規劃與貪婪法、圖的演算法，最後是一組可以挑讀的專題，包括平行與線上演算法、線性規劃、字串比對、機器學習、NP 完備性和近似演算法。章節之間的相依性低，老師和讀者能依需要組合。",
+  "讀的時候帶著三個問題：這個方法靠什麼性質成立？最壞、平均和期望時間有什麼差別？輸入條件改變時，它還適用嗎？只看虛擬碼而跳過證明，收穫會少一大半。"
+ ],
+ "philosophy": [
+  "作者主張演算法是一種技術，硬體再快也不能抵消選錯方法造成的差距。比較方法時以輸入規模增大時的成長速度為主要依據。",
+  "教學取徑是嚴謹而完整：用迴圈不變式、遞迴式和機率論證把結論講清楚。取捨是偏重理論分析，實作細節、記憶體階層和實測調校談得少，程式要讀者自己寫。"
+ ],
+ "keyPoints": [
+  {"title": "漸近分析", "text": "用 O、Ω、Θ 描述成長速度，忽略常數與低階項，讓不同機器上的方法可以比較。"},
+  {"title": "分治與遞迴式", "text": "把問題切成較小的同類問題，執行時間寫成遞迴式，再用代入法、遞迴樹或主定理求解。"},
+  {"title": "動態規劃", "text": "問題具有最佳子結構且子問題重複出現時，把解記下來重複使用，避免指數量級的重算。"},
+  {"title": "貪婪法要證明", "text": "每步取當下最好的選擇只在特定條件下得到最佳解，必須證明這個選擇可以出現在某個最佳解裡。"},
+  {"title": "均攤分析", "text": "一連串操作的總成本除以次數，偶爾出現的昂貴操作可能被大量便宜操作分攤掉。"},
+  {"title": "化約與困難度", "text": "證明一個問題是 NP 完備之後，合理的方向是找近似解、處理特例或改用啟發式方法。"}
+ ],
+ "concepts": [
+  {"term": "迴圈不變式", "text": "在迴圈每次迭代前後都成立的敘述，用起始、維持、結束三步驟證明演算法正確。"},
+  {"term": "期望執行時間", "text": "隨機化演算法對自身的隨機選擇取平均所需的時間，不依賴對輸入分布的假設。"},
+  {"term": "紅黑樹", "text": "靠節點顏色規則維持近似平衡的二元搜尋樹，搜尋、插入、刪除都是對數時間。"},
+  {"term": "NP 完備", "text": "屬於 NP，且所有 NP 問題都能在多項式時間內化約到它的決定性問題。"},
+  {"term": "近似比", "text": "近似演算法的解與最佳解之間相差倍數的保證上限。"}
+ ],
+ "structureNote": "依 2022 年第四版：35 章分為七部，另有數學附錄。第二位以後的版本加入史坦為共同作者；第四版新增二分圖匹配、線上演算法、機器學習三章，並移除費波那契堆積、van Emde Boas 樹與計算幾何等舊章。",
+ "chapterUnit": "章", "grouped": true,
+ "chapters": [
+  {"no": "第 1–3 章", "title": "演算法的角色、入門與執行時間", "originalTitle": "The Role of Algorithms in Computing; Getting Started; Characterizing Running Times", "part": "基礎", "outline": "說明演算法為什麼值得當成技術來研究，用插入排序與合併排序示範虛擬碼、迴圈不變式和分析方法，再正式定義描述成長速度的各種漸近符號。", "points": ["漸近符號是全書的共同語言"]},
+  {"no": "第 4–5 章", "title": "分治法與隨機化分析", "originalTitle": "Divide-and-Conquer; Probabilistic Analysis and Randomized Algorithms", "part": "基礎", "outline": "以矩陣乘法和 Strassen 演算法帶出遞迴式的解法，包括代入法、遞迴樹與主定理。接著用僱用問題介紹指示隨機變數，區分對輸入做機率假設和演算法自行擲骰子兩種分析。", "points": ["主定理適用的遞迴式型態", "指示隨機變數簡化期望值計算"]},
+  {"no": "第 6–9 章", "title": "排序與順序統計量", "originalTitle": "Heapsort; Quicksort; Sorting in Linear Time; Medians and Order Statistics", "part": "排序與順序統計量", "outline": "堆積排序與優先佇列、快速排序及其隨機化版本。接著證明比較排序的下界，再介紹計數、基數、桶子排序如何靠額外假設達到線性時間，最後是線性時間找第 k 小元素。", "points": ["比較排序下界為 n log n 量級", "額外資訊能突破下界"]},
+  {"no": "第 10–13 章", "title": "基本資料結構", "originalTitle": "Elementary Data Structures; Hash Tables; Binary Search Trees; Red-Black Trees", "part": "資料結構", "outline": "陣列、堆疊、佇列、鏈結串列與樹的表示法，雜湊表的雜湊函數和碰撞處理，二元搜尋樹的基本操作，以及用旋轉和重新上色維持平衡的紅黑樹。", "points": ["雜湊表平均查找接近常數時間", "平衡決定搜尋樹的效能"]},
+  {"no": "第 14–16 章", "title": "動態規劃、貪婪法與均攤分析", "originalTitle": "Dynamic Programming; Greedy Algorithms; Amortized Analysis", "part": "進階設計與分析技巧", "outline": "用鋼條切割、矩陣鏈乘法、最長共同子序列、最佳二元搜尋樹說明動態規劃。貪婪法以活動選擇、霍夫曼編碼和離線快取為例。均攤分析介紹總量法、記帳法與位能法。", "points": ["先找最佳子結構", "位能法的位能函數要自己設計"]},
+  {"no": "第 17–19 章", "title": "進階資料結構", "originalTitle": "Augmenting Data Structures; B-Trees; Data Structures for Disjoint Sets", "part": "進階資料結構", "outline": "在既有平衡樹上加掛資訊，做出順序統計樹與區間樹；針對磁碟存取設計、分支很多的 B 樹；處理合併與查詢的互斥集合結構，搭配按秩合併和路徑壓縮。", "points": ["B 樹減少磁碟讀寫次數", "互斥集合操作均攤近乎常數"]},
+  {"no": "第 20–23 章", "title": "圖的走訪、生成樹與最短路徑", "originalTitle": "Elementary Graph Algorithms; Minimum Spanning Trees; Single-Source Shortest Paths; All-Pairs Shortest Paths", "part": "圖演算法", "outline": "廣度與深度優先搜尋、拓撲排序、強連通分量；Kruskal 與 Prim 生成樹；Bellman-Ford、Dijkstra 單源最短路徑與差分限制；所有點對最短路徑則有 Floyd-Warshall 與 Johnson 方法。", "points": ["Dijkstra 要求邊權非負", "鬆弛是最短路徑的共同操作"]},
+  {"no": "第 24–25 章", "title": "最大流量與二分圖匹配", "originalTitle": "Maximum Flow; Matchings in Bipartite Graphs", "part": "圖演算法", "outline": "流量網路、Ford-Fulkerson 方法與最大流最小割定理，並用流量解二分圖匹配。匹配一章另介紹 Hopcroft-Karp 演算法、穩定婚姻問題與指派問題的匈牙利演算法。", "points": ["最大流量等於最小割容量"]},
+  {"no": "第 26–27 章", "title": "平行與線上演算法", "originalTitle": "Parallel Algorithms; Online Algorithms", "part": "專題選讀", "outline": "以分叉與匯合模型分析工作量和跨距，例子有平行矩陣乘法與平行合併排序。線上演算法必須在看不到未來輸入時做決定，以等電梯、維護搜尋清單和快取置換為例，用競爭比衡量。", "points": ["工作量與跨距決定平行度", "競爭比拿事後最佳解來比"]},
+  {"no": "第 28–31 章", "title": "矩陣、線性規劃、FFT 與數論", "originalTitle": "Matrix Operations; Linear Programming; Polynomials and the FFT; Number-Theoretic Algorithms", "part": "專題選讀", "outline": "解線性方程組與反矩陣、線性規劃的建模與對偶性、用快速傅立葉轉換做多項式乘法，以及最大公因數、模算術、RSA 公鑰系統和質數檢驗。", "points": ["許多問題可改寫成線性規劃", "FFT 把多項式乘法降到 n log n"]},
+  {"no": "第 32–33 章", "title": "字串比對與機器學習", "originalTitle": "String Matching; Machine-Learning Algorithms", "part": "專題選讀", "outline": "字串比對涵蓋樸素法、Rabin-Karp、有限自動機、Knuth-Morris-Pratt 與後綴陣列。機器學習一章挑三個主題：分群、乘法權重更新和梯度下降。", "points": ["預處理樣式可避免重複比對", "機器學習只選幾個代表方法"]},
+  {"no": "第 34–35 章", "title": "NP 完備性與近似演算法", "originalTitle": "NP-Completeness; Approximation Algorithms", "part": "專題選讀", "outline": "定義 P、NP 與多項式時間化約，示範一系列 NP 完備性證明。接著對頂點覆蓋、旅行推銷員、集合覆蓋、子集和等難題給出有品質保證的近似方法。", "points": ["化約方向不能弄反", "困難問題仍可能有良好近似"]}
+ ],
+ "forWhom": "資訊相關科系大學部高年級與研究生，以及要準備技術面試或做理論研究的人。先備是寫程式經驗、離散數學、基本機率和數學歸納法。",
+ "howToRead": "不必從頭讀到尾。第一輪讀基礎、排序、資料結構、動態規劃與圖演算法，專題依需要挑。每章挑幾個虛擬碼親手實作。覺得太密時，可先搭配偏直覺的演算法課程影片。",
+ "critique": "常見的批評是厚重、證明密集，初學者難以看出設計的思路；虛擬碼離可用程式還有距離，理論上較快的方法在實機上未必較快。第四版刪掉一些舊主題，需要費波那契堆積或計算幾何的人得查第三版。機器學習一章篇幅很小，不能當入門教材。官方只公開部分習題解答。",
+ "related": ["taocp", "sicp", "sipser-theory-of-computation", "csapp"],
+ "publicDomain": false, "fullText": [], "spoiler": false,
+ "toc": {"status": "verified", "source": "https://evarga.gitbook.io/sh-intro-to-algs/llms.txt"}
+}

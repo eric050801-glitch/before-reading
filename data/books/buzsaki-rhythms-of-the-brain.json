@@ -1,0 +1,216 @@
+{
+ "id": "buzsaki-rhythms-of-the-brain",
+ "title": "大腦的節律",
+ "originalTitle": "Rhythms of the Brain",
+ "author": "傑爾吉．布札基",
+ "authorOriginal": "György Buzsáki",
+ "year": 2006,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "neuro",
+ "classNo": "390",
+ "tags": [
+  "腦波",
+  "神經振盪",
+  "系統神經科學",
+  "海馬迴",
+  "睡眠"
+ ],
+ "difficulty": 3,
+ "oneLiner": "大腦自己持續產生節律，這些振盪組織了神經元的合作、記憶與認知。",
+ "guide": [
+  "神經元這麼多，反應又慢，大腦如何在需要的時刻讓分散的細胞協同工作？作者的答案放在振盪上：群體活動的週期起伏提供了時間框架，決定哪些脈衝會被放在一起處理。",
+  "全書以「週期」取代章的名稱，共十三個。前段交代結構、抑制性神經元與測量方法，接著談振盪的種類與同步原理，再依序進入睡眠中的自發活動、經驗對它的影響、清醒時的 gamma 波、海馬迴的導航與記憶，最後處理尚未解決的難題。",
+  "帶著一個問題讀會很有收穫：某種節律是大腦運作的原因、工具，還是副產物？作者明顯偏向前兩者，每讀到一項相關性證據，可以自己想想要做什麼實驗才能排除第三種可能。"
+ ],
+ "philosophy": [
+  "作者認為大腦的基本狀態是自發、自我組織的活動，外界刺激是在這個既有的動態上施加擾動。只研究刺激引起的反應，會漏掉主要的部分。",
+  "他也重視結構與功能的關係：連結方式，尤其是多樣的抑制性神經元，決定了網路能產生哪些節律。理解認知要從這套生理動態往上推，心理學名詞未必對得上大腦的分工。"
+ ],
+ "keyPoints": [
+  {
+   "title": "活動本來就在",
+   "text": "沒有外界任務時大腦仍有豐富而有結構的活動，睡眠中的節律尤其明顯。感覺輸入的效果取決於當時的內部狀態。"
+  },
+  {
+   "title": "抑制帶來節奏",
+   "text": "各類抑制性中間神經元在不同時間限制主細胞放電，讓網路得以分工並形成週期性活動。"
+  },
+  {
+   "title": "快慢各有分工",
+   "text": "腦中並存多種頻段的節律。慢節律可涵蓋大範圍區域與較長時間，快節律偏向局部運算，兩者可互相耦合。"
+  },
+  {
+   "title": "振盪劃定時間窗",
+   "text": "同一時間窗內發放的脈衝對下游神經元影響較大，節律因此可用來把細胞編成暫時的群體。"
+  },
+  {
+   "title": "海馬迴與序列",
+   "text": "theta 節律下，位置細胞的放電相位隨動物位置推進；休息與睡眠時，相關序列會以壓縮的速度重現。"
+  },
+  {
+   "title": "睡眠與記憶",
+   "text": "清醒時的活動模式在睡眠中再次出現，作者據此討論海馬迴與新皮質如何交換訊息、鞏固記憶。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "局部場電位",
+   "text": "電極附近大量神經元跨膜電流疊加成的電位起伏，反映群體活動。"
+  },
+  {
+   "term": "theta 節律",
+   "text": "約每秒數次到十次的振盪，在齧齒類海馬迴於移動與快速動眼睡眠時很顯著。"
+  },
+  {
+   "term": "gamma 振盪",
+   "text": "大約每秒三十到一百次的快節律，常與抑制性神經元的回饋有關。"
+  },
+  {
+   "term": "相位進動",
+   "text": "位置細胞相對於 theta 波的放電時間，隨動物通過其位置範圍而逐步提前。"
+  },
+  {
+   "term": "尖波漣漪",
+   "text": "海馬迴在休息與非快速動眼睡眠時出現的短暫高頻事件，伴隨大量細胞同步放電。"
+  }
+ ],
+ "structureNote": "依 Oxford University Press 2006 年版，全書分十三個「週期」（Cycle），即十三章，章末穿插摘要，引文與補充多放在註腳。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "導論",
+   "originalTitle": "Introduction",
+   "outline": "提出全書立場：大腦是能自我產生模式的系統，時間與振盪是理解它的關鍵。同時檢討時間、因果與自我組織等概念。",
+   "points": [
+    "由大腦自身出發看功能"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "結構界定功能",
+   "originalTitle": "Structure Defines Function",
+   "outline": "從大腦的連結布局談起，說明皮質如何用局部密集加上少量長距離連結，兼顧分工與整合，也控制神經路徑長度。",
+   "points": [
+    "腦越大，布線限制越明顯"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "抑制提供皮質功能的多樣性",
+   "originalTitle": "Diversity of Cortical Functions Is Provided by Inhibition",
+   "outline": "介紹多種抑制性中間神經元各自的目標位置與放電特性，說明它們如何讓同一群主細胞依情況做不同運算。這些細胞的種類遠比主細胞多樣。",
+   "points": [
+    "抑制讓網路不致一起失控放電"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "觀看大腦的窗口",
+   "originalTitle": "Windows on the Brain",
+   "outline": "比較腦電圖、腦磁圖、場電位、單細胞記錄與功能性造影等方法，各自的時間與空間解析度和盲點。並說明場電位訊號是怎麼產生的。",
+   "points": [
+    "沒有單一方法能看全貌"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "節律系統：從簡單到複雜動態",
+   "originalTitle": "A System of Rhythms: From Simple to Complex Dynamics",
+   "outline": "整理皮質各頻段節律之間的關係，討論腦波頻譜的冪次特性，以及可預測的振盪與複雜動態如何並存。作者主張這些節律構成一個有層次的系統。",
+   "points": [
+    "不同頻段並非各自獨立"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "以振盪達成同步",
+   "originalTitle": "Synchronization by Oscillation",
+   "outline": "說明振盪器的類型與耦合方式，共振如何讓網路偏好特定頻率，以及振盪為何是達成同步的經濟手段。也談單一神經元本身的共振特性。",
+   "points": [
+    "耦合振盪器可自行對齊"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "大腦的預設狀態：休息與睡眠中的自組織振盪",
+   "originalTitle": "The Brain's Default State: Self-Organized Oscillations in Rest and Sleep",
+   "outline": "描述清醒休息與各睡眠階段的節律，包括 alpha 波、慢振盪、紡錘波等，以及丘腦與皮質在其中的角色。這些活動不需要外界刺激就會出現。",
+   "points": [
+    "睡眠中的大腦並未停工"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "經驗對預設模式的擾動",
+   "originalTitle": "Perturbation of the Default Patterns by Experience",
+   "outline": "討論清醒時的經驗如何改變後續睡眠中的局部活動，以及自發活動對發育中迴路與學習的意義。學習過的內容可能影響局部慢波的強弱。",
+   "points": [
+    "睡眠活動帶有白天經驗的痕跡"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "Gamma 嗡鳴：清醒大腦中以振盪黏合",
+   "originalTitle": "The Gamma Buzz: Gluing by Oscillations in the Waking Brain",
+   "outline": "檢視以 gamma 同步解決特徵綁定問題的假說，討論支持與質疑的證據，以及 gamma 的生理機制。",
+   "points": [
+    "綁定假說仍有爭議"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "知覺與行動取決於大腦狀態",
+   "originalTitle": "Perceptions and Actions Are Brain State-Dependent",
+   "outline": "說明同樣的刺激在不同內部狀態下會得到不同反應，試次間的變異有一部分來自持續進行的節律。也以反應時間與感覺辨別等例子說明。",
+   "points": [
+    "反應變異未必只是雜訊"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "另一個皮質的振盪：真實與記憶空間中的導航",
+   "originalTitle": "Oscillations in the \"Other Cortex\": Navigation in Real and Memory Space",
+   "outline": "以海馬迴與內嗅皮質為主角，討論 theta 節律、位置細胞、相位進動，並主張空間導航的機制也支撐事件記憶。",
+   "points": [
+    "導航與記憶共用一套迴路"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "以振盪耦合系統",
+   "originalTitle": "Coupling of Systems by Oscillations",
+   "outline": "探討不同腦區靠節律協調訊息交換，特別是睡眠時海馬迴尖波漣漪與新皮質活動的配合。兩者的時間配合被認為有利於記憶轉移。",
+   "points": [
+    "節律提供跨區溝通的時機"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "難題",
+   "originalTitle": "Tough Problems",
+   "outline": "把振盪研究放到意識等大問題上，討論哪些結構能產生主觀經驗、哪些不能，也承認現有解釋的缺口。也回顧全書尚未回答的問題。",
+   "points": [
+    "作者在此推測成分較多"
+   ]
+  }
+ ],
+ "forWhom": "適合神經科學研究生、做腦電與電生理分析的人，以及想超越「刺激與反應」框架的讀者。需要基本神經生理知識；數學要求不高，但概念與文獻密度很高。",
+ "howToRead": "第 1 章與第 5、6 章是核心論點。做睡眠與記憶研究者接著讀第 7、8、11、12 章。註腳很多，第一次可略過。想看偏模型的處理，可搭配《神經科學中的動力系統》。",
+ "critique": "許多功能主張建立在節律與行為的相關上，振盪究竟有因果作用還是伴隨現象，至今仍有爭論，gamma 綁定假說尤其受質疑。作者以自身擅長的海馬迴研究為主軸，推廣到整個皮質與人類認知時需保留。2006 年後光遺傳學與大規模記錄的結果未收入。",
+ "related": [
+  "sporns-networks-of-the-brain",
+  "izhikevich-dynamical-systems-neuroscience",
+  "gazzaniga-cognitive-neuroscience",
+  "kandel-principles-of-neural-science"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "partial",
+  "source": "https://libcat.library.tamu.edu/Record/in00002189277/TOC"
+ }
+}

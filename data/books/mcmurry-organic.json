@@ -1,0 +1,221 @@
+{
+ "id": "mcmurry-organic",
+ "title": "有機化學（麥克默里）",
+ "originalTitle": "Organic Chemistry",
+ "author": "約翰．麥克默里",
+ "authorOriginal": "John McMurry",
+ "year": 1984,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "chemistry",
+ "classNo": "340",
+ "tags": [
+  "有機化學",
+  "官能基",
+  "反應機構",
+  "生物分子",
+  "大學教科書"
+ ],
+ "difficulty": 2,
+ "oneLiner": "按官能基循序講解、兼顧生物實例的有機化學入門教科書",
+ "guide": [
+  "含碳化合物的結構如何決定反應行為？這本書沿用多數大學課程熟悉的順序，一類官能基接著一類官能基講解，同時用反應機構把它們串起來，是大一、大二有機化學常見的指定用書。",
+  "開頭複習鍵結與酸鹼，接著從烷烴、立體化學、烯烴、炔烴與鹵烷講起。中段安排質譜、紅外、核磁共振與紫外光譜，然後進入芳香化合物、醇、醚、各類羰基化學與胺。最後幾章是醣、胺基酸、脂質、核酸、代謝途徑、周環反應與合成高分子。",
+  "讀的時候可以把每個新反應歸到少數幾種模式：親電加成、親核取代、脫去、親核加成、親核醯基取代、α 位反應。認得模式之後，需要硬背的內容會少很多，遇到沒見過的反應物也能推測產物。"
+ ],
+ "philosophy": [
+  "作者認為初學者最需要清楚穩定的架構，因此以官能基為主幹，機構以分步方式呈現，語言力求平實。",
+  "另一個取向是服務大量生命科學背景的學生，經常把實驗室反應對照到酵素催化的生物反應。深度上偏入門，軌域分析點到為止。"
+ ],
+ "keyPoints": [
+  {
+   "title": "結構決定性質",
+   "text": "混成、極性、共振與立體形狀是預測酸鹼性與反應位置的依據。"
+  },
+  {
+   "title": "機構分類",
+   "text": "極性反應佔多數，富電子的親核體攻擊缺電子的親電體。自由基與周環反應另有規律。"
+  },
+  {
+   "title": "碳陽離子穩定性",
+   "text": "取代愈多的碳陽離子愈穩定，可解釋 Markovnikov 選擇性與重排現象。"
+  },
+  {
+   "title": "光譜定結構",
+   "text": "質譜給分子量與碎片，紅外辨認官能基，NMR 提供碳氫骨架的連接資訊。"
+  },
+  {
+   "title": "生物對應",
+   "text": "代謝途徑中的步驟可用同樣的羰基反應理解，例如醛醇與 Claisen 型縮合。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "共振",
+   "text": "一個分子或離子無法用單一 Lewis 結構表示時，真實結構是各共振式的混成，通常較穩定。"
+  },
+  {
+   "term": "掌性中心",
+   "text": "連接四個不同基團的四面體原子，可造成一對鏡像異構物。"
+  },
+  {
+   "term": "親核體",
+   "text": "提供電子對形成新鍵的物種。"
+  },
+  {
+   "term": "芳香性",
+   "text": "平面、環狀、完全共軛且具 4n+2 個 π 電子的體系所具有的額外穩定性。"
+  }
+ ],
+ "structureNote": "依第十版（OpenStax 版，2023）的 31 章。超過 25 章，以下依主題合併。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {
+   "no": "第 1–2 章",
+   "title": "結構、鍵結與酸鹼",
+   "originalTitle": "Structure and Bonding; Polar Covalent Bonds; Acids and Bases",
+   "outline": "複習原子軌域、混成與鍵結，接著討論鍵的極性、形式電荷、共振以及 Brønsted 與 Lewis 酸鹼。",
+   "points": [
+    "sp3、sp2、sp 混成",
+    "用 pKa 判斷反應方向"
+   ]
+  },
+  {
+   "no": "第 3–5 章",
+   "title": "烷烴、環烷與立體化學",
+   "originalTitle": "Alkanes, Cycloalkanes, and Stereochemistry at Tetrahedral Centers",
+   "outline": "介紹官能基與命名、構形分析、環張力與環己烷，再建立掌性、R/S 標示與非鏡像異構。也用能量圖比較構形穩定度，並說明光學活性。",
+   "points": [
+    "椅式構形的直立與平伏位",
+    "內消旋化合物"
+   ]
+  },
+  {
+   "no": "第 6–9 章",
+   "title": "反應總論、烯烴與炔烴",
+   "originalTitle": "An Overview of Organic Reactions to Alkynes",
+   "outline": "說明反應類型、能量圖與中間體，討論烯烴的穩定性、加成、氧化與聚合，以及炔烴反應和簡單的多步合成。炔烴一章藉此練習從目標分子倒推合成步驟。",
+   "points": [
+    "Markovnikov 規則",
+    "末端炔的酸性"
+   ]
+  },
+  {
+   "no": "第 10–11 章",
+   "title": "鹵烷、取代與脫去",
+   "originalTitle": "Organohalides; Reactions of Alkyl Halides",
+   "outline": "介紹鹵烷的製備與有機金屬試劑，分析 SN2、SN1、E2、E1 與 E1cB 的機構及競爭條件。也比較溶劑與離去基對反應速率的影響。",
+   "points": [
+    "SN2 造成構型反轉",
+    "受質與鹼決定路徑"
+   ]
+  },
+  {
+   "no": "第 12–14 章",
+   "title": "光譜與共軛系統",
+   "originalTitle": "Structure Determination; Conjugated Compounds and Ultraviolet Spectroscopy",
+   "outline": "講解質譜、紅外與 NMR 的判讀，再討論共軛二烯的穩定性、加成選擇性、Diels-Alder 反應與紫外光譜。",
+   "points": [
+    "化學位移與自旋分裂",
+    "共軛愈長吸收波長愈長"
+   ]
+  },
+  {
+   "no": "第 15–16 章",
+   "title": "苯與芳香取代",
+   "originalTitle": "Benzene and Aromaticity; Chemistry of Benzene",
+   "outline": "以分子軌域與 Hückel 規則說明芳香性，再看親電芳香取代、取代基效應與相關合成。多環芳香化合物與雜環的芳香性也一併說明。",
+   "points": [
+    "活化基與定位基",
+    "Friedel-Crafts 反應的限制"
+   ]
+  },
+  {
+   "no": "第 17–18 章",
+   "title": "醇、酚、醚與硫化物",
+   "originalTitle": "Alcohols and Phenols; Ethers and Epoxides; Thiols and Sulfides",
+   "outline": "介紹這些化合物的酸性、製備、氧化與保護，以及環氧化物的開環反應和含硫類似物。酚的酸性明顯高於一般醇，原因可由共振解釋。",
+   "points": [
+    "Grignard 反應製醇",
+    "Williamson 醚合成"
+   ]
+  },
+  {
+   "no": "第 19–21 章",
+   "title": "醛酮、羧酸及其衍生物",
+   "originalTitle": "Aldehydes and Ketones; Carboxylic Acids and Nitriles; Carboxylic Acid Derivatives",
+   "outline": "以親核加成理解醛酮反應，討論羧酸的酸性與腈的化學，再用親核醯基取代整理醯鹵、酸酐、酯與醯胺。醯氯、酸酐、硫酯與磷酸酯的反應性亦有比較。",
+   "points": [
+    "縮醛可作保護基",
+    "衍生物反應性有高低順序"
+   ]
+  },
+  {
+   "no": "第 22–23 章",
+   "title": "羰基 α 取代與縮合",
+   "originalTitle": "Carbonyl Alpha-Substitution and Condensation Reactions",
+   "outline": "由烯醇與烯醇鹽出發，講 α 位鹵化、烷基化，以及醛醇、Claisen、Michael 等形成碳—碳鍵的反應。",
+   "points": [
+    "丙二酸酯合成",
+    "Robinson 成環"
+   ]
+  },
+  {
+   "no": "第 24 章",
+   "title": "胺與雜環",
+   "originalTitle": "Amines and Heterocycles",
+   "outline": "討論胺的鹼性、合成與反應，以及吡咯、吡啶等含氮雜環。也介紹 Hofmann 脫去反應，以及胺的光譜辨認特徵。",
+   "points": [
+    "孤對電子與鹼性",
+    "還原胺化"
+   ]
+  },
+  {
+   "no": "第 25–28 章",
+   "title": "生物分子",
+   "originalTitle": "Biomolecules: Carbohydrates, Amino Acids, Lipids, and Nucleic Acids",
+   "outline": "依序介紹醣類的立體化學與反應、胺基酸和蛋白質的結構與合成、脂質與固醇，以及核酸的結構。酵素分類與核酸定序等主題也放在這幾章。",
+   "points": [
+    "變旋現象",
+    "胜肽的固相合成"
+   ]
+  },
+  {
+   "no": "第 29 章",
+   "title": "代謝途徑的有機化學",
+   "originalTitle": "The Organic Chemistry of Metabolic Pathways",
+   "outline": "用前面學過的機構逐步分析脂肪、醣類與蛋白質分解及相關代謝循環。重點是看出這些步驟與燒瓶中反應的共通機構。",
+   "points": [
+    "輔酶的化學角色"
+   ]
+  },
+  {
+   "no": "第 30–31 章",
+   "title": "周環反應與合成高分子",
+   "originalTitle": "Orbitals and Organic Chemistry: Pericyclic Reactions; Synthetic Polymers",
+   "outline": "用前線軌域判斷電環化、環加成與 σ 遷移，再介紹鏈式與逐步聚合及高分子性質。日常常見的塑膠、橡膠與纖維是主要例子。",
+   "points": [
+    "熱與光反應立體結果不同",
+    "立構規整性"
+   ]
+  }
+ ],
+ "forWhom": "化學、生科、醫藥相關大一大二學生，修過普通化學即可。",
+ "howToRead": "依課程順序讀，章內習題邊讀邊做。第十版可在 OpenStax 網站免費合法閱讀。想看更深的機構與軌域分析，可對照 Clayden。",
+ "critique": "按官能基編排容易讓學生把反應分章背誦，看不出跨官能基的共通機構。軌域與物理有機的討論偏淺，現代催化與不對稱合成篇幅有限。",
+ "related": [
+  "clayden-organic",
+  "tro-chemistry",
+  "zumdahl-chemical-principles",
+  "lehninger-biochemistry",
+  "atkins-physical-chemistry"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_(OpenStax)"
+ }
+}

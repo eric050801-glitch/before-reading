@@ -1,0 +1,320 @@
+{
+  "id": "callister-materials",
+  "title": "材料科學與工程導論",
+  "originalTitle": "Materials Science and Engineering: An Introduction",
+  "author": "威廉．卡利斯特",
+  "authorOriginal": "William D. Callister Jr.",
+  "year": 1985,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "engineering",
+  "classNo": "440",
+  "tags": [
+    "材料科學",
+    "金屬",
+    "陶瓷",
+    "高分子",
+    "大學教科書"
+  ],
+  "difficulty": 2,
+  "oneLiner": "用結構、加工、性質與性能的關係認識工程材料",
+  "guide": [
+    "同樣是鋼，為什麼有的軟、有的硬而脆？陶瓷為何耐高溫卻容易裂？本書用一條主線回答：加工決定結構，結構影響性質，性質決定使用時的表現。",
+    "前半從原子鍵結、晶體結構、缺陷和擴散講起，進到力學性質、強化、破壞、相圖與相變態；中段分別處理金屬、陶瓷、高分子與複合材料；後段是腐蝕以及電、熱、磁、光性質和社會環境議題。",
+    "讀每個性質時，可以追問它由哪個尺度的結構控制：電子、原子排列、晶粒，還是多相組織？再想哪種加工能改變它。",
+    "本書的圖表和照片很多，名詞也多，適合邊讀邊畫概念圖，把每種熱處理或成分改變對應到組織與性質的變化。章末的重點整理和設計例題，可以用來檢查自己是否只是記住名詞，還是能解釋因果。"
+  ],
+  "philosophy": [
+    "作者相信工程師選材料要能從性能需求回推性質與結構，因此各類材料都用同一套因果框架比較。",
+    "教學上以圖解、例題和設計題降低門檻，數學需求適中，重視定性理解與基本計算。熱力學、量子物理等深層理論留給後續課程。各章的實例用來連回工程上的選材決定。"
+  ],
+  "keyPoints": [
+    {
+      "title": "四者相互牽動",
+      "text": "加工、結構、性質與性能構成理解材料的主軸，改變熱處理就可能改變使用表現。反過來由性能需求也可倒推製程。"
+    },
+    {
+      "title": "缺陷不全是壞事",
+      "text": "空位幫助擴散，溶質原子和晶界能阻礙差排，工程上常靠控制缺陷取得想要的性質。半導體的摻雜是另一個例子。"
+    },
+    {
+      "title": "強化靠阻礙差排",
+      "text": "細化晶粒、固溶和加工硬化，都讓金屬的塑性變形較困難，代價常是延性下降。熱處理可再調整兩者平衡。"
+    },
+    {
+      "title": "相圖看平衡",
+      "text": "相圖指出特定成分與溫度下的平衡相；實際組織還受冷卻速率和動力學影響。亞穩組織常有重要用途。"
+    },
+    {
+      "title": "破壞與缺陷尺寸",
+      "text": "裂紋造成應力集中，破壞韌性、疲勞與潛變是安全設計不能只看強度的原因。檢測與安全因子因此很重要。"
+    },
+    {
+      "title": "選材是取捨",
+      "text": "性能、成本、加工性、腐蝕和環境影響需要一起評估，很少有單一指標最佳的答案。也要考慮供應與回收條件。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "差排",
+      "text": "晶體中的線缺陷，它的移動是金屬塑性變形的主要機制。"
+    },
+    {
+      "term": "擴散",
+      "text": "原子因熱運動造成的物質傳輸，速率通常隨溫度升高而快速增加。"
+    },
+    {
+      "term": "破壞韌性",
+      "text": "材料抵抗含裂紋情況下快速斷裂的能力指標。"
+    },
+    {
+      "term": "麻田散鐵",
+      "text": "鋼由沃斯田鐵快速冷卻時，經無擴散變態形成的硬相。"
+    },
+    {
+      "term": "玻璃轉移溫度",
+      "text": "非晶或半結晶高分子的非晶部分由硬脆轉向較柔軟狀態的溫度範圍。"
+    }
+  ],
+  "structureNote": "依第十版（與 Rethwisch 合著）的 22 章整理。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "導論",
+      "originalTitle": "Introduction",
+      "outline": "回顧材料與文明的關係，說明材料科學和工程的分工、主要材料類別、先進材料以及現代需求。並以實例說明四要素主線。",
+      "points": [
+        "結構與性質相連",
+        "材料可分金屬、陶瓷、高分子等"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "原子結構與原子鍵結",
+      "originalTitle": "Atomic Structure and Interatomic Bonding",
+      "outline": "複習電子組態與週期表，比較離子、共價、金屬與次級鍵，連到熔點和剛性等性質。作為理解整本書的化學基礎。",
+      "points": [
+        "鍵能影響熔點",
+        "鍵結類型區分材料類別"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "晶體固體的結構",
+      "originalTitle": "The Structure of Crystalline Solids",
+      "outline": "介紹單位晶胞、常見金屬晶體結構、密度、晶向與晶面指標、單晶多晶及繞射分析。也介紹非晶固體與同素異形現象。",
+      "points": [
+        "堆積方式影響密度",
+        "繞射可鑑定結構"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "固體中的缺陷",
+      "originalTitle": "Imperfections in Solids",
+      "outline": "認識空位、雜質、固溶體、差排和晶界等缺陷，說明成分表示與顯微觀察方法。這些缺陷是後面強化與擴散的基礎。",
+      "points": [
+        "缺陷普遍存在",
+        "顯微組織可直接觀察"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "擴散",
+      "originalTitle": "Diffusion",
+      "outline": "解釋空位與間隙擴散機制，用菲克定律分析穩態和非穩態擴散，討論溫度等影響因素。也以半導體摻雜和表面硬化為例。",
+      "points": [
+        "高溫加快擴散",
+        "滲碳是代表應用"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "金屬的力學性質",
+      "originalTitle": "Mechanical Properties of Metals",
+      "outline": "由拉伸試驗定義應力、應變、彈性模數、降伏與抗拉強度、延性和硬度，也談資料變異與安全因子。資料以金屬材料為主。",
+      "points": [
+        "分清彈性與塑性",
+        "設計需保留安全餘裕"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "差排與強化機制",
+      "originalTitle": "Dislocations and Strengthening Mechanisms",
+      "outline": "用滑移系統解釋塑性變形，討論晶粒細化、固溶、應變硬化，以及回復、再結晶和晶粒成長。重點是理解強度與延性的取捨。",
+      "points": [
+        "阻礙差排可提高強度",
+        "退火可恢復延性"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "破壞",
+      "originalTitle": "Failure",
+      "outline": "區分延性與脆性斷裂，介紹破壞力學、衝擊試驗、延脆轉換、疲勞與潛變。並用失效案例說明設計考量。重點是預估元件何時失效。",
+      "points": [
+        "反覆低應力也能造成斷裂",
+        "高溫下會緩慢變形"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "相圖",
+      "originalTitle": "Phase Diagrams",
+      "outline": "學習讀二元相圖、用槓桿法則計算相比例，分析共晶等反應，並以鐵碳系統理解鋼的組織。也介紹微結構在冷卻中的形成過程。",
+      "points": [
+        "槓桿法則求平衡相量",
+        "鐵碳相圖是鋼鐵基礎"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "相變態",
+      "originalTitle": "Phase Transformations",
+      "outline": "討論成核與成長的動力學，使用恆溫和連續冷卻變態圖，連結鋼的熱處理組織與力學性質。也比較波來鐵、變韌鐵等組織。",
+      "points": [
+        "冷卻速率決定組織",
+        "回火改善麻田散鐵韌性"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "金屬合金的應用與加工",
+      "originalTitle": "Applications and Processing of Metal Alloys",
+      "outline": "介紹鋼、鑄鐵與非鐵合金的分類用途，以及成形、鑄造、銲接、退火、淬火和析出硬化。並說明如何依用途挑選合金。",
+      "points": [
+        "合金系統各有適用場合",
+        "析出物可強化合金"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "陶瓷的結構與性質",
+      "originalTitle": "Structures and Properties of Ceramics",
+      "outline": "說明離子與矽酸鹽結構、碳材料、缺陷和相圖，解釋陶瓷的脆性及力學測試。並以氧化物系統為主要例子。彎曲試驗用來量測強度。",
+      "points": [
+        "電中性限制缺陷形成",
+        "孔隙降低強度"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "陶瓷的應用與加工",
+      "originalTitle": "Applications and Processing of Ceramics",
+      "outline": "整理玻璃、黏土製品、耐火材料、磨料、水泥與先進陶瓷，說明成形、燒結和熱處理。重點是製程如何影響最終性能。",
+      "points": [
+        "燒結讓粉體緻密化",
+        "強化玻璃利用表面壓應力"
+      ]
+    },
+    {
+      "no": "第 14 章",
+      "title": "高分子結構",
+      "originalTitle": "Polymer Structures",
+      "outline": "介紹重複單元、分子量、鏈的形狀與結構、熱塑性與熱固性、共聚物和結晶度。並說明分子排列方式的影響。重複單元是描述高分子的起點。",
+      "points": [
+        "鏈結構影響行為",
+        "高分子常只部分結晶"
+      ]
+    },
+    {
+      "no": "第 15 章",
+      "title": "高分子的特性、應用與加工",
+      "originalTitle": "Characteristics, Applications, and Processing of Polymers",
+      "outline": "討論應力應變與黏彈行為、熔融和玻璃轉移，介紹各類高分子、聚合反應、添加劑與成形方法。也談橡膠彈性與硫化。",
+      "points": [
+        "性質強烈依賴溫度與時間",
+        "交聯改變可加工性"
+      ]
+    },
+    {
+      "no": "第 16 章",
+      "title": "複合材料",
+      "originalTitle": "Composites",
+      "outline": "比較顆粒、纖維與結構型複合材料，估算纖維方向的影響，並介紹製程與奈米複合材料。並以纖維強化高分子為常見例子。",
+      "points": [
+        "性能取決於組成與排列",
+        "界面負責傳遞負載"
+      ]
+    },
+    {
+      "no": "第 17 章",
+      "title": "材料的腐蝕與劣化",
+      "originalTitle": "Corrosion and Degradation of Materials",
+      "outline": "用電化學解釋金屬腐蝕、常見型式與防治方法，也說明陶瓷和高分子的劣化。也介紹氧化膜與鈍化現象。並計算金屬的腐蝕速率。",
+      "points": [
+        "陽極發生氧化",
+        "設計與塗層可減緩腐蝕"
+      ]
+    },
+    {
+      "no": "第 18 章",
+      "title": "電性",
+      "originalTitle": "Electrical Properties",
+      "outline": "由能帶理解導體、半導體與絕緣體，討論遷移率、摻雜元件、介電、鐵電和壓電行為。並連到常見電子元件。也比較各類材料的導電能力。",
+      "points": [
+        "能隙決定導電類型",
+        "摻雜控制半導體載子"
+      ]
+    },
+    {
+      "no": "第 19 章",
+      "title": "熱性質",
+      "originalTitle": "Thermal Properties",
+      "outline": "介紹熱容量、熱膨脹、熱傳導與熱應力，從鍵結和晶格振動解釋不同材料差異。應用例子包括耐熱與隔熱材料。熱衝擊是脆性材料的隱憂。",
+      "points": [
+        "溫差受限會產生熱應力",
+        "脆性材料怕熱衝擊"
+      ]
+    },
+    {
+      "no": "第 20 章",
+      "title": "磁性",
+      "originalTitle": "Magnetic Properties",
+      "outline": "說明磁矩、各類磁性、磁域與磁滯，比較軟磁和硬磁材料，並提及儲存與超導。並討論溫度對磁性的影響。磁滯曲線用來判斷材料用途。",
+      "points": [
+        "磁域運動形成磁滯",
+        "軟硬磁用途不同"
+      ]
+    },
+    {
+      "no": "第 21 章",
+      "title": "光學性質",
+      "originalTitle": "Optical Properties",
+      "outline": "解釋反射、折射、吸收與穿透，認識發光、光電導、雷射和光纖等應用。也解釋顏色的來源。材料內部缺陷也會影響透明度。",
+      "points": [
+        "電子能階影響吸收",
+        "散射使材料不透明"
+      ]
+    },
+    {
+      "no": "第 22 章",
+      "title": "材料的環境與社會議題",
+      "originalTitle": "Environmental and Societal Issues in Materials Science and Engineering",
+      "outline": "從資源循環與生命週期思考材料選用，討論回收的困難和永續設計考量。也提到可生物分解材料。並比較各類材料回收的方式。",
+      "points": [
+        "評估涵蓋整個生命週期",
+        "混合材料增加回收難度"
+      ]
+    }
+  ],
+  "forWhom": "材料、機械、化工、土木等科系大一、大二學生。高中物理化學加基本微積分即可。",
+  "howToRead": "第 2 到 10 章是主幹，之後依科系挑材料類別與性質章。做相圖和力學計算題，搭配拉伸、金相實驗更容易理解。",
+  "critique": "涵蓋面廣，因此各主題偏淺，熱力學和固態物理的根據交代有限；金屬部分相對完整，其他材料與新興領域較簡略。不同版次和簡明版的章序有差異，對照時要注意。",
+  "related": [
+    "engineering-thermodynamics-chen",
+    "art-of-electronics",
+    "halliday-fundamentals-of-physics",
+    "chip-war"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "partial",
+    "source": "https://www.zybooks.com/catalog/callister-materials-science-and-engineering-an-introduction-10e/"
+  }
+}

@@ -1,0 +1,192 @@
+{
+ "id": "clayden-organic",
+ "title": "有機化學（克萊登）",
+ "originalTitle": "Organic Chemistry",
+ "author": "喬納森．克萊登、尼克．格里夫斯、史都華．華倫",
+ "authorOriginal": "Jonathan Clayden、Nick Greeves、Stuart Warren",
+ "year": 2000,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "chemistry",
+ "classNo": "340",
+ "tags": [
+  "有機化學",
+  "反應機構",
+  "立體化學",
+  "有機合成",
+  "大學教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "以反應機構與軌域觀點串起整個有機化學",
+ "guide": [
+  "有機反應看起來多得背不完，它們背後有沒有共通的邏輯？本書的回答是：找出電子從哪裡流向哪裡，再看相關軌域的能量與形狀是否配合。掌握這一點，許多反應可以事先推想出來。",
+  "章節大致依反應機構推進，而非按官能基分冊。開頭談結構與光譜鑑定，很早就進入羰基的親核加成與取代，之後依序處理取代、脫去、加成與烯醇鹽，再到選擇性、逆合成、雜環、立體控制、周環反應、自由基、有機金屬與不對稱合成，最後以生命中的有機化學收尾。",
+  "讀的時候手上要有紙筆，把每個彎箭頭自己畫一遍，並問兩個問題：最高佔據軌域在哪裡、最低空軌域在哪裡。還要能解釋為什麼某條看似合理的路徑沒有發生，才算真的懂了。"
+ ],
+ "philosophy": [
+  "作者相信理解機構勝過記憶反應清單。前線軌域與立體電子效應很早出場，之後一路重複使用。",
+  "敘述口吻像授課，篇幅長、例子多，常取材自藥物與天然物。循序堆疊的設計讓前面沒弄懂的部分會在後面付出代價，查特定官能基也不如傳統編排方便。"
+ ],
+ "keyPoints": [
+  {
+   "title": "彎箭頭語言",
+   "text": "箭頭表示電子對的移動，從富電子處指向缺電子處，是描述與預測反應的基本工具。"
+  },
+  {
+   "title": "軌域解釋反應性",
+   "text": "親核體的高能佔據軌域與親電體的低能空軌域作用，重疊方向決定反應的幾何。"
+  },
+  {
+   "title": "羰基作為樞紐",
+   "text": "加成、取代與烯醇化學都圍繞羰基展開，先熟練它，許多後續反應可類推。"
+  },
+  {
+   "title": "選擇性",
+   "text": "化學、區位與立體選擇性決定合成是否可行，需要比較競爭路徑的動力學與熱力學。"
+  },
+  {
+   "title": "逆向設計",
+   "text": "逆合成分析從目標分子往回切斷化學鍵，找出合理的合成子與起始物。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "pKa",
+   "text": "酸解離常數的負對數，數值愈小酸性愈強，用來判斷質子轉移方向與離去基好壞。"
+  },
+  {
+   "term": "立體電子效應",
+   "text": "軌域的相對排列影響反應速率與構形偏好，例如反式共平面脫去與異位效應。"
+  },
+  {
+   "term": "烯醇鹽",
+   "text": "羰基化合物失去 α 氫後的陰離子，負電荷離域於氧與碳，是形成 C–C 鍵的重要親核體。"
+  },
+  {
+   "term": "周環反應",
+   "text": "經由環狀過渡態、鍵結同步重組的反應，其允許性可由軌域對稱判斷。"
+  }
+ ],
+ "structureNote": "依第二版（2012）的 43 章。第一版章數較多、順序不同。超過 25 章，以下依主題合併。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {
+   "no": "第 1–4 章",
+   "title": "分子結構與鑑定",
+   "originalTitle": "What is Organic Chemistry to Structure of Molecules",
+   "outline": "介紹有機化學的範圍與結構式畫法，用質譜、紅外與 NMR 決定結構，再以原子軌域與分子軌域說明鍵結。讓讀者先能辨認分子中的官能基。",
+   "points": [
+    "骨架式畫法",
+    "混成軌域與分子形狀"
+   ]
+  },
+  {
+   "no": "第 5–9 章",
+   "title": "反應機構入門與羰基加成",
+   "originalTitle": "Organic Reactions to Using Organometallic Reagents",
+   "outline": "建立彎箭頭與軌域語言，以羰基親核加成為第一個完整範例，接著講離域與共軛、酸鹼性，以及用有機金屬試劑建立碳—碳鍵。",
+   "points": [
+    "攻擊角度與 π* 軌域",
+    "Grignard 與有機鋰試劑"
+   ]
+  },
+  {
+   "no": "第 10–12 章",
+   "title": "羰基取代與速率平衡",
+   "originalTitle": "Nucleophilic Substitution at the Carbonyl Group to Equilibria, Rates, and Mechanisms",
+   "outline": "說明酸衍生物的加成—脫去機構與縮醛、亞胺等失去羰基氧的反應，再用熱力學與動力學分析如何控制產物。也以能量圖說明如何讓平衡偏向所要的產物。",
+   "points": [
+    "離去基能力排序",
+    "動力學與熱力學控制"
+   ]
+  },
+  {
+   "no": "第 13–18 章",
+   "title": "立體化學、取代與脫去",
+   "originalTitle": "1H NMR to Review of Spectroscopic Methods",
+   "outline": "深入氫譜，建立立體異構與構形分析，分析飽和碳上的 SN1、SN2 與 E1、E2、E1cB，最後綜合運用光譜方法。",
+   "points": [
+    "手性與非鏡像異構物",
+    "環己烷椅式構形"
+   ]
+  },
+  {
+   "no": "第 19–22 章",
+   "title": "烯烴、烯醇與芳香取代",
+   "originalTitle": "Electrophilic Addition to Alkenes to Conjugate Addition",
+   "outline": "處理烯烴的親電加成、烯醇與烯醇鹽的生成、芳香環的親電取代，以及共軛加成與芳香親核取代。中間體的穩定性與後續去向決定產物類型。",
+   "points": [
+    "取代基定位效應",
+    "1,2 與 1,4 加成的競爭"
+   ]
+  },
+  {
+   "no": "第 23–28 章",
+   "title": "選擇性、烯醇鹽與逆合成",
+   "originalTitle": "Chemoselectivity to Retrosynthetic Analysis",
+   "outline": "討論化學與區位選擇性和保護基，烯醇鹽的烷基化、羥醛與 Claisen 反應，硫、矽、磷試劑，再整合為逆合成分析。",
+   "points": [
+    "Wittig 反應",
+    "切斷法與合成子"
+   ]
+  },
+  {
+   "no": "第 29–33 章",
+   "title": "雜環與立體控制",
+   "originalTitle": "Aromatic Heterocycles to Diastereoselectivity",
+   "outline": "介紹芳香與飽和雜環的反應和合成、立體電子效應，以及在環狀與非環系統中控制非鏡像選擇性的方法。芳香性與酸鹼性是判斷雜環反應性的起點。",
+   "points": [
+    "吡啶與吡咯反應性相反",
+    "Felkin-Anh 模型"
+   ]
+  },
+  {
+   "no": "第 34–38 章",
+   "title": "周環、重排、自由基與碳烯",
+   "originalTitle": "Pericyclic Reactions to Carbenes",
+   "outline": "處理環加成、σ 遷移與電環化反應，鄰基參與、重排和斷裂，以及自由基與碳烯這兩類活性中間體。軌域重疊的要求決定這些反應的立體結果。",
+   "points": [
+    "Diels-Alder 反應",
+    "Woodward-Hoffmann 規則"
+   ]
+  },
+  {
+   "no": "第 39–41 章",
+   "title": "機構研究與催化合成",
+   "originalTitle": "Determining Reaction Mechanisms, Organometallic Chemistry, and Asymmetric Synthesis",
+   "outline": "說明用動力學、同位素效應與取代基效應推定機構，再介紹過渡金屬催化偶聯與不對稱合成策略。催化循環的基本步驟是理解金屬反應的關鍵。",
+   "points": [
+    "Hammett 關係",
+    "鈀催化交叉偶聯",
+    "手性催化劑"
+   ]
+  },
+  {
+   "no": "第 42–43 章",
+   "title": "生命中的有機化學與當代發展",
+   "originalTitle": "Organic Chemistry of Life and Organic Chemistry Today",
+   "outline": "用前面的機構觀點看核酸、蛋白質、醣與脂質等生物分子的反應，並以當代合成與藥物化學的例子收尾。重點是看出這些反應與燒瓶中反應的共通處。",
+   "points": [
+    "輔酶作為生物試劑"
+   ]
+  }
+ ],
+ "forWhom": "化學相關科系學生與想補有機機構的研究生。需要普通化學基礎，不需先修有機。",
+ "howToRead": "前 12 章務必依序讀完。之後可依課程挑選，但立體化學（14、16 章）不可略過。配合章末問題與分子模型效果最好。",
+ "critique": "份量很大，一學年的課通常讀不完。按機構編排讓以官能基查找變得不便，生物化學與高分子著墨較少。考試導向的讀者有時覺得敘述冗長。",
+ "related": [
+  "mcmurry-organic",
+  "tro-chemistry",
+  "atkins-physical-chemistry",
+  "lehninger-biochemistry",
+  "disappearing-spoon"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "recalled",
+  "source": null
+ }
+}

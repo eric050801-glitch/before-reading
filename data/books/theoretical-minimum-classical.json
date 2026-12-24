@@ -1,0 +1,64 @@
+{
+ "id": "theoretical-minimum-classical",
+ "title": "古典力學：理論最小值",
+ "altTitles": ["理論最小值：古典力學"],
+ "originalTitle": "The Theoretical Minimum: What You Need to Know to Start Doing Physics",
+ "author": "李奧納特．色斯金、喬治．拉保夫斯基",
+ "authorOriginal": "Leonard Susskind, George Hrabovsky",
+ "year": 2013,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "physics",
+ "classNo": "330",
+ "tags": ["古典力學", "拉格朗日力學", "哈密頓力學", "對稱與守恆", "自學"],
+ "difficulty": 2,
+ "oneLiner": "給想真正動手算的自學者，從狀態講到拉格朗日與哈密頓力學",
+ "guide": [
+  "很多人讀了大量科普，仍不知道物理學家實際怎麼寫方程式。本書源自色斯金在史丹佛的推廣課程，目標是給出開始做物理所需的最低限度裝備。",
+  "它沒有照傳統教科書堆斜面和滑輪。開頭先問什麼叫系統的狀態與演化規律，接著補向量與微積分，很快走到最小作用量原理、對稱與守恆、哈密頓方程式、相空間與帕松括號，最後用電磁力示範這套架構。",
+  "章與章之間穿插數學插曲，需要什麼補什麼。讀的時候要跟著推導寫一遍，練習題數量不多但很關鍵。可以一路留意：同一個運動問題換成不同表述後，哪些性質變得顯而易見。每講結束後，試著不看書重推一次主要方程式。"
+ ],
+ "philosophy": [
+  "作者認為有興趣的成年人值得看到真正的物理，包括數學。與其用比喻繞過方程式，不如把最少必要的工具講清楚。",
+  "取捨很明確：追求理論骨架和通往量子力學的接口，捨去大量應用題、剛體轉動、複雜系統的技巧訓練。它因此適合建立整體圖像，不足以單獨應付大學考試。"
+ ],
+ "keyPoints": [
+  {"title": "狀態決定未來", "text": "古典物理的核心是給定當前狀態與演化規律就能推出之後，且資訊不會遺失。"},
+  {"title": "狀態需要速度", "text": "力決定加速度，所以要知道位置和速度（或動量）才能往下推。"},
+  {"title": "最小作用量", "text": "實際路徑讓作用量取駐值，由此導出的歐拉－拉格朗日方程適用於各種座標。"},
+  {"title": "對稱給守恆", "text": "拉格朗日量在連續變換下不變，就對應一個守恆量。"},
+  {"title": "相空間不可壓縮", "text": "哈密頓演化保持相空間體積，呼應資訊不遺失。"},
+  {"title": "通往量子的橋", "text": "帕松括號的代數結構在量子力學中對應到對易子。"}
+ ],
+ "concepts": [
+  {"term": "相空間", "text": "以座標和動量為軸的空間，一個點代表系統的完整狀態。"},
+  {"term": "拉格朗日量", "text": "在常見力學系統中等於動能減位能，是作用量的被積函數。"},
+  {"term": "哈密頓量", "text": "以座標和動量表示、生成時間演化的函數，許多情況下等於總能量。"},
+  {"term": "帕松括號", "text": "對兩個相空間函數作偏微分組合的運算，任一量的時間變化可由它和哈密頓量的括號給出。"},
+  {"term": "規範不變性", "text": "電磁位勢可以改變而物理結果不變的自由度。"}
+ ],
+ "structureNote": "依原版十一講整理，三段數學插曲併入鄰近各講敘述；書末另有談中心力與行星軌道的附錄。",
+ "chapterUnit": "講",
+ "grouped": false,
+ "chapters": [
+  {"no": "第 1 講", "title": "古典物理的本質", "originalTitle": "The Nature of Classical Physics", "outline": "用硬幣、骰子般的離散系統說明狀態、演化規律、決定性與可逆性。合法的規律不能讓不同過去併成同一狀態。隨後補向量與三角。", "points": ["資訊守恆是基本要求"]},
+  {"no": "第 2 講", "title": "運動", "originalTitle": "Motion", "outline": "以座標描述質點，定義速度與加速度，練習直線、振盪與圓周運動的微分。插曲接著介紹積分。重點是把位置當作時間的函數來處理。", "points": ["微分描述瞬時變化"]},
+  {"no": "第 3 講", "title": "動力學", "originalTitle": "Dynamics", "outline": "檢討亞里斯多德式的力與速度關係，改用牛頓定律，說明狀態為何包含速度，並解幾個簡單運動。插曲引入偏微分。", "points": ["運動方程需兩組初始值"]},
+  {"no": "第 4 講", "title": "多粒子系統", "originalTitle": "Systems of More Than One Particle", "outline": "把狀態推廣到許多粒子的相空間，以動量改寫牛頓定律，由作用與反作用得到總動量守恆。強調整個系統才構成一個完整狀態。", "points": ["相空間維度隨粒子數增加"]},
+  {"no": "第 5 講", "title": "能量", "originalTitle": "Energy", "outline": "由力可寫成位能梯度出發，定義動能與位能，證明總能量守恆，並推廣到多維與多粒子。也說明能量守恆依賴力的形式。", "points": ["位能給出力"]},
+  {"no": "第 6 講", "title": "最小作用量原理", "originalTitle": "The Principle of Least Action", "outline": "提出作用量，導出歐拉－拉格朗日方程，示範在旋轉座標等情形下直接換座標有多方便。作用量沿整條路徑累積，再比較鄰近路徑。", "points": ["一條原理涵蓋運動方程"]},
+  {"no": "第 7 講", "title": "對稱與守恆定律", "originalTitle": "Symmetries and Conservation Laws", "outline": "定義廣義動量與循環座標，用平移、旋轉的例子說明連續對稱如何給出守恆量。整個推導主要只用到微小的座標變換。", "points": ["諾特定理的直觀版本"]},
+  {"no": "第 8 講", "title": "哈密頓力學與時間平移不變性", "originalTitle": "Hamiltonian Mechanics and Time-Translation Invariance", "outline": "由拉格朗日量不顯含時間得到哈密頓量守恆，改用座標與動量寫出一階的哈密頓方程式，並以諧振子示範。也指出能量與時間之間的關聯。", "points": ["二階方程換成兩組一階"]},
+  {"no": "第 9 講", "title": "相空間流體與吉布斯－劉維定理", "originalTitle": "The Phase Space Fluid and the Gibbs-Liouville Theorem", "outline": "把許多可能狀態看成在相空間流動的流體，證明它不可壓縮，再和有摩擦時看似收縮的情形比較。密度不變是另一種等價的說法。", "points": ["體積守恆呼應可逆性"]},
+  {"no": "第 10 講", "title": "帕松括號、角動量與對稱", "originalTitle": "Poisson Brackets, Angular Momentum, and Symmetries", "outline": "建立帕松括號的運算規則，用它寫時間演化，說明守恆量同時是對稱變換的生成元，以角動量與旋轉為例。這套語言之後會直接用到量子力學。", "points": ["守恆量生成對稱變換"]},
+  {"no": "第 11 講", "title": "電力與磁力", "originalTitle": "Electric and Magnetic Forces", "outline": "引入向量微積分與向量位勢，寫出帶電粒子在電磁場中的拉格朗日量和哈密頓量，並討論規範不變性。也是全書工具的綜合練習。", "points": ["正則動量不只是質量乘速度"]}
+ ],
+ "forWhom": "適合想自學理論物理、學過高中物理與一點微積分的人，也適合修理論力學前想先看全貌的大學生。",
+ "howToRead": "依序讀並動筆。熟悉微積分者可略過插曲。可搭配作者公開的課程影片，之後接《量子力學：理論最小值》。準備考試需另做大部頭教科書的習題。",
+ "critique": "「最小限度」的壓縮使部分推導跳步，完全沒碰過微積分的讀者會在第 2、3 講之後明顯吃力。習題少且多半沒有附完整解答。剛體、微擾、混沌等主題幾乎不談。最小作用量其實只要求駐值，名稱容易讓人誤解。",
+ "related": ["quantum-theoretical-minimum", "feynman-lectures", "halliday-fundamentals-of-physics", "character-of-physical-law"],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {"status": "recalled", "source": null}
+}

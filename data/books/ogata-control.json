@@ -1,0 +1,200 @@
+{
+  "id": "ogata-control",
+  "title": "現代控制工程",
+  "originalTitle": "Modern Control Engineering",
+  "author": "緒方勝彥",
+  "authorOriginal": "Katsuhiko Ogata",
+  "year": 1970,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "engineering",
+  "classNo": "440",
+  "tags": [
+    "自動控制",
+    "回授",
+    "PID",
+    "狀態空間",
+    "MATLAB"
+  ],
+  "difficulty": 3,
+  "oneLiner": "從建模到控制器設計，一步步講清楚回授控制",
+  "guide": [
+    "怎樣讓馬達轉速、溫度或液位自動維持在想要的值，受干擾時也能回復？本書回答的順序是先把系統寫成數學模型，再分析反應與穩定性，最後設計控制器。",
+    "前四章建立轉移函數、狀態空間以及機械、電氣、流體和熱系統模型；中段是暫態分析、根軌跡、頻率響應與 PID；末兩章用狀態空間做分析、極點配置、觀測器與最佳控制。",
+    "書中有大量解題示範與 MATLAB 程式。讀時可以把同一個系統用根軌跡、波德圖和狀態回授各做一次，比較各方法看見了什麼。",
+    "全書偏向教科書與習題集的結合，每章末尾有詳解過的例題和供練習的題目。學生可以把它當作操作手冊，但也應留意每個方法的前提：線性、非時變、模型已知。實際系統偏離這些條件時，設計結果需要重新驗證。"
+  ],
+  "philosophy": [
+    "緒方重視讓工科學生能實際算出來，用完整例題取代過度抽象的數學論證。推導清楚、步驟固定，適合照著練習。",
+    "教材同時保留古典控制和狀態空間方法，前者提供直覺與手繪分析，後者能處理多輸入多輸出系統。重心在連續時間線性系統。MATLAB 則用來檢查手算結果與試驗參數。"
+  ],
+  "keyPoints": [
+    {
+      "title": "回授抑制誤差",
+      "text": "量測輸出並和目標比較，可降低干擾與模型參數變動的影響，但設計不當會造成振盪或不穩定。"
+    },
+    {
+      "title": "先有模型",
+      "text": "不同物理系統常能寫成形式相同的微分方程，因此可共用一套控制分析工具。模型的假設決定結論的適用範圍。"
+    },
+    {
+      "title": "極點決定動態",
+      "text": "閉迴路極點的位置影響穩定性、反應速度與阻尼，是時域設計的核心。阻尼與自然頻率是常用指標。"
+    },
+    {
+      "title": "補償器塑形",
+      "text": "超前、落後及超前落後補償，用根軌跡或頻率響應調整暫態表現與穩態誤差。選擇取決於規格與雜訊。"
+    },
+    {
+      "title": "PID 很實用",
+      "text": "比例、積分、微分三種作用各有取捨，調整參數是工業控制的基本工作。微分作用容易放大量測雜訊。"
+    },
+    {
+      "title": "狀態回授與估測",
+      "text": "系統可控時能配置極點；量不到的狀態在可觀測條件下可由觀測器估計。兩者合起來可做輸出回授控制。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "轉移函數",
+      "text": "在零初始條件下，線性非時變系統輸出與輸入拉普拉斯轉換之比。"
+    },
+    {
+      "term": "根軌跡",
+      "text": "某參數（常為增益）變化時閉迴路極點在複平面走過的路徑。"
+    },
+    {
+      "term": "奈奎斯特準則",
+      "text": "由開迴路頻率響應繞臨界點的情形判斷閉迴路穩定性。"
+    },
+    {
+      "term": "可控性",
+      "text": "能否藉由適當輸入在有限時間把系統從任意初始狀態帶到指定狀態。"
+    },
+    {
+      "term": "可觀測性",
+      "text": "能否由一段時間的輸入與輸出唯一推知初始狀態。"
+    }
+  ],
+  "structureNote": "依第五版（2010 年前後出版），共 10 章。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "控制系統導論",
+      "originalTitle": "Introduction to Control Systems",
+      "outline": "用例子介紹受控體、控制器與回授等基本名詞，比較開迴路和閉迴路控制的優缺點，並交代全書安排。也簡述發展背景。",
+      "points": [
+        "閉迴路能修正偏差",
+        "回授也帶來穩定性問題"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "控制系統的數學模型",
+      "originalTitle": "Mathematical Modeling of Control Systems",
+      "outline": "介紹轉移函數、脈衝響應、方塊圖與狀態空間表示，說明模型間轉換及非線性系統的線性化。並示範用 MATLAB 轉換表示法。",
+      "points": [
+        "同一系統有多種表示",
+        "線性化僅在工作點附近有效"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "機械與電氣系統建模",
+      "originalTitle": "Mathematical Modeling of Mechanical Systems and Electrical Systems",
+      "outline": "用牛頓定律和電路定律建立質量、彈簧、阻尼與電路的模型，寫出轉移函數和狀態方程。倒單擺是常見的代表例子。",
+      "points": [
+        "物理定律給出方程式",
+        "機電系統有可類比的結構"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "流體與熱系統建模",
+      "originalTitle": "Mathematical Modeling of Fluid Systems and Thermal Systems",
+      "outline": "以流阻、容量等概念描述液位、氣動、液壓和熱系統，並說明常用的工業控制元件。重點是把非線性關係在工作點附近化簡。",
+      "points": [
+        "流體系統可仿照電路分析",
+        "模型建立在簡化假設上"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "暫態與穩態響應分析",
+      "originalTitle": "Transient and Steady-State Response Analyses",
+      "outline": "分析一階、二階與高階系統響應，使用勞斯穩定準則，比較積分和微分作用，並計算穩態誤差。並用 MATLAB 畫出反應曲線。",
+      "points": [
+        "阻尼比影響超越量",
+        "積分作用可消除某些穩態誤差"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "根軌跡分析與設計",
+      "originalTitle": "Control Systems Analysis and Design by the Root-Locus Method",
+      "outline": "學習繪製根軌跡，討論正回授情形，再以超前、落後與超前落後補償達成設計規格。重點是由根的位置讀出動態行為。",
+      "points": [
+        "增加零極點會改變軌跡",
+        "主導極點用於近似暫態"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "頻率響應分析與設計",
+      "originalTitle": "Control Systems Analysis and Design by the Frequency-Response Method",
+      "outline": "使用波德圖、極座標圖和奈奎斯特準則分析穩定度與裕度，從實驗求轉移函數，並設計補償器。並比較開迴路與閉迴路的頻率特性。",
+      "points": [
+        "增益與相位裕度表示穩健程度",
+        "頻率資料可用於識別系統"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "PID 控制器及其修改",
+      "originalTitle": "PID Controllers and Modified PID Controllers",
+      "outline": "介紹齊格勒－尼科爾斯等調整法，以頻率方法和數值搜尋選參數，再談改良 PID 與二自由度控制。以模擬檢查超越量是否合格。",
+      "points": [
+        "經驗法則只是起始值",
+        "二自由度分開處理追蹤與抗擾"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "狀態空間分析",
+      "originalTitle": "Control Systems Analysis in State Space",
+      "outline": "整理各種標準型，解狀態方程，使用矩陣方法處理轉換，並定義和檢驗可控性與可觀測性。這些是下一章設計的基礎。",
+      "points": [
+        "狀態轉移矩陣描述時間演化",
+        "秩條件判斷可控與可觀測"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "狀態空間控制系統設計",
+      "originalTitle": "Control Systems Design in State Space",
+      "outline": "進行極點配置、觀測器和伺服系統設計，介紹李亞普諾夫方法、二次型最佳控制與穩健控制入門。重點是用回授矩陣決定閉迴路特性。",
+      "points": [
+        "估測器與控制器可分開設計",
+        "最佳控制權衡誤差與控制代價"
+      ]
+    }
+  ],
+  "forWhom": "機械、電機、化工與航太科系高年級學生。需要微分方程、拉普拉斯轉換與基本線性代數。",
+  "howToRead": "依序讀第 1、2、5、6、7 章，建模章挑自己科系相關的部分，進階課再讀第 9、10 章。例題先自己做再對解答，搭配 MATLAB 驗算。",
+  "critique": "書名的「現代」源自早年，數位控制、非線性控制、模型預測控制與系統識別幾乎沒有深入處理。敘述偏步驟化，學生容易熟練畫圖卻缺少對實際硬體限制的體會。",
+  "related": [
+    "oppenheim-signals",
+    "boyd-convex-optimization",
+    "strang-linear-algebra",
+    "boas-mathematical-methods"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://pearson.com/en-us/subject-catalog/p/modern-control-engineering/P200000003713/9780136156734"
+  }
+}

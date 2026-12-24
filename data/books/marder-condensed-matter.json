@@ -1,0 +1,210 @@
+{
+ "id": "marder-condensed-matter",
+ "title": "凝態物理學（馬德）",
+ "originalTitle": "Condensed Matter Physics",
+ "author": "麥可．馬德",
+ "authorOriginal": "Michael P. Marder",
+ "year": 2000,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "condensed",
+ "classNo": "330",
+ "tags": [
+  "凝態物理",
+  "能帶理論",
+  "力學性質",
+  "輸運",
+  "研究所教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "把傳統固態物理擴展到軟物質、力學與奈米尺度的研究所教科書",
+ "guide": [
+  "傳統固態物理以完美晶體中的電子和聲子為主角，但研究室裡的材料常有表面、缺陷、非晶或高分子結構。這本書想回答的是：怎樣在一門課裡同時交代經典理論與這些後來重要的題目？",
+  "全書分成原子結構、電子結構、力學性質、電子傳輸、光學性質與磁性幾大部分。晶格、能帶、聲子等標準內容之外，還有準晶、液晶、高分子、差排與裂縫、流體力學、量子傳輸等章節，並持續對照實驗數據。",
+  "讀的時候可以留意作者如何在不同尺度間切換：同一塊材料，何時用量子能帶描述，何時改用彈性或流體的連續體方程。把它當成可挑章節的地圖，比從頭到尾硬讀合理。"
+ ],
+ "philosophy": [
+  "作者認為凝態物理的範圍早已超出週期晶體，教科書應反映研究者實際在做的事，包括力學與軟物質這類常被略過的領域。",
+  "教學取徑是廣度優先，每個主題給出可動手計算的模型與實驗依據，多體理論只做到必要程度。代價是個別主題的深度有限。"
+ ],
+ "keyPoints": [
+  {
+   "title": "結構不只晶體",
+   "text": "準晶有銳利繞射卻沒有平移週期性，液體、玻璃與高分子則需要用相關函數與統計描述。"
+  },
+  {
+   "title": "能帶與實際計算",
+   "text": "除了近自由與緊束縛極限，也介紹密度泛函等實際計算固體電子結構的方法。"
+  },
+  {
+   "title": "力學性質",
+   "text": "理論強度遠高於實測值，差排與裂縫解釋了材料為何容易屈服或脆斷。這是作者的研究專長之一。"
+  },
+  {
+   "title": "輸運的層次",
+   "text": "從半古典布洛赫動力學、費米液體，到 Anderson 局域化與介觀傳導，依序放寬散射與相干性的假設。"
+  },
+  {
+   "title": "磁與超導",
+   "text": "從局域磁矩與巡游電子兩種觀點理解磁性，最後以超導收束多體有序的主題。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "準晶",
+   "text": "具有長程取向序與尖銳繞射峰、但沒有平移週期性的固體，可呈現五重等傳統晶體不允許的對稱。"
+  },
+  {
+   "term": "密度泛函理論",
+   "text": "以電子密度作為基本變量求基態能量，交換相關項在實務上需要近似。"
+  },
+  {
+   "term": "Anderson 局域化",
+   "text": "無序造成的量子干涉使電子波函數局限在有限區域，系統因而可能成為絕緣體。"
+  },
+  {
+   "term": "差排",
+   "text": "晶體中的線缺陷。它的滑移讓原子面可以逐步錯動，大幅降低塑性變形所需應力。"
+  }
+ ],
+ "structureNote": "依第二版（2010）的 27 章，分原子結構、電子結構、力學性質、電子傳輸、光學性質、磁性等部分。超過 25 章，以下依主題合併。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {
+   "no": "第 1–3 章",
+   "title": "晶格與散射",
+   "originalTitle": "The Idea of Crystals, Lattices, and Scattering",
+   "part": "原子結構",
+   "outline": "由二維晶格的對稱性建立晶體概念，推廣到三維晶格分類，再用散射理論說明如何從繞射圖樣反推結構。也介紹繞射實驗的幾何條件。",
+   "points": [
+    "對稱性用於分類晶格",
+    "結構因子與繞射峰"
+   ]
+  },
+  {
+   "no": "第 4–5 章",
+   "title": "表面與非晶體結構",
+   "originalTitle": "Surfaces, Interfaces, and Beyond Crystals",
+   "part": "原子結構",
+   "outline": "討論表面與界面的原子排列及觀測方法，再進入合金、液體、玻璃、液晶、高分子、膠體與準晶。表面重構說明邊界原子未必沿用塊材的排列。",
+   "points": [
+    "相關函數描述無序結構",
+    "準晶打破週期性的預期"
+   ]
+  },
+  {
+   "no": "第 6–8 章",
+   "title": "單電子模型與能帶",
+   "originalTitle": "Free Fermi Gas, Periodic Potentials, and Nearly Free and Tightly Bound Electrons",
+   "part": "電子結構",
+   "outline": "從自由費米氣體講起，引入布洛赫定理與能帶，再以近自由電子與緊束縛兩種極限建立能帶與費米面的圖像。並說明能帶填充如何決定材料分類。",
+   "points": [
+    "態密度與低溫比熱",
+    "金屬、絕緣體、半導體的區分"
+   ]
+  },
+  {
+   "no": "第 9–10 章",
+   "title": "交互作用與能帶計算",
+   "originalTitle": "Electron-Electron Interactions and Realistic Calculations in Solids",
+   "part": "電子結構",
+   "outline": "介紹 Hartree-Fock 與密度泛函方法，說明屏蔽與交換相關，再看贋位勢等技術如何用於真實材料。也比較各方法的近似程度與計算成本。",
+   "points": [
+    "獨立電子方程的來由"
+   ]
+  },
+  {
+   "no": "第 11–13 章",
+   "title": "內聚、彈性與聲子",
+   "originalTitle": "Cohesion, Elasticity, and Phonons",
+   "part": "力學性質",
+   "outline": "比較各類鍵結的內聚能，以彈性理論描述固體的連續體響應，再處理晶格振動的正常模與熱性質。熱膨脹等性質則需要超出簡諧近似。",
+   "points": [
+    "彈性常數受晶體對稱限制",
+    "聲子決定晶格比熱"
+   ]
+  },
+  {
+   "no": "第 14–15 章",
+   "title": "差排、裂縫與流體",
+   "originalTitle": "Dislocations and Cracks, and Fluid Mechanics",
+   "part": "力學性質",
+   "outline": "分析塑性變形與脆性斷裂的微觀機制，並介紹牛頓流體、高分子溶液與超流體等流動行為。也比較不同材料為何有韌脆之分。",
+   "points": [
+    "裂尖的應力集中",
+    "超流的二流體圖像"
+   ]
+  },
+  {
+   "no": "第 16–18 章",
+   "title": "電子傳輸理論",
+   "originalTitle": "Dynamics of Bloch Electrons, Transport Phenomena, and Microscopic Theories of Conduction",
+   "part": "電子傳輸",
+   "outline": "建立半古典運動方程與波茲曼輸運、費米液體理論，再討論散射的量子計算、局域化與介觀傳導。重點是何種散射過程決定電阻。",
+   "points": [
+    "電洞與磁阻",
+    "Landauer 傳導觀點"
+   ]
+  },
+  {
+   "no": "第 19 章",
+   "title": "電子元件",
+   "originalTitle": "Electronics",
+   "part": "電子傳輸",
+   "outline": "以能帶與載子統計說明半導體接面、電晶體與相關元件，並延伸到異質結構與低維度的元件。重點是界面能帶如何彎曲與對齊。",
+   "points": [
+    "p-n 接面與整流",
+    "二維電子氣"
+   ]
+  },
+  {
+   "no": "第 20–23 章",
+   "title": "光學性質",
+   "originalTitle": "Optical Properties",
+   "part": "光學性質",
+   "outline": "先建立介電函數與因果律的現象理論，再分別處理半導體、絕緣體與金屬的光吸收、激子、電漿子和非彈性散射。並以實驗光譜對照理論預測的結果。",
+   "points": [
+    "Kramers-Kronig 關係",
+    "激子是電子電洞束縛態"
+   ]
+  },
+  {
+   "no": "第 24–26 章",
+   "title": "磁性",
+   "originalTitle": "Magnetism",
+   "part": "磁性",
+   "outline": "從古典磁有序與相變出發，討論離子與電子的磁矩來源，再以量子模型處理交互作用磁矩。交換作用是磁有序的來源。",
+   "points": [
+    "Ising 與海森堡模型",
+    "局域與巡游磁性"
+   ]
+  },
+  {
+   "no": "第 27 章",
+   "title": "超導",
+   "originalTitle": "Superconductivity",
+   "outline": "整理超導現象、Ginzburg-Landau 理論與 BCS 微觀理論，並提及超流與高溫超導等相關議題。",
+   "points": [
+    "配對與能隙"
+   ]
+  }
+ ],
+ "forWhom": "物理與材料所研究生。需要量子力學、統計力學、電磁學，修過大學部固態導論更佳。",
+ "howToRead": "想走傳統固態課程可讀第 1–3、6–8、13、16–17 章。做材料力學或軟物質的人可直接挑第 5、12、14、15 章。可與 Ashcroft & Mermin 對照推導。",
+ "critique": "涵蓋面廣，許多題目只能點到為止，需要另讀專書。拓樸能帶理論不是全書主軸，強關聯系統與場論方法著墨也少。建議使用第二版，推導有疑問時查作者網站的勘誤表。",
+ "related": [
+  "ashcroft-mermin",
+  "girvin-yang-condensed-matter",
+  "kittel-solid-state-physics",
+  "altland-simons",
+  "simon-solid-state-basics"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "partial",
+  "source": "https://gov.wiley.com/WileyCDA/WileyTitle/productCd-0470617985,subjectCd-MS00,descCd-tableOfContents.html"
+ }
+}

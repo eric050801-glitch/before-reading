@@ -1,0 +1,312 @@
+{
+  "id": "hartle-gravity",
+  "title": "重力：愛因斯坦廣義相對論導論",
+  "originalTitle": "Gravity: An Introduction to Einstein's General Relativity",
+  "author": "詹姆斯．哈妥",
+  "authorOriginal": "James B. Hartle",
+  "year": 2003,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "classical",
+  "classNo": "330",
+  "tags": [
+    "廣義相對論",
+    "大學部教科書",
+    "黑洞",
+    "宇宙學",
+    "重力波"
+  ],
+  "difficulty": 3,
+  "oneLiner": "先學會用度規算可觀測的現象，場方程式留到最後。",
+  "guide": [
+    "這本書要回答的是：大學部學生能否在不先學一整套張量分析的情況下，真正理解黑洞、重力透鏡與宇宙膨脹？哈妥的答案是可以。",
+    "做法是「物理優先」。先複習牛頓重力與狹義相對論，引入度規與測地線；接著直接給出史瓦西、Kerr、重力波與宇宙學的度規，讓讀者由粒子與光的運動算出可觀測結果。最後一部分才建立曲率與愛因斯坦方程式，回頭解出前面用過的幾何。",
+    "讀的時候可以一直問：給定這個度規，哪些量守恆？靜止觀察者與自由落體者各量到什麼？這個效應目前觀測到什麼精度？和常見的研究所課本相比，它花更多篇幅在估算、實驗與天文觀測上，讓抽象的幾何一直有對應的量測。讀完之後，應該能看懂多數廣義相對論新聞背後的計算。"
+  ],
+  "philosophy": [
+    "作者認為廣相不必是研究所專利，應像量子力學一樣進入大學部，因此把最簡單且最有物理意義的解放在最前面，數學只在需要時引入。",
+    "代價是讀者有很長一段是接受度規而非推導它。和 Schutz、Carroll 先建張量再談物理的順序相反；作為第一本廣相很合適，研究生通常還需要接一本數學更完整的。"
+  ],
+  "keyPoints": [
+    {
+      "title": "度規決定運動",
+      "text": "知道線元素後，由固有時間取極值即可得到自由粒子的測地線方程式。"
+    },
+    {
+      "title": "對稱與守恆",
+      "text": "不隨時間或角度改變的度規給出能量與角動量守恆，軌道問題化為一維有效位能。"
+    },
+    {
+      "title": "太陽系檢驗",
+      "text": "重力紅移、光線偏折、近日點進動與時間延遲，都由史瓦西幾何算出。"
+    },
+    {
+      "title": "正交基底",
+      "text": "觀察者的量測值要投影到其局部正交標架上，座標分量本身不等於讀數。"
+    },
+    {
+      "title": "黑洞",
+      "text": "視界是因果邊界，自由落體者在有限固有時間內穿過它，遠方觀察者看到訊號無限紅移。"
+    },
+    {
+      "title": "場方程式收尾",
+      "text": "曲率與能量動量的關係在最後給出，讓前面的解獲得依據。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "固有時間",
+      "text": "沿類時世界線由隨行時鐘量到的時間。"
+    },
+    {
+      "term": "有效位能",
+      "text": "把角動量項併入後，描述徑向運動的位能函數。"
+    },
+    {
+      "term": "參考系拖曳",
+      "text": "旋轉質量使附近的慣性系跟著轉動。"
+    },
+    {
+      "term": "臨界密度",
+      "text": "使宇宙空間曲率為零所需的平均密度。"
+    }
+  ],
+  "structureNote": "依 2003 年版（Cambridge 2021 年重新發行），共 24 章另附單位、曲率量與教學策略等附錄。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "重力物理學",
+      "originalTitle": "Gravitational Physics",
+      "outline": "概述重力在哪些尺度與天體上重要，說明廣義相對論登場的場合與它和其他交互作用的差別。並用估算方式比較相對論效應何時不可忽略。",
+      "points": [
+        "重力主宰大尺度"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "幾何作為物理",
+      "originalTitle": "Geometry as Physics",
+      "outline": "以球面與平面為例說明幾何要靠量測決定，引入線元素與座標。讀者由此習慣把幾何當成可以檢驗的物理假設。球面上的圓周與面積是代表例子。",
+      "points": [
+        "座標本身沒有直接物理意義"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "牛頓物理中的空間、時間與重力",
+      "originalTitle": "Space, Time, and Gravity in Newtonian Physics",
+      "outline": "回顧慣性系、牛頓重力、重力質量與慣性質量相等，以及絕對時間的假設。也說明牛頓架構中哪些地方與相對論衝突。",
+      "points": [
+        "兩種質量相等是等效原理的根源"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "狹義相對論原理",
+      "originalTitle": "Principles of Special Relativity",
+      "outline": "由光速不變建立時空幾何、世界線、時間膨脹、長度收縮與勞侖茲變換。時空圖是理解同時性相對性的主要工具。",
+      "points": [
+        "間隔是不變量"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "狹義相對論力學",
+      "originalTitle": "Special Relativistic Mechanics",
+      "outline": "定義四維向量、四維速度與動量，寫出運動方程式，處理光子與觀察者的量測。加速觀察者的例子為廣義相對論鋪路。",
+      "points": [
+        "能量取決於觀察者"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "作為幾何的重力",
+      "originalTitle": "Gravity as Geometry",
+      "outline": "由等效原理推出時鐘在重力位勢中的快慢差異，說明彎曲時空如何給出牛頓極限。這是全書從平直走向彎曲的轉折點。",
+      "points": [
+        "GPS 是實際應用"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "彎曲時空的描述",
+      "originalTitle": "The Description of Curved Spacetime",
+      "outline": "整理座標、度規、局部慣性系、光錐、長度體積與嵌入圖。重點是分清座標描述與可量測的幾何。嵌入圖幫助想像空間曲率。",
+      "points": [
+        "任一點都可取局部平直座標"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "測地線",
+      "originalTitle": "Geodesics",
+      "outline": "由固有時間取極值得到測地線方程式，利用對稱性找守恆量，處理零測地線。之後各章的軌道計算都靠這套方法。",
+      "points": [
+        "守恆量大幅簡化求解"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "球形恆星外的幾何",
+      "originalTitle": "The Geometry Outside a Spherical Star",
+      "outline": "分析史瓦西度規下的重力紅移、粒子軌道與光的路徑。有效位能是分析軌道的主要手段。光子軌道也一併處理。並討論逃逸速度。",
+      "points": [
+        "存在最內穩定圓軌道"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "廣義相對論的太陽系檢驗",
+      "originalTitle": "Solar System Tests of General Relativity",
+      "outline": "計算光線偏折、雷達回波延遲與近日點進動，並以參數化方式比較理論。各項效應的數量級也一併比較。這是理論的關鍵檢驗。",
+      "points": [
+        "弱場觀測與預測相符"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "相對論性重力的作用",
+      "originalTitle": "Relativistic Gravity in Action",
+      "outline": "用前述幾何說明重力透鏡、緻密天體周圍的吸積盤與脈衝雙星等天文現象。重點是讓同一套幾何解釋不同尺度的現象。",
+      "points": [
+        "天文觀測提供檢驗場"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "重力塌縮與黑洞",
+      "originalTitle": "Gravitational Collapse and Black Holes",
+      "outline": "跟隨塌縮恆星表面，改用合適座標看穿視界，討論黑洞的整體結構。也討論非球形塌縮的一般性結論。並交代紅移的行為。",
+      "points": [
+        "史瓦西半徑處沒有局部異常"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "天文物理中的黑洞",
+      "originalTitle": "Astrophysical Black Holes",
+      "outline": "介紹 X 射線雙星與星系中心黑洞的觀測證據與吸積過程。也比較恆星質量與超大質量兩類。兼談黑洞的辨認方法。",
+      "points": [
+        "證據多靠周圍物質運動推得"
+      ]
+    },
+    {
+      "no": "第 14 章",
+      "title": "一點轉動",
+      "originalTitle": "A Little Rotation",
+      "outline": "用陀螺在彎曲時空中的平行移動，討論測地進動與緩慢旋轉天體的拖曳效應。這些效應已有專門的太空實驗加以量測。",
+      "points": [
+        "陀螺可量測時空性質"
+      ]
+    },
+    {
+      "no": "第 15 章",
+      "title": "旋轉黑洞",
+      "originalTitle": "Rotating Black Holes",
+      "outline": "分析 Kerr 幾何的視界、赤道軌道、動圈與從黑洞提取能量的過程。也討論其中的軌道性質與天文意義。並與史瓦西情形比較。",
+      "points": [
+        "轉動能量原則上可被取出"
+      ]
+    },
+    {
+      "no": "第 16 章",
+      "title": "重力波",
+      "originalTitle": "Gravitational Waves",
+      "outline": "在弱場下描述重力波的度規、偏振與對測試粒子的影響，以及干涉儀偵測原理。同時說明重力波如何攜帶能量。也列舉主要的波源。",
+      "points": [
+        "偵測量的是相對長度變化"
+      ]
+    },
+    {
+      "no": "第 17 章",
+      "title": "觀測到的宇宙",
+      "originalTitle": "The Universe Observed",
+      "outline": "整理星系分布、宇宙膨脹、宇宙微波背景與暗物質等觀測事實。這些事實是下一章建立模型的依據。暗能量亦在其列。",
+      "points": [
+        "大尺度上近似均勻各向同性"
+      ]
+    },
+    {
+      "no": "第 18 章",
+      "title": "宇宙學模型",
+      "originalTitle": "Cosmological Models",
+      "outline": "建立 Robertson–Walker 度規與 Friedmann 方程式，討論紅移、大霹靂與各種物質成分。並區分平坦、封閉與開放三類幾何。",
+      "points": [
+        "宇宙命運取決於組成"
+      ]
+    },
+    {
+      "no": "第 19 章",
+      "title": "哪個宇宙、為什麼？",
+      "originalTitle": "Which Universe and Why?",
+      "outline": "比較觀測與模型以定出宇宙參數，討論視界問題、平坦性與暴脹。由此看出標準模型尚有未解之處。以資料約束模型為主軸。",
+      "points": [
+        "初始條件仍需解釋"
+      ]
+    },
+    {
+      "no": "第 20 章",
+      "title": "再多一點數學",
+      "originalTitle": "A Little More Math",
+      "outline": "引入對偶向量、一般張量與協變導數，為曲率作準備。重點在協變性如何保證方程式與座標無關。暴脹提供一種解釋。",
+      "points": [
+        "偏導數一般不構成張量"
+      ]
+    },
+    {
+      "no": "第 21 章",
+      "title": "曲率與愛因斯坦方程式",
+      "originalTitle": "Curvature and the Einstein Equation",
+      "outline": "由潮汐力與測地線偏離定義黎曼曲率，寫出真空場方程式與線性化形式。前面直接給定的度規在此得到解釋。作為後兩章的工具。",
+      "points": [
+        "曲率無法靠換座標消除"
+      ]
+    },
+    {
+      "no": "第 22 章",
+      "title": "曲率的源",
+      "originalTitle": "The Source of Curvature",
+      "outline": "定義能量動量張量與其局域守恆，給出有物質時的愛因斯坦方程式與牛頓極限。由此可以回頭推出史瓦西解與恆星內部結構。",
+      "points": [
+        "能量、動量、壓力都產生重力"
+      ]
+    },
+    {
+      "no": "第 23 章",
+      "title": "重力波的放射",
+      "originalTitle": "Gravitational Wave Emission",
+      "outline": "由線性化方程式解出弱源的輻射，得到四極公式與能量損失。雙星系統是主要的計算例子。並以能量守恆檢查結果。",
+      "points": [
+        "球對稱運動不輻射重力波"
+      ]
+    },
+    {
+      "no": "第 24 章",
+      "title": "相對論性恆星",
+      "originalTitle": "Relativistic Stars",
+      "outline": "推導恆星結構方程式，說明緻密星存在最大質量。白矮星與中子星是主要對象。也說明塌縮為何難以避免。並比較牛頓結果。",
+      "points": [
+        "超過上限便無法靜態支撐"
+      ]
+    }
+  ],
+  "forWhom": "適合物理系大三、大四學生，或想用較少數學認識廣相的研究生。需要力學、狹義相對論初步、多變數微積分與常微分方程。",
+  "howToRead": "第 1–9 章打底，之後可依興趣挑黑洞、重力波或宇宙學，有時間再讀第 20–22 章。接在分析力學之後；之後接 Carroll 或 MTW。",
+  "critique": "張量與場方程式的訓練不足，想做理論研究需要補。觀測章節停在成書當時，重力波直接偵測、黑洞影像與宇宙學參數的進展都要另行更新。",
+  "related": [
+    "carroll-spacetime-geometry",
+    "schutz-general-relativity",
+    "mtw-gravitation",
+    "relativity",
+    "black-holes-and-time-warps"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://api.crossref.org/works?filter=isbn:9781009042604&rows=60"
+  }
+}

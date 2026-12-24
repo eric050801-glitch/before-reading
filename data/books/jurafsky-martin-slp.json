@@ -1,0 +1,64 @@
+{
+ "id": "jurafsky-martin-slp",
+ "title": "語音與語言處理",
+ "originalTitle": "Speech and Language Processing",
+ "author": "丹．朱拉夫斯基、詹姆斯．馬丁",
+ "authorOriginal": "Daniel Jurafsky、James H. Martin",
+ "year": 2000,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "ai",
+ "classNo": "310",
+ "tags": ["自然語言處理", "大型語言模型", "語音辨識", "計算語言學", "教科書"],
+ "difficulty": 3,
+ "oneLiner": "從詞元、N 元模型一路講到大型語言模型的自然語言處理教科書。",
+ "guide": [
+  "這本書回答一個工程與科學兼具的問題：怎麼讓電腦處理人類的文字與聲音。內容涵蓋文本如何切分、語言的機率模型、詞的向量表示、神經網路與 Transformer、模型的後續訓練、檢索、翻譯、語音辨識與合成，以及句法、語意和篇章結構的分析。",
+  "第三版草稿分成三大部分。第一部分圍繞大型語言模型，從詞與詞元起步，逐層加到後訓練；第二部分處理遮罩語言模型、可解釋性、檢索增強生成、翻譯與語音等進階主題；第三部分保留語言結構的標註與分析。每個方法多半配上可手算的小例子和清楚的評估指標。",
+  "讀的時候可以一直追問：某個任務的輸入和輸出是什麼，訓練資料從哪裡來，用什麼指標算成功，以及語言學概念在端到端模型盛行之後還扮演什麼角色。"
+ ],
+ "philosophy": [
+  "作者把語言處理看成語言學、機率、機器學習與訊號處理交會的領域。新方法值得學，舊方法提供的基本觀念也仍然有用，例如困惑度、平滑、序列標註與剖析。",
+  "教學上偏重直覺與可操作的演算法，數學寫到足以實作為止。代價是理論保證著墨較少，內容隨版本大幅改寫，章節位置也常變動。"
+ ],
+ "keyPoints": [
+  {"title": "詞元是起點", "text": "模型處理的單位多半是子詞詞元。切分方式影響詞表大小、罕見詞的處理，也影響不同語言的成本與表現。"},
+  {"title": "語言模型即預測", "text": "從 N 元模型到 Transformer，核心任務都是估計下一個詞元的機率，差別在能利用多長的脈絡、參數如何共享。"},
+  {"title": "向量承載詞義", "text": "出現在相似脈絡的詞，意義往往相近。這個分布假說讓詞和句子能表示成向量，也帶進語料中的偏見。"},
+  {"title": "預訓練之後", "text": "指令微調與偏好對齊讓預訓練模型變得能依照要求回應。這個階段決定使用者看到的行為。"},
+  {"title": "檢索補知識", "text": "先找出相關文件再生成答案，可以引入訓練資料沒有的內容，也方便查核來源，但仍取決於檢索品質。"},
+  {"title": "評估不可省", "text": "各種任務需要各自的指標與測試資料。分數高可能來自資料污染或捷徑，解讀時要看測法。"}
+ ],
+ "concepts": [
+  {"term": "困惑度", "text": "語言模型對測試文本平均每個詞元機率的倒數（幾何平均），越低代表預測越準。"},
+  {"term": "詞嵌入", "text": "用低維稠密向量表示詞，向量之間的相似度可反映用法上的相近。"},
+  {"term": "自注意力", "text": "序列中每個位置依相關程度加權彙整其他位置的資訊，是 Transformer 的核心運算。"},
+  {"term": "檢索增強生成", "text": "先從文件庫取回相關段落，再放進提示中讓語言模型據以作答。"},
+  {"term": "依存剖析", "text": "以詞與詞之間有方向的支配關係描述句子結構。"}
+ ],
+ "structureNote": "依作者網站 2026 年 8 月 19 日公布的第三版草稿：第一卷大型語言模型（第 1–8 章）、第二卷進階主題（第 9–17 章）、第三卷語言結構標註（第 18–26 章），另有線上附錄。第三版尚未定稿，章次可能再變。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {"no": "第 1 章", "title": "導論", "originalTitle": "Introduction", "part": "大型語言模型", "outline": "交代語言模型能做哪些事、大致如何運作，為後面的詞元、機率預測與神經網路架構先建立整體圖像，適合剛接觸這個領域的讀者起步。", "points": ["以語言模型作為全書入口"]},
+  {"no": "第 2–3 章", "title": "詞元與 N 元語言模型", "originalTitle": "Words and Tokens; N-gram Language Models", "part": "大型語言模型", "outline": "說明詞、詞元與 Unicode 的關係，介紹子詞切分、正規表示式和編輯距離；再用前幾個詞估計下一詞的機率，處理零次出現的平滑問題，並以困惑度評估。", "points": ["位元組對編碼建立子詞詞表", "平滑避免未見序列機率為零", "訓練與測試資料必須分開"]},
+  {"no": "第 4–5 章", "title": "邏輯斯迴歸與詞嵌入", "originalTitle": "Logistic Regression and Text Classification; Embeddings", "part": "大型語言模型", "outline": "以文本分類引入邏輯斯迴歸、交叉熵損失與梯度下降，並說明精確率、召回率等指標；接著由分布假說出發，用向量表示詞義，介紹 word2vec 與向量相似度。", "points": ["分類器是神經網路的基本單元", "餘弦相似度比較詞向量"]},
+  {"no": "第 6–7 章", "title": "神經網路與 Transformer", "originalTitle": "Neural Networks; Transformers and Pretraining", "part": "大型語言模型", "outline": "先建立前饋網路與反向傳播，再介紹自注意力、多頭注意力與 Transformer 區塊，說明大型語言模型如何以預測下一詞元做預訓練，以及生成時的取樣方法。", "points": ["注意力讓脈絡依相關性加權", "預訓練目標是預測下一詞元", "取樣策略影響輸出多樣性"]},
+  {"no": "第 8 章", "title": "後訓練", "originalTitle": "Post-training", "part": "大型語言模型", "outline": "預訓練模型只會延續文字。本章處理如何用指令資料與人類或模型的偏好判斷繼續訓練，使回應符合使用者的要求與安全規範。", "points": ["指令微調", "以偏好資料對齊行為"]},
+  {"no": "第 9–10 章", "title": "遮罩語言模型與可解釋性", "originalTitle": "Masked Language Models; Interpretability", "part": "進階主題與工具", "outline": "介紹 BERT 一類的雙向編碼器：遮住部分詞元讓模型填回，再微調到分類與標註任務。可解釋性章目前只寫了一部分，討論如何探查模型內部表示與運作。", "points": ["雙向脈絡適合理解型任務", "可解釋性章仍未完成"]},
+  {"no": "第 11–12 章", "title": "檢索、RAG 與代理", "originalTitle": "Information Retrieval and RAG; Agents", "part": "進階主題與工具", "outline": "說明以詞頻為基礎的傳統檢索與以向量比對的稠密檢索，以及把取回段落交給語言模型作答的做法。代理一章在這個草稿版本尚未寫出。", "points": ["稀疏與稠密檢索各有長處", "代理章僅列目次"]},
+  {"no": "第 13–14 章", "title": "機器翻譯與循環網路", "originalTitle": "Machine Translation; RNNs and LSTMs", "part": "進階主題與工具", "outline": "翻譯章處理語言之間的差異、編碼器與解碼器架構、平行語料與評估。另一章回顧循環神經網路與長短期記憶，說明它們如何逐步處理序列以及訓練上的困難。", "points": ["編解碼架構接起兩種語言", "閘控機制緩解長距依賴問題"]},
+  {"no": "第 15–17 章", "title": "語音學與語音技術", "originalTitle": "Phonetics and Speech Feature Extraction; Automatic Speech Recognition; Text-to-Speech", "part": "進階主題與工具", "outline": "從發音與聲學特性講起，把波形轉成對數梅爾頻譜等特徵；接著介紹端到端的語音辨識與以詞錯率評估的方法，以及由文字合成語音的系統。", "points": ["頻譜特徵是模型輸入", "語音辨識常用詞錯率評估"]},
+  {"no": "第 18–20 章", "title": "序列標註與句法剖析", "originalTitle": "Sequence Labeling; Context-Free Grammars and Constituency Parsing; Dependency Parsing", "part": "語言結構標註", "outline": "詞性標註與命名實體辨識示範如何替序列中每個詞給標籤；再以上下文無關文法描述詞組結構，以依存關係描述詞之間的支配，介紹對應的剖析演算法。", "points": ["詞性與實體的序列標註", "詞組結構與依存兩種觀點"]},
+  {"no": "第 21–23 章", "title": "資訊抽取與語意角色", "originalTitle": "Information Extraction; Semantic Role Labeling; Lexicons for Sentiment, Affect, and Connotation", "part": "語言結構標註", "outline": "從文本中抽出實體關係、事件與時間；分析誰對誰做了什麼的論元結構；並介紹情感、情緒與言外之意的詞彙資源，以及如何建立和使用。", "points": ["關係與事件抽取", "語意角色描述事件參與者"]},
+  {"no": "第 24–26 章", "title": "指涉、篇章與對話", "originalTitle": "Coreference Resolution and Entity Linking; Discourse Coherence; Conversation and its Structure", "part": "語言結構標註", "outline": "判斷哪些詞語指向同一對象並連到知識庫；分析句子之間如何形成連貫的篇章；再看對話中的輪替、言語行為與相互理解的建立。", "points": ["指代消解與實體連結", "連貫性超越單一句子"]}
+ ],
+ "forWhom": "資工、資料科學、語言學的大學高年級生與研究生。需要會寫程式，具備基本機率與線性代數；微積分用在梯度下降。",
+ "howToRead": "作者網站有免費電子版草稿與投影片。想弄懂大型語言模型的人先讀第 1–8 章；做語音的接第 15–17 章；第三卷可依研究需要挑讀。引用時註明版本日期。",
+ "critique": "草稿持續改寫，部分章節未完成或只有殘稿，不同時期的版本章號對不起來。範例與資源以英語為主，中文特有問題著墨有限。領域變動快，模型訓練規模、代理系統與最新評測等內容需搭配近年論文；對理論分析的要求高的讀者也要另找教材。",
+ "related": ["goodfellow-deep-learning", "prince-understanding-deep-learning", "bishop-deep-learning", "aima"],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {"status": "verified", "source": "https://web.stanford.edu/~jurafsky/slp3/"}
+}

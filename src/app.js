@@ -8,8 +8,10 @@ import * as search from './views/search.js';
 import * as mine from './views/mine.js';
 import * as add from './views/add.js';
 import * as lists from './views/lists.js';
+import * as journals from './views/journals.js';
 
-const views = { shelf: home, find: search, mine, add, lists };
+const views = { shelf: home, find: search, mine, add, lists, journals };
+const DETAILS = { book, list: lists, journal: journals, digest: journals };
 const main = document.getElementById('view');
 const positions = new Map();
 let current = { route: '', key: '' };
@@ -22,7 +24,7 @@ let themeSet = false;
 
 const parse = () => {
   const name = fallbackRoute || location.hash.slice(1);
-  return /^(book|list)-[a-z0-9-]+$/i.test(name) || Object.hasOwn(views, name) ? name : 'shelf';
+  return /^(book|list|journal|digest)-[a-z0-9-]+$/i.test(name) || Object.hasOwn(views, name) ? name : 'shelf';
 };
 // 沙盒裡 history 可能不能用，全部包起來
 const entry = () => { try { return history.state?.key ? history.state : null; } catch { return null; } };
@@ -49,8 +51,8 @@ async function render({ restore = null } = {}) {
   const mineId = ++serial;
   controller?.abort();
   controller = new AbortController();
-  const [, kind = '', id = ''] = route.match(/^(book|list)-(.+)$/) ?? [];
-  const view = kind === 'book' ? book : kind === 'list' ? lists : views[route];
+  const [, kind = '', id = ''] = route.match(/^(book|list|journal|digest)-(.+)$/) ?? [];
+  const view = DETAILS[kind] ?? views[route];
   const box = document.createElement('div');
   box.className = `view view-${kind || route}`;
   const ctx = {
@@ -64,13 +66,13 @@ async function render({ restore = null } = {}) {
     applySettings,
   };
   main.replaceChildren(box);
-  if (!kind) document.title = { shelf: '讀前', find: '找書｜讀前', mine: '我的書單｜讀前', add: '新增書籍｜讀前', lists: '榜單｜讀前' }[route];
-  // 榜單是從書架進去的
-  const tab = kind === 'book' ? '' : kind === 'list' || route === 'lists' ? 'shelf' : route === 'add' ? 'mine' : route;
+  if (!kind) document.title = { shelf: '讀前', find: '找書｜讀前', mine: '我的書單｜讀前', add: '新增書籍｜讀前', lists: '榜單｜讀前', journals: '期刊與雜誌｜讀前' }[route];
+  // 榜單和期刊是從書架進去的
+  const tab = kind === 'book' ? '' : kind || ['lists', 'journals'].includes(route) ? 'shelf' : route === 'add' ? 'mine' : route;
   for (const a of document.querySelectorAll('.tabbar a')) {
     if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
-  await view.render(box, id, ctx);
+  await view.render(box, id, ctx, kind);
   if (mineId !== serial) return;
   fitSpines(box);
   window.scrollTo(0, restore?.y ?? 0);
@@ -89,7 +91,7 @@ function arrive() {
   } else {
     depth = current.route ? depth + 1 : 0;
     state = { key: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`, depth };
-    if (!setEntry(state)) { state.key = route; restore = /^(book|list)-/.test(route) ? null : positions.get(route) ?? null; }
+    if (!setEntry(state)) { state.key = route; restore = /^(book|list|journal|digest)-/.test(route) ? null : positions.get(route) ?? null; }
   }
   current = { route, key: state.key };
   render({ restore });

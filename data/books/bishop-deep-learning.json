@@ -1,0 +1,281 @@
+{
+ "id": "bishop-deep-learning",
+ "title": "深度學習：基礎與概念",
+ "originalTitle": "Deep Learning: Foundations and Concepts",
+ "author": "克里斯多福．畢夏普、休．畢夏普",
+ "authorOriginal": "Christopher M. Bishop, Hugh Bishop",
+ "year": 2024,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "ai",
+ "classNo": "310",
+ "tags": [
+  "深度學習",
+  "機率模型",
+  "Transformer",
+  "生成模型",
+  "教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "從機率基礎一路講到 Transformer 與擴散模型。",
+ "guide": [
+  "這本書要回答：支撐今天深度學習的核心觀念有哪些，它們彼此怎麼接起來。兩位作者刻意挑選預期能經得起時間考驗的內容，不追逐各種最新模型的清單。",
+  "全書章節短而直線推進。先談深度學習的例子、機率與標準分布，再從單層網路進到深層網路、梯度下降、反向傳播和正則化。之後是卷積、結構化分布、Transformer、圖神經網路、抽樣和隱變數，最後是四類生成模型。",
+  "閱讀時可以注意機率觀點怎麼一路沿用：損失函數來自概似，生成模型圍繞資料分布，語言模型則是把序列機率拆成逐步的條件機率。每種方法都用文字、圖、公式和虛擬碼交叉說明。"
+ ],
+ "philosophy": [
+  "作者認為領域變化快，教科書應聚焦可長久使用的觀念，並重視實務價值勝過抽象理論。複雜概念從多個角度講，比只給一套推導有效。",
+  "機率是主要語言，但比起舊作《圖形識別與機器學習》，重心明顯移向大型網路與生成模型。"
+ ],
+ "keyPoints": [
+  {
+   "title": "深度學習靠規模與表示",
+   "text": "資料、算力和網路深度讓模型自己學出特徵。適合任務結構的歸納偏好，能減少需要的資料。"
+  },
+  {
+   "title": "損失函數的機率來源",
+   "text": "迴歸與分類的常用損失可由對輸出分布的假設推得，激勵函數與損失要成對選擇。"
+  },
+  {
+   "title": "反向傳播是通用工具",
+   "text": "反向模式自動微分用與一次前向計算同量級的成本，得到純量損失對全部參數的梯度。"
+  },
+  {
+   "title": "Transformer 與語言模型",
+   "text": "自注意力讓詞元依上下文彼此加權；自迴歸語言模型用遮罩預測下一個詞元，以大量文字做自監督訓練。"
+  },
+  {
+   "title": "對稱性寫進架構",
+   "text": "卷積對應平移等變性，圖神經網路對應節點排列的等變或不變性。"
+  },
+  {
+   "title": "隱變數與生成",
+   "text": "混合模型、主成分分析、GAN、正規化流、自編碼器和擴散模型，都可看成用隱變數描述資料如何產生。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "歸納偏好",
+   "text": "在資料之外，學習系統所帶的假設，決定它傾向從眾多可能的解中選哪一個。"
+  },
+  {
+   "term": "多頭注意力",
+   "text": "同時用多組不同的查詢、鍵、值投影做注意力，再把結果合併。"
+  },
+  {
+   "term": "自監督學習",
+   "text": "從資料本身產生訓練目標，例如遮住部分內容或預測下一個詞元。"
+  },
+  {
+   "term": "證據下界",
+   "text": "對數概似的一個可最佳化下界，是 EM、變分自編碼器與擴散模型訓練目標的共同基礎。"
+  },
+  {
+   "term": "分數函數",
+   "text": "對數機率密度對資料變數的梯度，指向密度增加最快的方向。"
+  }
+ ],
+ "structureNote": "依 2024 年 Springer 版：20 章，另有線性代數、變分法與拉格朗日乘數等附錄。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "深度學習革命",
+   "originalTitle": "The Deep Learning Revolution",
+   "outline": "用幾個實際應用展示深度學習的影響，以曲線配適介紹基本觀念，並簡述神經網路的歷史。讓沒有背景的讀者先對全書要解決的問題有整體印象。",
+   "points": [
+    "過度配適等觀念從小例子出發"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "機率",
+   "originalTitle": "Probabilities",
+   "outline": "機率的加法與乘法規則、貝氏定理、機率密度、高斯分布、資訊理論與貝氏觀點。這是後面推導損失函數與生成模型時共同使用的語言。",
+   "points": [
+    "貝氏定理連接先驗與後驗"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "標準分布",
+   "originalTitle": "Standard Distributions",
+   "outline": "離散分布、多變量高斯、週期變數、指數族與無母數密度估計。這些分布是建立迴歸、分類與生成模型的基本零件。",
+   "points": [
+    "指數族統一多種常見分布"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "單層網路：迴歸",
+   "originalTitle": "Single-layer Networks: Regression",
+   "outline": "基底函數線性模型、最大概似與最小平方、決策理論，以及偏誤與變異取捨。用最簡單的網路建立迴歸問題的完整分析架構。",
+   "points": [
+    "平方損失的最佳預測是條件平均"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "單層網路：分類",
+   "originalTitle": "Single-layer Networks: Classification",
+   "outline": "判別函數、決策理論、生成式分類器與判別式分類器，包含邏輯迴歸。沿用同樣的單層結構處理類別輸出，並比較幾種建模路線。",
+   "points": [
+    "錯誤代價影響決策門檻"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "深度神經網路",
+   "originalTitle": "Deep Neural Networks",
+   "outline": "固定基底函數的限制、多層網路、激勵函數、深層網路的好處與各類誤差函數。說明為何把特徵交給網路自己學習比人工指定更有效。",
+   "points": [
+    "學習特徵可緩解維度詛咒"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "梯度下降",
+   "originalTitle": "Gradient Descent",
+   "outline": "誤差曲面、批次與隨機梯度下降、收斂行為、學習率排程、動量、Adam 與正規化。介紹實際讓網路參數收斂的方法，以及訓練中常見的數值困難。",
+   "points": [
+    "正規化改善訓練的數值條件"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "反向傳播",
+   "originalTitle": "Backpropagation",
+   "outline": "推導梯度計算，討論 Jacobian 與 Hessian，再介紹自動微分的前向與反向模式。說明如何有效率地取得訓練所需的梯度。",
+   "points": [
+    "反向模式適合多參數單一輸出"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "正則化",
+   "originalTitle": "Regularization",
+   "outline": "歸納偏好、權重衰減、學習曲線與早停、參數共享、殘差連接、模型平均和 dropout。整理提升泛化能力的各種手段。",
+   "points": [
+    "偏好假設是泛化的前提"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "卷積網路",
+   "originalTitle": "Convolutional Networks",
+   "outline": "影像資料的結構、卷積濾波器、網路視覺化、物件偵測、影像分割與風格轉換。並說明局部性與參數共享如何配合影像特性。",
+   "points": [
+    "參數共享大幅減少權重數"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "結構化分布",
+   "originalTitle": "Structured Distributions",
+   "outline": "圖模型、條件獨立與序列模型，用圖表示聯合分布如何分解。這些概念是理解後面語言模型與生成模型的基礎。也交代如何由觀察推斷未知變數。",
+   "points": [
+    "序列機率可逐步分解"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "Transformer",
+   "originalTitle": "Transformers",
+   "outline": "注意力與 Transformer 層、自然語言表示、語言模型與大型語言模型，以及影像等多模態的應用。",
+   "points": [
+    "位置編碼補上順序資訊",
+    "詞元抽樣方式影響生成結果"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "圖神經網路",
+   "originalTitle": "Graph Neural Networks",
+   "outline": "圖上的機器學習任務、訊息傳遞網路、注意力聚合與一般化的圖網路。處理由節點與邊構成、大小不固定的資料。",
+   "points": [
+    "聚合函數需與鄰居順序無關"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "抽樣",
+   "originalTitle": "Sampling",
+   "outline": "基本抽樣法、拒絕與重要性抽樣、馬可夫鏈蒙地卡羅與朗之萬抽樣。說明如何從難以直接處理的分布取得樣本。這些方法是能量模型等的工具。",
+   "points": [
+    "朗之萬抽樣利用分數函數"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "離散隱變數",
+   "originalTitle": "Discrete Latent Variables",
+   "outline": "K 平均、高斯混合、EM 演算法與證據下界。以分群為例，說明含隱變數的模型如何用最大概似訓練。並說明下界的作用。",
+   "points": [
+    "EM 交替更新責任值與參數"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "連續隱變數",
+   "originalTitle": "Continuous Latent Variables",
+   "outline": "主成分分析、機率隱變數模型、證據下界與非線性隱變數模型。從線性的降維方法推到由神經網路定義的生成模型。",
+   "points": [
+    "非線性使後驗難以解析"
+   ]
+  },
+  {
+   "no": "第 17 章",
+   "title": "生成對抗網路",
+   "originalTitle": "Generative Adversarial Networks",
+   "outline": "對抗式訓練、訓練困難與改進，以及影像生成的例子。讓生成器與判別器相互競爭，使產生的樣本逐步逼近真實資料分布。",
+   "points": [
+    "不需直接定義資料概似"
+   ]
+  },
+  {
+   "no": "第 18 章",
+   "title": "正規化流",
+   "originalTitle": "Normalizing Flows",
+   "outline": "耦合流、自迴歸流和連續流。用可逆的神經網路把簡單分布轉成複雜分布，因此能精確計算每筆資料的概似值。抽樣時沿轉換正向生成。",
+   "points": [
+    "可逆性與行列式成本是設計限制"
+   ]
+  },
+  {
+   "no": "第 19 章",
+   "title": "自編碼器",
+   "originalTitle": "Autoencoders",
+   "outline": "確定性自編碼器與變分自編碼器，包含去噪、遮罩等做法。透過重建輸入學到壓縮表示，再擴充成可以抽樣的機率模型。",
+   "points": [
+    "遮罩重建可做自監督預訓練"
+   ]
+  },
+  {
+   "no": "第 20 章",
+   "title": "擴散模型",
+   "originalTitle": "Diffusion Models",
+   "outline": "前向編碼、反向解碼、分數匹配與引導式擴散。逐步對資料加入雜訊，再訓練網路反向去除雜訊，藉此產生新樣本。",
+   "points": [
+    "去噪訓練與分數匹配相通"
+   ]
+  }
+ ],
+ "forWhom": "研究生、大學部高年級生與想轉入深度學習的研究者。需要微積分、線性代數，機率在書內有複習。",
+ "howToRead": "適合照順序讀，可當兩學期課程。已有基礎者從第 9 或 12 章切入。作者網站有免費線上版、圖檔與部分習題解答。強化式學習請另讀《強化式學習導論》。",
+ "critique": "出版於大型語言模型快速變動的時期。第 12 章講到 Transformer 與大型語言模型，但指令微調、人類回饋對齊、偏好最佳化、檢索增強、工具使用、推理模型、縮放與算力配置、推論最佳化、可解釋性與安全評估，只簡短帶過或未處理，須靠近年論文補齊。全書沒有專門的強化式學習章節，因此讀不出現行對齊訓練的另一半基礎。為聚焦長久觀念，實作細節、分散式訓練和程式練習也較少。",
+ "related": [
+  "bishop-prml",
+  "prince-understanding-deep-learning",
+  "goodfellow-deep-learning",
+  "murphy-pml",
+  "sutton-barto"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://api.crossref.org/works?filter=isbn:9783031454684&rows=40&select=title,page,DOI"
+ }
+}

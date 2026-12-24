@@ -1,0 +1,222 @@
+{
+  "id": "morin-classical-mechanics",
+  "title": "古典力學導論（莫林）",
+  "originalTitle": "Introduction to Classical Mechanics: With Problems and Solutions",
+  "author": "大衛．莫林",
+  "authorOriginal": "David Morin",
+  "year": 2008,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "classical",
+  "classNo": "330",
+  "tags": [
+    "力學",
+    "解題",
+    "拉格朗日力學",
+    "狹義相對論",
+    "榮譽課程"
+  ],
+  "difficulty": 3,
+  "oneLiner": "附大量詳解難題的力學課本，適合靠解題把力學練到通透。",
+  "guide": [
+    "這本書由哈佛大一榮譽力學的講義發展而成。它關心的問題是：面對一個沒見過的力學情境，怎樣下手？因此第一章先講解題策略，例如因次分析、檢查極限情形與數值求解。",
+    "之後從靜力學、牛頓定律、振盪、守恆律一路往上，很早就引入拉格朗日方法，再處理中心力、兩階段的角動量與非慣性系。後面是相對論運動學、動力學、四維向量與一點廣義相對論。每章正文之後接著習題與練習，前者附完整解答。",
+    "讀的時候可以要求自己：看解答前先寫下猜測的答案形式，並問它在質量趨近零、角度趨近九十度時該變成什麼。",
+    "在同程度的力學課本裡，它的特色是題目與詳解的分量特別重，可以當主教材，也常被當作題庫放在另一本課本旁邊。"
+  ],
+  "philosophy": [
+    "莫林把力學當成可以練習的技藝，認為看過漂亮解法之後要自己重做才算學會。他用星號標示題目難度，語氣輕鬆，偶爾插入打油詩。",
+    "和 Kleppner 相比，它的詳解題庫大得多，並提早使用拉格朗日量；和 Taylor 相比更偏向巧思與快速估算，系統性的理論鋪陳較少，也沒有哈密頓力學的專章。"
+  ],
+  "keyPoints": [
+    {
+      "title": "檢查極限",
+      "text": "任何符號解都應在特殊參數下回到已知結果，這是發現錯誤最便宜的方法。"
+    },
+    {
+      "title": "因次分析",
+      "text": "許多問題的答案形式可由單位決定大半，只差一個無因次係數。"
+    },
+    {
+      "title": "拉格朗日方法提早用",
+      "text": "寫出動能減位能再套方程式，可避開複雜的拘束力分析，但要另外確認適用條件。"
+    },
+    {
+      "title": "角動量分兩步",
+      "text": "先處理轉軸方向固定的情形，再面對角速度與角動量不平行的一般情形。"
+    },
+    {
+      "title": "相對論占大篇幅",
+      "text": "以思想實驗推出各項效應，並逐一拆解雙胞胎等常見悖論。"
+    },
+    {
+      "title": "詳解作為教材",
+      "text": "許多重要技巧放在習題解答中，略過就損失一大塊內容。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "有效位能",
+      "text": "把角動量守恆造成的項併入位能，使徑向運動變成一維問題。"
+    },
+    {
+      "term": "主軸",
+      "text": "使慣性張量成為對角矩陣的一組互相垂直的軸。"
+    },
+    {
+      "term": "固有時間",
+      "text": "沿物體世界線、由隨行時鐘量到的時間。"
+    },
+    {
+      "term": "虛功原理",
+      "text": "靜力平衡時，任何符合拘束的微小位移所做的總功為零。"
+    }
+  ],
+  "structureNote": "依 2008 年 Cambridge 版，共 14 章，另附向量微積分、勞侖茲變換等附錄。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "解題策略",
+      "originalTitle": "Strategies for solving problems",
+      "outline": "整理因次分析、極限與特例檢查、泰勒展開和數值方法等工具。這些技巧在全書反覆使用，也是檢查答案的標準流程。",
+      "points": [
+        "先估再算"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "靜力學",
+      "originalTitle": "Statics",
+      "outline": "分析力與力矩的平衡，處理繩、桿、摩擦等典型問題。也用虛功原理處理平衡問題，示範不必逐一解出拘束力的作法。",
+      "points": [
+        "合力與合力矩都要為零"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "使用 F = ma",
+      "originalTitle": "Using F = ma",
+      "outline": "建立受力圖與拘束條件的流程，解常見的微分方程式與拋體運動。並介紹以數值方式一步步推進運動方程式的想法。",
+      "points": [
+        "先分清力與運動學關係"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "振盪",
+      "originalTitle": "Oscillations",
+      "outline": "解線性微分方程式，涵蓋阻尼、受驅與耦合振盪。耦合系統以簡正模分解，說明線性方程式的疊加性質。每一步都先問哪些力已知、哪些是待求。",
+      "points": [
+        "指數試解適用於常係數線性方程式"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "能量與動量守恆",
+      "originalTitle": "Conservation of energy and momentum",
+      "outline": "推導兩個守恆律的條件，分析一維與二維碰撞及變質量系統。質量流動的題目是本章難度較高的部分。共振是重點現象。",
+      "points": [
+        "非彈性過程中動能不守恆"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "拉格朗日方法",
+      "originalTitle": "The Lagrangian method",
+      "outline": "由作用量駐值得到歐拉與拉格朗日方程式，說明拘束力的求法與守恆量。同時說明對稱性與守恆量之間的關係，附多個拘束系統的例子。",
+      "points": [
+        "座標可自由選擇"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "中心力",
+      "originalTitle": "Central forces",
+      "outline": "利用角動量守恆與有效位能求軌道，推出克卜勒定律。也討論圓軌道在不同力律下是否穩定。作用量取駐值的意義也在此說明。",
+      "points": [
+        "平方反比力給出圓錐曲線"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "角動量（一）：方向固定",
+      "originalTitle": "Angular momentum, Part I (Constant L^)",
+      "outline": "在角動量方向不變的情形下處理力矩、轉動慣量與滾動。物理擺與碰撞中的衝量矩是常見的題型。軌道方程式由換變數解出。",
+      "points": [
+        "取矩點的選擇影響公式"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "角動量（二）：一般情形",
+      "originalTitle": "Angular momentum, Part II (General L^)",
+      "outline": "引入慣性張量與主軸，分析陀螺、進動、章動與歐拉方程式。自由旋轉剛體的穩定性是其中值得細看的例子。也處理滾動不滑的情形。",
+      "points": [
+        "角動量可與角速度不同向"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "加速座標系",
+      "originalTitle": "Accelerating frames of reference",
+      "outline": "推導平移、離心、科氏與方位角四種虛擬力，並應用於地球上的現象。自由落體的偏東與傅科擺是主要的地球尺度例子。",
+      "points": [
+        "虛擬力與質量成正比"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "相對論：運動學",
+      "originalTitle": "Relativity (Kinematics)",
+      "outline": "推出同時性喪失、時間膨脹、長度收縮、速度相加與時空圖。多個悖論題用來練習指認哪個觀察者的同時性被偷換了。",
+      "points": [
+        "效應須成套使用才不矛盾"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "相對論：動力學",
+      "originalTitle": "Relativity (Dynamics)",
+      "outline": "定義相對論能量與動量，處理衰變、碰撞與力的變換。質心系的選取常讓計算大幅簡化。時空圖提供幾何上的理解方式。",
+      "points": [
+        "質量可轉為其他能量"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "四維向量",
+      "originalTitle": "4-vectors",
+      "outline": "說明四維向量的變換與內積不變性，重新整理速度、動量與力。也用它快速重推前兩章的部分結果。光子相關的碰撞是常見例子。",
+      "points": [
+        "不變量簡化計算"
+      ]
+    },
+    {
+      "no": "第 14 章",
+      "title": "廣義相對論初步",
+      "originalTitle": "General Relativity",
+      "outline": "由等效原理討論重力時間膨脹與加速系中的時鐘。內容停在等效原理可推得的效應，不處理時空曲率的場方程式。",
+      "points": [
+        "高處的時鐘走得較快"
+      ]
+    }
+  ],
+  "forWhom": "適合喜歡解難題的大一榮譽生、準備物理競賽或資格考的人。需要微積分，常微分方程可邊讀邊學。",
+  "howToRead": "以題目為主線：先做附解答的 Problems，卡住時一次只看幾行。第 11–14 章可當獨立的相對論短課。可與 Kleppner 並讀當題庫；之後接 Goldstein。作者網站有部分章節與序言可看。",
+  "critique": "篇幅大而偏重解題，概念主線容易被淹沒，初學者可能被難度打擊。哈密頓力學、混沌與連續介質沒有涵蓋；廣義相對論只是入門介紹。",
+  "related": [
+    "kleppner-kolenkow",
+    "taylor-classical-mechanics",
+    "goldstein-classical-mechanics",
+    "theoretical-minimum-classical"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://www.cambridge.org/9780521876223"
+  }
+}

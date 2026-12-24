@@ -1,5 +1,5 @@
 // 離線快取。改版時把 VERSION 加一，舊快取會清掉。
-const VERSION = 'v5';
+const VERSION = 'v6';
 // GitHub Pages 同一網域下可能有別的 App，只能清自己前綴的快取
 const PREFIX = 'duqian-';
 const SHELL = `${PREFIX}shell-${VERSION}`;
@@ -7,10 +7,10 @@ const DATA = `${PREFIX}data-${VERSION}`;
 const FONTS = `${PREFIX}fonts`;
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'src/styles.css', 'src/app.js', 'src/data.js', 'src/store.js', 'src/online.js',
-  'src/ui.js', 'src/views/home.js', 'src/views/book.js', 'src/views/search.js', 'src/views/mine.js', 'src/views/add.js', 'src/views/lists.js',
+  'src/ui.js', 'src/views/home.js', 'src/views/book.js', 'src/views/search.js', 'src/views/mine.js', 'src/views/add.js', 'src/views/lists.js', 'src/views/journals.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
 ];
-const DATA_FILES = ['data/index.json', 'data/categories.json', 'data/libraries.json', 'data/lists.json'];
+const DATA_FILES = ['data/index.json', 'data/categories.json', 'data/libraries.json', 'data/lists.json', 'data/journals.json', 'data/digests.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {

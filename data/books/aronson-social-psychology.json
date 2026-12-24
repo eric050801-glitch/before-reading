@@ -1,0 +1,234 @@
+{
+  "id": "aronson-social-psychology",
+  "title": "社會心理學",
+  "originalTitle": "Social Psychology",
+  "author": "艾略特．亞隆森、提摩西．威爾森、羅賓．埃克特",
+  "authorOriginal": "Elliot Aronson, Timothy D. Wilson, Robin M. Akert",
+  "year": 1994,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "psychsci",
+  "classNo": "170",
+  "tags": [
+    "社會心理學",
+    "教科書",
+    "從眾與服從",
+    "偏見"
+  ],
+  "difficulty": 2,
+  "oneLiner": "說明情境和他人如何改變人的想法、感受與行為。",
+  "guide": [
+    "社會心理學問的是：別人在場、想像別人在看、身處某種規範之中時，人會怎麼想、怎麼做。本書用大量研究與新聞事件回答，目標讀者是第一次接觸這個領域的大學生。",
+    "前兩章交代基本觀念與研究方法，接著從個人內部往外推：社會認知、社會知覺、自我、認知失調、態度改變，再到從眾、團體、吸引力、助人、攻擊與偏見。書末另有永續生活、健康與法律三個應用單元。",
+    "反覆出現的主線是兩種動機：想維持良好的自我形象，想正確理解世界。讀到每個現象時，可以問是哪一種動機在作用，再問這個實驗在今天的大樣本下是否還站得住。"
+  ],
+  "philosophy": [
+    "作者相信情境的力量常大於人們的估計，而人習慣把別人的行為歸因到性格。了解情境如何運作，才談得上改變它。",
+    "他們偏重實驗法，也重視把研究用到真實問題上。敘事上以故事開場、用研究收束，好讀，代價是容易讓單一精彩實驗的分量超過它實際承受得起的程度。"
+  ],
+  "keyPoints": [
+    {
+      "title": "情境的力量",
+      "text": "同一個人在不同的規範、角色與旁人反應下，行為可以差很多。只看性格解釋行為常會失準。"
+    },
+    {
+      "title": "自動與控制思考",
+      "text": "許多社會判斷靠基模和捷思快速完成；要刻意修正，需要動機和心力。"
+    },
+    {
+      "title": "認知失調",
+      "text": "行為和信念衝突時會不舒服，人常改變信念來替已做的事辯護。"
+    },
+    {
+      "title": "兩種從眾來源",
+      "text": "情況模糊時把別人當資訊來源；怕被排斥時即使心裡不同意也跟著做。"
+    },
+    {
+      "title": "旁觀者效應",
+      "text": "在場人數多，責任感被分散，每個人出手幫忙的可能性可能下降。"
+    },
+    {
+      "title": "減少偏見的條件",
+      "text": "單純接觸不夠，地位平等、共同目標、互相依賴與制度支持才比較有效。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "基本歸因謬誤",
+      "text": "解釋他人行為時高估性格因素、低估情境因素。"
+    },
+    {
+      "term": "認知失調",
+      "text": "同時持有互相矛盾的認知時產生的緊張，會推動人去減少矛盾。"
+    },
+    {
+      "term": "資訊性與規範性影響",
+      "text": "前者因為認為別人知道得比較多而跟從，後者為了被接納而跟從。"
+    },
+    {
+      "term": "自我應驗預言",
+      "text": "對他人的期待改變了自己的對待方式，進而讓對方表現得符合期待。"
+    },
+    {
+      "term": "社會認同威脅",
+      "text": "擔心自己的表現印證所屬群體的負面刻板印象，因而受到干擾。"
+    }
+  ],
+  "structureNote": "依第 10 版全球版，13 章加三個應用單元，該版的第三作者為薩默斯（Sommers）。各版章次大致相同，例子與研究有更新。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "社會心理學導論",
+      "originalTitle": "Introducing Social Psychology",
+      "outline": "定義這門學科，和哲學、常識、社會學、人格心理學區分；說明情境的力量、個人對情境的詮釋，以及自尊與求準確兩種基本動機。",
+      "points": [
+        "情境與詮釋",
+        "兩種基本動機"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "研究方法",
+      "originalTitle": "Methodology: How Social Psychologists Do Research",
+      "outline": "假設從哪裡來，觀察、相關與實驗三類方法的長短，內外效度、重複研究與整合分析，文化與神經科學取向，以及研究倫理。",
+      "points": [
+        "內效度與外效度",
+        "重複研究與整合分析",
+        "欺瞞與知情同意"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "社會認知",
+      "originalTitle": "Social Cognition: How We Think About the Social World",
+      "outline": "自動化思考中的基模、促發與捷思，文化對思考方式的影響，以及費力的控制思考與反事實推想。並討論能否透過訓練改善推理。",
+      "points": [
+        "可得性與代表性捷思",
+        "自我應驗預言"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "社會知覺",
+      "originalTitle": "Social Perception: How We Come to Understand Other People",
+      "outline": "非語言溝通與表情、第一印象、歸因理論、基本歸因謬誤與自利歸因，以及這些傾向的文化差異。重點是人怎麼推斷別人行為背後的原因。",
+      "points": [
+        "共變模型",
+        "歸因偏誤的文化差異"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "自我",
+      "originalTitle": "The Self: Understanding Ourselves in a Social Context",
+      "outline": "自我概念的來源與文化差異，藉內省、觀察自身行為和社會比較認識自己，以及自我控制與印象整飾。也討論對情緒原因的誤判。",
+      "points": [
+        "內省的限制",
+        "內在與外在動機"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "認知失調與自尊防衛",
+      "originalTitle": "Cognitive Dissonance and the Need to Protect Our Self-Esteem",
+      "outline": "決策後的合理化、努力辯證、言行不一時的態度改變，偽善典範，自我肯定等延伸理論，以及自戀的風險。貫穿其中的是保護自我形象的需要。",
+      "points": [
+        "努力辯證",
+        "理由不足時信念轉向"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "態度與態度改變",
+      "originalTitle": "Attitudes and Attitude Change: Influencing Thoughts and Feelings",
+      "outline": "態度的認知、情感與行為基礎，態度何時能預測行為，說服的中央與周邊路徑、恐懼訴求、廣告與如何抵抗說服。",
+      "points": [
+        "外顯與內隱態度",
+        "中央與周邊路徑",
+        "態度免疫與心理抗拒"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "從眾與服從",
+      "originalTitle": "Conformity and Obedience: Influencing Behavior",
+      "outline": "資訊性與規範性影響、艾許線段實驗、少數影響、用社會規範改變行為，以及米爾格蘭服從研究及其解釋。也討論人在什麼條件下會抗拒團體壓力。",
+      "points": [
+        "兩種社會影響",
+        "描述性與禁制性規範",
+        "服從研究與倫理"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "團體歷程",
+      "originalTitle": "Group Processes: Influence in Social Groups",
+      "outline": "團體的規範與角色，社會助長、社會懈怠、去個人化，團體迷思與極化，領導，以及社會兩難和談判。並比較團體與個人決策各自的弱點。",
+      "points": [
+        "社會助長與懈怠",
+        "團體迷思",
+        "囚徒困境"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "吸引力與親密關係",
+      "originalTitle": "Attraction and Relationships: From Initial Impressions to Long-Term Intimacy",
+      "outline": "接近性、相似性、互相喜歡與外貌的影響，演化觀點，網路交友，愛的類型與依附風格，以及關係滿意度和分手。",
+      "points": [
+        "接近與熟悉",
+        "社會交換與公平理論"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "利社會行為",
+      "originalTitle": "Prosocial Behavior: Why Do People Help?",
+      "outline": "親屬選擇、互惠、社會交換與同理利他的解釋，個人與文化差異、心情的作用，以及旁觀者效應與如何促進出手。",
+      "points": [
+        "利他動機的爭論",
+        "旁觀者介入的步驟"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "攻擊行為",
+      "originalTitle": "Aggression: Why Do We Hurt Other People? Can We Prevent It?",
+      "outline": "攻擊的演化、文化與生理因素，社會學習，挫折與挑釁，性侵害的脈絡，媒體暴力研究，以及降低攻擊的方法。並檢討哪些降低攻擊的常見作法沒有效果。",
+      "points": [
+        "發洩怒氣通常無益",
+        "媒體暴力的因果爭議"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "偏見",
+      "originalTitle": "Prejudice: Causes, Consequences, and Cures",
+      "outline": "刻板印象、情緒與歧視三個成分，偵測隱藏偏見的方法，受害者受到的影響，社會認同與現實衝突理論，接觸假說與拼圖教室。",
+      "points": [
+        "內團體偏私",
+        "社會認同威脅",
+        "合作式學習"
+      ]
+    }
+  ],
+  "forWhom": "修社會心理學或想理解群體行為的大學生，不需先備。章節涉及性侵害、暴力與歧視。",
+  "howToRead": "第 2 章不要跳。之後可挑章讀，第 6 章和第 8 章最能看出本學科的論證風格。應用單元依需要選讀。搭配《科學謊言》了解重複危機。",
+  "critique": "社會心理學是重複危機的重災區，讀本書要分清楚哪些結果穩固。行為促發中讓人走路變慢的著名研究，獨立重做未能重現；選擇自由下的誘導順從失調效果，在 2024 年發表的跨多國實驗室重複研究中沒有得到預期結果；刻板印象威脅在大型預先註冊研究中效果很小或測不到；內隱聯結測驗的重測信度偏低，預測實際歧視行為的能力有限。成長心態介入的平均效果也很小。倫理方面，米爾格蘭實驗對受試者造成強烈壓力，史丹佛監獄實驗另有主持人引導獄卒、資料解讀偏頗的批評。旁觀者效應有多項研究支持，但常被拿來開場的吉諾維斯命案，當年報導誇大了目擊者的冷漠。舊版未反映這些更新。",
+  "related": [
+    "influence",
+    "science-fictions",
+    "myers-psychology",
+    "stanovich-think-straight",
+    "the-crowd"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://pearson.com/en-au/media/2628277/9781292341477-toc.pdf"
+  }
+}

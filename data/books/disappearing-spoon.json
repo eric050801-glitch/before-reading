@@ -1,0 +1,286 @@
+{
+ "id": "disappearing-spoon",
+ "title": "消失的湯匙",
+ "originalTitle": "The Disappearing Spoon",
+ "author": "山姆．肯恩",
+ "authorOriginal": "Sam Kean",
+ "year": 2010,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "chemistry",
+ "classNo": "340",
+ "tags": [
+  "週期表",
+  "科普",
+  "科學史",
+  "化學元素"
+ ],
+ "difficulty": 1,
+ "oneLiner": "用元素的故事讀週期表背後的科學與人類歷史",
+ "guide": [
+  "週期表在課堂上常只是一張要背的表。這本書想讓讀者看見，幾乎每一格背後都牽涉發現者的競爭、戰爭、金錢、疾病或藝術。書名來自一種實驗室惡作劇：用鎵做成湯匙，客人拿去攪熱茶，湯匙就熔化不見了。",
+  "全書分五部。先說明週期表的排列邏輯，再講元素如何在恆星裡誕生、在實驗室中被合成，接著是元素與生物、毒物、醫藥以及人性的糾葛，最後談低溫物理、精密量測和週期表的邊界。各章圍繞一個主題串起多個元素的軼事，並不照原子序走。",
+  "讀的時候手邊放一張週期表，看故事裡的元素位在哪一族、哪一列，想想它的行為能不能用電子組態解釋。這樣軼事才會連回科學本身，也比較不會讀完只記得八卦。"
+ ],
+ "philosophy": [
+  "作者相信科學最容易透過人物與事件被記住。週期表在他筆下是一部人類與物質打交道的紀錄，每個元素都能帶出一段好奇、貪婪或失誤的歷史。",
+  "寫法以敘事為主，化學原理只解釋到讀得懂故事的程度。這個取捨讓全書生動易讀，系統性則不足，想真正學會化學仍需要一本教科書。"
+ ],
+ "keyPoints": [
+  {
+   "title": "位置透露性格",
+   "text": "同一族元素外層電子排列相似，化學行為接近，也因此有些元素能在體內冒充另一種。"
+  },
+  {
+   "title": "表是逐步長成的",
+   "text": "Mendeleev 為未知元素預留空位並預測性質，後來的發現讓這套排法取得信任。"
+  },
+  {
+   "title": "元素的來歷",
+   "text": "較輕的元素多由大霹靂與恆星核融合產生，更重的元素需要超新星、中子星併合等劇烈過程。"
+  },
+  {
+   "title": "科學也有私心",
+   "text": "命名權與優先權之爭貫穿元素發現史，冷戰期間美蘇合成超重元素的競賽尤其明顯。"
+  },
+  {
+   "title": "毒與藥",
+   "text": "鎘、鉈等元素造成中毒事件，銀、鋰等則進入醫療，差別常在劑量與化學型態。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "週期律",
+   "text": "元素依原子序排列時，化學性質呈現週期性重複，根源在電子組態。"
+  },
+  {
+   "term": "同位素",
+   "text": "質子數相同、中子數不同的原子。"
+  },
+  {
+   "term": "超重元素",
+   "text": "原子序很大、只能人工合成的元素，多半在極短時間內衰變。"
+  },
+  {
+   "term": "超導",
+   "text": "某些材料冷卻到臨界溫度以下後電阻消失、並排斥磁場的現象。"
+  }
+ ],
+ "structureNote": "依 2010 年英文版的 19 章，分五部。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "元素的地理",
+   "originalTitle": "Geography of Elements",
+   "part": "定位：一欄一欄、一列一列",
+   "outline": "把週期表當地圖讀：欄與列的意義、惰性氣體為何孤高、哪些元素容易起反應。作者從惰性氣體的冷漠談起，再看活性最強的元素為何急於得失電子。",
+   "points": [
+    "位置反映電子排列"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "週期表之父們",
+   "originalTitle": "The Fathers of the Periodic Table",
+   "part": "定位：一欄一欄、一列一列",
+   "outline": "講述 Bunsen、Mendeleev 等人的工作，以及鎵等預言元素如何被找到。也談到週期表並非只有一位發明者，以及預測如何被實驗檢驗。",
+   "points": [
+    "分光鏡協助發現新元素",
+    "預留空位的勝利"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "元素的家譜",
+   "originalTitle": "All in the Family: The Genealogy of Elements",
+   "part": "定位：一欄一欄、一列一列",
+   "outline": "看相鄰與同族元素的親緣關係，例如矽為何常被拿來和碳比較，卻難以撐起生命。同族相似性也解釋了為何某些元素在礦石中總是一起出現。",
+   "points": [
+    "矽與鍺之於半導體"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "原子從哪裡來",
+   "originalTitle": "Where Atoms Come From: \"We Are All Star Stuff\"",
+   "part": "造原子，拆原子",
+   "outline": "追溯元素在恆星中的合成，以及這些原子如何分布到行星上。行星內部與表面的元素分布不均，反映太陽系形成與行星分層的歷史。",
+   "points": [
+    "恆星核融合到鐵附近"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "戰爭中的元素",
+   "originalTitle": "Elements in Times of War",
+   "part": "造原子，拆原子",
+   "outline": "從毒氣到稀有金屬，敘述元素如何成為武器與戰略資源，以及參與研發的化學家。鎢、鉬等金屬的爭奪顯示礦產如何牽動戰局。",
+   "points": [
+    "Haber 與化學戰"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "轟然完成週期表",
+   "originalTitle": "Completing the Table... with a Bang",
+   "part": "造原子，拆原子",
+   "outline": "放射性研究與核武計畫填補表中的空缺，講述相關科學家的工作與遭遇。Moseley 用 X 射線確立原子序，使表中缺位變得明確可數。",
+   "points": [
+    "原子序的物理意義",
+    "核分裂與曼哈頓計畫"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "競爭的元素",
+   "originalTitle": "Competitive Elements: Extending the Table, Expanding the Cold War",
+   "part": "造原子，拆原子",
+   "outline": "美國與蘇聯的實驗室爭相合成更重的元素，並為命名與優先權爭執多年。柏克萊與蘇聯團隊的對抗是這段故事的主線。",
+   "points": [
+    "超鈾元素的合成"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "從物理到生物",
+   "originalTitle": "From Physics to Biology",
+   "part": "週期表的迷惑：複雜性浮現",
+   "outline": "物理學家轉向生命問題，元素與放射性標記在分子生物學發展中扮演角色。Pauling 提出錯誤的 DNA 結構也是其中一段。",
+   "points": [
+    "用同位素追蹤遺傳物質"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "毒物走廊",
+   "originalTitle": "Poisoner's Corridor: \"Ouch-Ouch\"",
+   "part": "週期表的迷惑：複雜性浮現",
+   "outline": "圍繞鎘、鉈、鉍一帶的元素，包括日本因鎘污染引發的痛痛病。這些事件說明工業排放與蓄意下毒如何利用相同的生理弱點。",
+   "points": [
+    "毒性來自冒充必需元素"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "吃兩個元素，早上再來找我",
+   "originalTitle": "Take Two Elements, Call Me in the Morning",
+   "part": "週期表的迷惑：複雜性浮現",
+   "outline": "元素在醫藥中的用途，例如銀的抑菌作用與含金屬藥物的發展。Pasteur 對分子手性的研究也與藥物發展有關。",
+   "points": [
+    "劑量與型態決定效果"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "元素如何欺騙人",
+   "originalTitle": "How Elements Deceive",
+   "part": "週期表的迷惑：複雜性浮現",
+   "outline": "身體的感官與生理機制會被某些元素矇騙，例如分辨不出氮氣取代了氧氣。也介紹身體如何因此受害，以及少數因元素而改變行為的例子。",
+   "points": [
+    "窒息感主要偵測二氧化碳"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "政治元素",
+   "originalTitle": "Political Elements",
+   "part": "人性的元素",
+   "outline": "元素發現與國族、政治糾纏的故事，包括 Curie 以祖國命名釙，以及諾貝爾獎的爭議。Meitner 與核分裂的功勞歸屬是另一個代表例子。",
+   "points": [
+    "命名帶有政治訊息"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "當作錢的元素",
+   "originalTitle": "Elements as Money",
+   "part": "人性的元素",
+   "outline": "金、銀、鋁等元素的價值起落，以及偽幣與防偽技術。鑄幣與鈔票所選的材料，取決於稀有度、穩定性與辨偽的難易。",
+   "points": [
+    "鋁曾比黃金珍貴",
+    "銪用於鈔票防偽"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "藝術的元素",
+   "originalTitle": "Artistic Elements",
+   "part": "人性的元素",
+   "outline": "作家、藝術家與工藝品同特定元素的關係，看物質如何進入文化。鋼筆尖用的合金、以元素入詩或入畫等都是例子。",
+   "points": [
+    "元素進入文學與日用品"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "瘋狂的元素",
+   "originalTitle": "An Element of Madness",
+   "part": "人性的元素",
+   "outline": "科學家陷入執念或病態推論的例子，部分與元素研究直接相關。所謂病態科學，特徵是證據越薄弱，當事人反而越堅持己見。",
+   "points": [
+    "自我欺騙如何發生"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "遠低於零度的化學",
+   "originalTitle": "Chemistry Way, Way Below Zero",
+   "part": "元素科學的今天與明天",
+   "outline": "低溫下物質出現反常行為，從錫的相變到超導與新的物質狀態。史考特南極探險的燃料外漏，常被歸因於錫焊料在低溫下的相變。",
+   "points": [
+    "白錫低溫下轉為灰錫",
+    "玻色—愛因斯坦凝聚"
+   ]
+  },
+  {
+   "no": "第 17 章",
+   "title": "泡泡的科學",
+   "originalTitle": "The Science of Bubbles",
+   "part": "元素科學的今天與明天",
+   "outline": "從泡沫與氣泡出發，連到粒子偵測的氣泡室與聲致發光等研究。Rutherford 用放射性衰變估計地質年代也在相近脈絡中出現。",
+   "points": [
+    "氣泡室記錄粒子軌跡"
+   ]
+  },
+  {
+   "no": "第 18 章",
+   "title": "精確得可笑的工具",
+   "originalTitle": "Tools of Ridiculous Precision",
+   "part": "元素科學的今天與明天",
+   "outline": "元素如何用於定義單位與測試基本常數，例如以銫原子定義秒。基本常數是否隨時間改變也是量測學家關心的問題。",
+   "points": [
+    "原子鐘",
+    "公斤原器的問題"
+   ]
+  },
+  {
+   "no": "第 19 章",
+   "title": "週期表之上與之外",
+   "originalTitle": "Above (and Beyond) the Periodic Table",
+   "part": "元素科學的今天與明天",
+   "outline": "推想更重元素與穩定島、週期表的終點，以及其他排列方式。也想像外星文明可能如何整理同一批元素。長條式之外的立體造型也是一例。",
+   "points": [
+    "相對論效應影響重元素化學"
+   ]
+  }
+ ],
+ "forWhom": "高中以上、對化學史或科普有興趣的讀者，不需專業背景。",
+ "howToRead": "各章相對獨立，可挑有興趣的元素讀。建議先讀第 1、2 章掌握週期表架構。想深究某段歷史，再查專門的傳記或史書。",
+ "critique": "軼事密集、話題跳躍快，紐約時報的書評即指出這一點。為了故事性，部分歷史經過簡化，引用前宜查原始史料。成書後第 113、115、117、118 號元素已正式命名，2019 年公斤也改用普朗克常數定義，相關段落已過時。",
+ "related": [
+  "tro-chemistry",
+  "short-history-of-nearly-everything",
+  "double-helix",
+  "demon-haunted-world",
+  "zumdahl-chemical-principles"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://en.wikipedia.org/wiki/The_Disappearing_Spoon:_And_Other_True_Tales_of_Madness,_Love,_and_the_History_of_the_World_from_the_Periodic_Table_of_the_Elements"
+ }
+}

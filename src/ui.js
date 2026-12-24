@@ -1,5 +1,5 @@
 // 共用元件。所有外部字串進 HTML 前都要經過 esc。
-import { category, catalog } from './data.js';
+import { catalog, GROUPS } from './data.js';
 import * as store from './store.js';
 
 export const esc = (v) => String(v ?? '').replace(/[&<>"'`]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -100,6 +100,16 @@ export function fitSpines(root = document) {
 export function cover(b, kind = 'small') {
   const title = kind === 'large' ? `<span class="cover-title">${columns(shortTitle(b.title)).map((c) => `<span>${esc(c)}</span>`).join('')}</span>` : '';
   return `<span class="cover cover-${kind} ${bindingOf(b)}" style="${clothStyle(b)}" aria-hidden="true">${title}</span>`;
+}
+
+// 分類選單；同組的收進 optgroup，any 為 true 時多一項「全部小說」
+export function categoryOptions(cats, value = '', any = false) {
+  const option = (id, name) => `<option value="${esc(id)}"${id === value ? ' selected' : ''}>${esc(name)}</option>`;
+  const plain = cats.filter((c) => !c.group).map((c) => option(c.id, c.name)).join('');
+  return Object.entries(GROUPS).map(([g, name]) => {
+    const items = cats.filter((c) => c.group === g);
+    return items.length ? `<optgroup label="${esc(name)}">${any ? option(g, `全部${name}`) : ''}${items.map((c) => option(c.id, c.name)).join('')}</optgroup>` : '';
+  }).join('') + plain;
 }
 
 export const closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';

@@ -1,0 +1,59 @@
+{
+ "id": "in-search-of-memory",
+ "title": "追尋記憶的痕跡",
+ "originalTitle": "In Search of Memory: The Emergence of a New Science of Mind",
+ "author": "艾力克．肯德爾",
+ "authorOriginal": "Eric R. Kandel",
+ "year": 2006,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "brain",
+ "classNo": "390",
+ "tags": ["記憶", "突觸可塑性", "海兔", "科學家自傳", "分子生物學"],
+ "difficulty": 2,
+ "oneLiner": "一位諾貝爾得主用自己的一生，說明記憶怎樣寫進突觸。",
+ "guide": [
+  "學到一件事之後，腦中到底哪裡變了？為什麼有些記憶幾分鐘就消失，有些可以留幾十年？肯德爾把這兩個問題和自己的生平寫在一起：童年在維也納遭遇納粹併吞奧地利，移居美國後從歷史與文學轉向精神分析，最後走進實驗室研究神經細胞。",
+  "研究主線的策略是化繁為簡。他選用神經元又大又少的海兔，找出一個可以被訓練的簡單反射，再沿著控制它的神經迴路一路追到分子。短期記憶與長期記憶的差別，在這裡變成可以測量的生化與結構變化。",
+  "後段轉向老鼠的海馬迴、空間地圖、注意力、精神疾病與意識。閱讀時可以一直問：從一個簡單反射得到的機制，能解釋人類記憶到什麼程度？哪些部分已有實驗支持，哪些仍是作者的期望？"
+ ],
+ "philosophy": [
+  "肯德爾相信心智是腦的活動，複雜的心理現象可以先拆到最簡單的例子，用細胞與分子生物學研究，再一步步往回組合。",
+  "他也主張生物學不必取消人文與精神分析提出的問題。這些問題值得保留，但需要能被實驗檢驗的方法，心理治療本身同樣可以被看成會改變腦的經驗。"
+ ],
+ "keyPoints": [
+  {"title": "簡化系統", "text": "海兔的神經元數量少、體積大，可以逐一辨認。先在這樣的動物身上弄清學習機制，再去檢驗哺乳動物是否相同。"},
+  {"title": "改變在突觸", "text": "學習不需要長出一套新的迴路，既有神經元之間的連結強度改變，行為就會跟著改變。"},
+  {"title": "短期記憶", "text": "短期記憶靠既有蛋白質被暫時修飾，使神經傳導物質的釋放量改變，過一段時間就恢復原狀。"},
+  {"title": "長期記憶", "text": "長期記憶需要啟動基因、合成新蛋白質，突觸連結的數目也會增減，結構本身被改寫。"},
+  {"title": "重複與間隔", "text": "分次反覆的訓練比單次刺激更容易留下長期記憶，分子層次上可以找到對應的開關與抑制機制。"},
+  {"title": "內隱與外顯", "text": "技能與反射的記憶和事件、事實的記憶依賴不同腦區，後者需要海馬迴參與。"},
+  {"title": "注意力的角色", "text": "老鼠的空間地圖要能穩定保存，需要動物注意環境，多巴胺等調節訊號參與其中。"}
+ ],
+ "concepts": [
+  {"term": "突觸可塑性", "text": "神經元之間傳遞訊號的強度會隨活動經驗而改變，是目前解釋學習的主要機制。"},
+  {"term": "敏感化", "text": "受到一次強烈或有害刺激後，對其他刺激的反應也跟著變強。"},
+  {"term": "環腺苷酸（cAMP）", "text": "細胞內的第二訊息分子，能活化蛋白激酶 A，在海兔的短期與長期記憶中都很關鍵。"},
+  {"term": "CREB", "text": "調控基因轉錄的蛋白質，是短期變化轉成長期記憶時的重要開關。"},
+  {"term": "長期增強作用", "text": "突觸受到特定型態的活動刺激後，傳遞效率持續提高的現象，常在海馬迴研究。"}
+ ],
+ "structureNote": "原書共 30 章，依英文初版（2006）章次；這裡按內容合併為 6 段，段名為整理用的標題。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {"no": "第 1–3 章", "title": "維也納的童年與美國教育", "originalTitle": "Personal memory and the biology of memory storage; A child of Vienna; An American education", "outline": "從個人記憶談起，回到一九三八年後維也納猶太家庭的處境與移居美國的經過。大學時期讀歷史與文學，接觸精神分析後轉而習醫，逐漸想知道自我、本我這些概念在腦中有沒有位置。", "points": ["童年創傷是研究記憶的個人動機", "興趣由歷史轉向精神分析與腦"]},
+  {"no": "第 4–9 章", "title": "神經元怎麼傳話，記憶放在哪裡", "originalTitle": "One cell at a time; The nerve cell speaks; Conversation between nerve cells; Simple and complex neuronal systems; Different memories, different regions of the brain; Searching for an ideal model for studying memory", "outline": "回顧神經元學說、動作電位與突觸化學傳遞的發現，再寫他初學電生理、記錄單一神經細胞的經驗。病人研究顯示不同記憶依賴不同腦區。海馬迴太複雜，於是他改找更簡單的實驗動物，選上海兔。", "points": ["電訊號在細胞內，化學訊號跨突觸", "海馬迴受損影響新的外顯記憶", "選模型動物決定了後續研究"]},
+  {"no": "第 10–15 章", "title": "在海兔身上看見學習", "originalTitle": "Neural analogs of learning; Strengthening synaptic connections; A center for neurobiology and behavior; Even a simple behavior can be modified by learning; Synapses change with experience; The biological basis of individuality", "outline": "先用電刺激模擬學習型態，觀察突觸強度變化，接著證明海兔的縮鰓反射確實能習慣化、敏感化與條件化，並找出相對應的突觸改變。長期訓練還伴隨突觸連結數目的增減，每隻動物的經驗留下不同的腦。", "points": ["行為改變對應到特定突觸", "長期訓練改變突觸結構", "經驗造成個體差異"]},
+  {"no": "第 16–19 章", "title": "短期與長期記憶的分子機制", "originalTitle": "Molecules and short-term memory; Long-term memory; Memory genes; A dialogue between genes and synapses", "outline": "血清素引發的 cAMP 與蛋白激酶訊號解釋短期促進。要變成長期記憶，訊號必須進入細胞核啟動基因，製造新蛋白質並長出新連結。單一突觸如何保住自己的改變，則牽涉局部蛋白質合成與具普里昂性質的蛋白。", "points": ["短期靠修飾，長期靠基因表現", "有促進也有抑制記憶的分子", "突觸需要標記才能保住改變"]},
+  {"no": "第 20–24 章", "title": "回到海馬迴與複雜記憶", "originalTitle": "A return to complex memory; Synapses also hold our fondest memories; The brain's picture of the external world; Attention must be paid!; A little red pill", "outline": "基因改造老鼠讓研究者能檢驗長期增強作用與空間記憶的關係。位置細胞形成環境的內部地圖，地圖的穩定與注意力有關。作者也談到以這些機制開發改善年老記憶衰退藥物的嘗試。", "points": ["空間記憶依賴海馬迴突觸可塑性", "注意力影響地圖能否保存", "基礎研究延伸到藥物開發"]},
+  {"no": "第 25–30 章", "title": "精神疾病、意識與重返維也納", "originalTitle": "Mice, men, and mental illness; A new way to treat mental illness; Biology and the renaissance of psychoanalytic thought; Consciousness; Rediscovering Vienna via Stockholm; Learning from memory: prospects", "outline": "用老鼠模型研究焦慮與思覺失調症的部分特徵，主張精神分析要和腦科學對話，並說明意識研究面臨的難題。二〇〇〇年獲諾貝爾獎後，他回頭推動奧地利面對納粹時期的歷史，最後展望心智生物學。", "points": ["動物模型只能捕捉部分症狀", "心理治療的效果可望用影像檢驗", "個人記憶與集體歷史交會"]}
+ ],
+ "forWhom": "對記憶機制或科學生涯有興趣的人都適合，有高中生物基礎會輕鬆很多。書中涉及納粹迫害猶太人的經歷。",
+ "howToRead": "想讀故事可先看第 1–3 章與第 29 章；想懂機制就集中讀第 10–21 章，邊讀邊畫出短期與長期記憶的訊號路徑。搭配神經科學教科書的突觸與記憶章節效果很好。",
+ "critique": "這是當事人的回憶，研究史以他的實驗室與相關路線為中心，其他取向著墨較少。海兔反射能解釋的是記憶的一部分，長期增強作用與實際記憶的關係仍有爭論，記憶是否主要儲存在突觸強度上也有不同看法。改善記憶的藥物與精神分析的生物學整合，後來的進展比書中期待的緩慢。",
+ "related": ["kandel-principles-of-neural-science", "bear-neuroscience", "brain-that-changes-itself", "man-who-mistook-his-wife"],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {"status": "verified", "source": "https://openlibrary.org/books/OL3412467M.json"}
+}

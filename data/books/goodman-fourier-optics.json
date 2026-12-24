@@ -1,0 +1,63 @@
+{
+  "id": "goodman-fourier-optics",
+  "title": "傅立葉光學導論",
+  "originalTitle": "Introduction to Fourier Optics",
+  "author": "約瑟夫．古德曼",
+  "authorOriginal": "Joseph W. Goodman",
+  "year": 1968,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "optics",
+  "classNo": "330",
+  "tags": ["傅立葉光學", "繞射", "成像系統", "全像術", "計算光學"],
+  "difficulty": 3,
+  "oneLiner": "用線性系統與傅立葉分析理解繞射、成像與全像的經典教材",
+  "guide": [
+    "這本書處理的問題是：能不能像分析電路和訊號那樣分析光學系統？作者把光場當成二維訊號，用傅立葉轉換、摺積與轉移函數描述繞射、透鏡和成像。同一套語言也能處理全像記錄與光學濾波。",
+    "前半建立工具：二維傅立葉分析與取樣、純量繞射理論、菲涅耳與夫朗和斐近似、數值傳播計算。中段用這些工具分析透鏡與成像系統的頻率回應，以及刻意設計點擴散函數的方法。後段是波前調制、類比光學資訊處理、全像術與光通訊應用。全書由基礎走向應用，後面的章節建立在前面的繞射與透鏡分析上。",
+    "讀時可以持續問：這個系統是否線性？是否位移不變？照明是同調還是非同調？答案會決定該對光場振幅還是對光強度做摺積。另一個有用的習慣是把每個結果同時寫成空間域和頻率域兩種形式，看哪一種比較容易理解和計算。"
+  ],
+  "philosophy": [
+    "作者的前提是光學與電機領域的通訊、訊號理論共享同一套數學，把兩邊接起來可以讓成像問題變得系統化，也能啟發新的儀器設計。",
+    "理論基礎停在純量繞射，換取清楚可算的結果。新版加入計算繞射與計算成像的內容，反映光學設計越來越依靠演算法。"
+  ],
+  "keyPoints": [
+    {"title": "傳播就是濾波", "text": "光場可分解成不同方向的平面波，自由空間傳播等於讓每個成分乘上對應的相位因子。"},
+    {"title": "透鏡做轉換", "text": "薄透鏡可視為二次相位轉換器，在適當照明下，後焦面上的場與物面場的傅立葉轉換成比例，可能附帶相位因子。"},
+    {"title": "兩種轉移函數", "text": "同調成像對複數振幅是線性的，非同調成像對光強度是線性的，兩者的截止頻率與對比表現不同。"},
+    {"title": "像差改變頻響", "text": "像差可寫成光瞳上的相位誤差，非同調成像時會降低許多空間頻率的對比。"},
+    {"title": "取樣要夠密", "text": "以電腦計算繞射時，二次相位項的取樣間距與計算視窗決定結果是否出現混疊，需依傳播距離選方法。"},
+    {"title": "記錄相位的方法", "text": "全像術讓物光與參考光干涉，把相位資訊寫進強度圖樣，再以照明重建波前。"}
+  ],
+  "concepts": [
+    {"term": "空間頻率", "text": "圖樣在空間中每單位長度變化的週期數，對應平面波行進方向的傾斜程度。"},
+    {"term": "角頻譜", "text": "把某一平面上的光場做二維傅立葉轉換，每個成分代表一個方向的平面波。"},
+    {"term": "點擴散函數", "text": "系統對理想點光源的回應，位移不變系統的像可由物與它做摺積得到。"},
+    {"term": "光學轉移函數", "text": "非同調成像系統對各空間頻率的對比與相位回應，其大小稱為調制轉移函數。"}
+  ],
+  "structureNote": "依 Macmillan 第 4 版，共 12 章，另有四個附錄（脈衝函數與轉換定理、旁軸幾何光學、偏振與瓊斯矩陣、光柵方程）。舊版沒有部分新章節，章號不同。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {"no": "第 1 章", "title": "緒論", "originalTitle": "Introduction", "outline": "說明光學、資訊與通訊之間的關聯，以及本書的範圍與安排。作者在此交代光學與通訊理論為何能共用分析方法，作為後續各章的出發點。", "points": ["光學系統也是資訊系統"]},
+    {"no": "第 2 章", "title": "二維訊號與系統分析", "originalTitle": "Analysis of Two-Dimensional Signals and Systems", "outline": "複習二維傅立葉分析、空間頻率的局部化、線性系統、二維取樣定理與離散傅立葉轉換，並介紹投影切片定理和由傅立葉強度反推相位的問題。", "points": ["位移不變系統用摺積描述", "取樣定理決定取樣間距"]},
+    {"no": "第 3 章", "title": "純量繞射理論基礎", "originalTitle": "Foundations of Scalar Diffraction Theory", "outline": "交代從向量理論簡化到純量理論的條件，推導克希何夫與瑞利－索末菲公式並比較，延伸到非單色波、邊界繞射與平面波角頻譜。", "points": ["瑞利－索末菲修正邊界假設", "角頻譜描述傳播"]},
+    {"no": "第 4 章", "title": "菲涅耳與夫朗和斐繞射", "originalTitle": "Fresnel and Fraunhofer Diffraction", "outline": "引入兩種近似及其成立條件，計算矩形、圓形孔徑與光柵等例子的繞射圖樣，並介紹光束光學。週期性孔徑的遠場會分成多個繞射階。", "points": ["遠場即孔徑的傅立葉轉換", "近似條件與距離、孔徑有關"]},
+    {"no": "第 5 章", "title": "繞射與傳播的數值計算", "originalTitle": "Computational Diffraction and Propagation", "outline": "比較摺積法、菲涅耳轉換法、菲涅耳轉移函數法與精確轉移函數法，分析二次相位的取樣需求與計算複雜度，並推廣到較複雜的孔徑。", "points": ["依傳播條件選演算法", "取樣不足造成混疊"]},
+    {"no": "第 6 章", "title": "同調光學系統的波動分析", "originalTitle": "Wave-Optics Analysis of Coherent Optical Systems", "outline": "把薄透鏡當相位轉換元件，分析不同物體位置下的傅立葉轉換性質與單色照明成像，並給出分析複合同調系統的運算方法。", "points": ["物在前焦面時相位因子消失", "用算子串接整個系統"]},
+    {"no": "第 7 章", "title": "光學成像系統的頻率分析", "originalTitle": "Frequency Analysis of Optical Imaging Systems", "outline": "以光瞳觀點概括一般成像系統，推導繞射極限下同調與非同調的頻率響應，討論像差的影響、兩種照明的比較和共軛焦顯微術。", "points": ["非同調轉移函數是光瞳自相關", "比較優劣要看被攝物"]},
+    {"no": "第 8 章", "title": "點擴散函數與轉移函數的設計", "originalTitle": "Point-Spread Function and Transfer Function Engineering", "outline": "透過改造光瞳取得特定成像能力，例子包括延長景深的三次相位板、用旋轉點擴散函數取得深度、系外行星偵測、超越傳統繞射極限的解析，以及光場攝影。", "points": ["光學設計配合後端運算"]},
+    {"no": "第 9 章", "title": "波前調制", "originalTitle": "Wavefront Modulation", "outline": "介紹改變光場振幅或相位的媒介與元件：底片、繞射光學元件、液晶、可變形鏡、聲光空間光調制器等。各元件的速度與調制能力不同。", "points": ["空間光調制器可即時寫入圖樣"]},
+    {"no": "第 10 章", "title": "類比光學資訊處理", "originalTitle": "Analog Optical Information Processing", "outline": "回顧歷史並說明同調處理系統、凡德魯格特濾波器、聯合轉換相關器，應用於字元辨識與影像復原，另談聲光訊號處理與離散類比光學處理器。", "points": ["在頻譜面做匹配濾波", "相關運算用於辨識"]},
+    {"no": "第 11 章", "title": "全像術", "originalTitle": "Holography", "outline": "從波前重建問題談起，比較蓋伯與利思－烏帕特尼克斯全像，分析成像位置與放大率、各類全像與厚全像、記錄材料、電腦生成與數位全像、影像劣化與應用。", "points": ["離軸參考光分開雙像", "厚全像受布拉格條件限制"]},
+    {"no": "第 12 章", "title": "光通訊中的傅立葉光學", "originalTitle": "Fourier Optics in Optical Communications", "outline": "把傅立葉觀點用到光通訊元件，介紹光纖布拉格光柵、超短脈衝整形、頻譜全像與陣列波導光柵。例如光柵反射的中心波長由週期與折射率決定。", "points": ["空間與時間頻率的對應"]}
+  ],
+  "forWhom": "光電、電機與物理的高年級生和研究生。需要傅立葉分析、線性系統與基本波動光學。",
+  "howToRead": "第 2 到 4、6、7 章是核心，依序讀。做模擬的人加讀第 5 章，做計算成像看第 8 章，全像看第 11 章。偏振與幾何光學生疏可先翻附錄。",
+  "critique": "清晰度受推崇，但純量理論在大角度、次波長結構或強聚焦下會失準，需改用向量或全波分析。雜訊、統計光學與近年以學習方法做重建的內容不在主軸內。",
+  "related": ["hecht-optics", "born-wolf-principles-of-optics", "saleh-teich-photonics", "novotny-nano-optics", "pedrotti-introduction-to-optics"],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {"status": "verified", "source": "https://store.macmillanlearning.com/us/product/Introduction-to-Fourier-Optics/p/1319119166"}
+}

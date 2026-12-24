@@ -1,0 +1,60 @@
+{
+  "id": "pedrotti-introduction-to-optics",
+  "title": "光學導論",
+  "originalTitle": "Introduction to Optics",
+  "author": "弗蘭克．佩德羅蒂、李諾．M．佩德羅蒂、李諾．S．佩德羅蒂",
+  "authorOriginal": "Frank L. Pedrotti, Leno M. Pedrotti, Leno S. Pedrotti",
+  "year": 1987,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "optics",
+  "classNo": "330",
+  "tags": ["光學", "大學教科書", "雷射", "光纖", "應用光學"],
+  "difficulty": 2,
+  "oneLiner": "章節短小、提早談雷射與應用的大學光學入門教科書",
+  "guide": [
+    "這本書回答大學光學課的基本問題：光如何反射、折射、成像、干涉、繞射和偏振，雷射與光纖這些技術又依靠哪些原理。章節切得短而清楚，一章大致對應一個主題。全書面向大學部學生，每章附有習題。",
+    "第一部是主幹，從光的本性、幾何光學與儀器開始，接著波動方程、疊加、雷射性質、干涉與同調、光纖、繞射到偏振。第二部收錄可選讀的主題，例如全像術、矩陣光學、人眼、像差、多層膜、非線性光學和雷射原理。兩部的分法讓授課者可以依學期長度和學生背景調整內容。",
+    "讀的時候留意每種現象對應的量測或元件，例如干涉儀、光柵、波片。把公式和儀器一起記，會比單背條紋條件更容易用得出來。若遇到公式很多的章節，可以先弄清楚實驗裝置長什麼樣子、哪個量可以調、哪個量被量到，再回頭看推導。"
+  ],
+  "philosophy": [
+    "教學取徑是先求看得懂、算得出來，數學推導保持在大學部能跟上的程度，並讓雷射提早出場，好在後面的干涉與應用章節直接使用。",
+    "取捨上偏向應用面的廣度，理論深度和嚴格性低於研究所專書。模組化的章節讓授課者可依系所需要挑選。"
+  ],
+  "keyPoints": [
+    {"title": "雷射提早出場", "text": "在干涉之前先介紹受激放射與雷射光特性，讓讀者把雷射當成理解後續實驗的實用光源。"},
+    {"title": "三套描述並用", "text": "光線用於成像設計，波用於干涉與繞射，光子用於光和物質的能量交換，依問題選擇。"},
+    {"title": "干涉可當量尺", "text": "邁克生與法布立－培若干涉儀把波長尺度的光程差轉成可讀的條紋或透射峰，用於精密量測。"},
+    {"title": "繞射決定極限", "text": "有限孔徑使光束擴散、像點變寬，也決定光柵與儀器能分辨多近的兩條譜線或兩個點。"},
+    {"title": "矩陣簡化計算", "text": "瓊斯矩陣處理偏振元件的串接，光線傳遞矩陣處理厚透鏡與多元件系統，兩者都以矩陣相乘完成。"}
+  ],
+  "concepts": [
+    {"term": "受激放射", "text": "激發態原子受入射光子觸發而放出另一個光子，兩者頻率、相位、方向與偏振相同。"},
+    {"term": "自由光譜範圍", "text": "干涉儀或光柵的相鄰階次不互相重疊的最大波長或頻率範圍。"},
+    {"term": "數值孔徑", "text": "衡量光纖或物鏡能接收光線角度範圍的量，影響集光能力與可支援的模態。"},
+    {"term": "雙折射", "text": "材料的折射率隨光的偏振與傳播方向而異，使兩個偏振分量走得不一樣快。"}
+  ],
+  "structureNote": "依第 3 版（劍橋大學出版社重印本），分兩部共 28 章，這裡按主題合併成 10 組。第 4 版改名並大幅修訂、換了作者，章節不同。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {"no": "第 1–3 章", "title": "光的本性、幾何光學與儀器", "originalTitle": "Nature of Light / Geometrical Optics / Optical Instrumentation", "part": "第一部", "outline": "簡述光學史、光子與電磁頻譜、輻射度量，接著以惠更斯與費馬原理推出反射與折射，處理面鏡和薄透鏡成像，再談光闌、像差概覽、稜鏡、相機、顯微鏡與望遠鏡。", "points": ["費馬原理推出反射與折射", "光闌與光瞳限制光束"]},
+    {"no": "第 4–5 章", "title": "波動方程與波的疊加", "originalTitle": "Wave Equations / Superposition of Waves", "part": "第一部", "outline": "寫出一維波動方程、簡諧波與複數表示、平面波和球面波，引入電磁波、偏振與都卜勒效應。再討論同頻波疊加、駐波、拍，以及相速度與群速度。", "points": ["複數表示法簡化相加", "同調與隨機光源的差別"]},
+    {"no": "第 6 章", "title": "雷射的性質", "originalTitle": "Properties of Lasers", "part": "第一部", "outline": "從能量量子化、黑體輻射與愛因斯坦的光與物質作用理論出發，說明雷射的基本元件與運作概念、雷射光特性和常見雷射種類。", "points": ["增益介質、激發源與共振腔"]},
+    {"no": "第 7–9 章", "title": "干涉、干涉儀與同調", "originalTitle": "Interference of Light / Optical Interferometry / Coherence", "part": "第一部", "outline": "分析楊氏雙狹縫、薄膜與牛頓環、多光束干涉；介紹邁克生和法布立－培若干涉儀及重力波偵測；再用傅立葉分析說明時間與空間同調。", "points": ["線寬越窄同調時間越長", "法布立－培若的透射函數"]},
+    {"no": "第 10 章", "title": "光纖光學", "originalTitle": "Fiber Optics", "part": "第一部", "outline": "從通訊系統與頻寬需求切入，說明光在光纖中的導引、允許模態、衰減與訊號失真，以及高速光纖通訊。也討論脈衝展寬如何限制資料速率。", "points": ["全反射導光", "色散限制傳輸速率"]},
+    {"no": "第 11–13 章", "title": "繞射與光柵", "originalTitle": "Fraunhofer Diffraction / The Diffraction Grating / Fresnel Diffraction", "part": "第一部", "outline": "計算單狹縫、孔徑與多狹縫的夫朗和斐繞射與解析度，說明光柵方程、色散和閃耀光柵，再處理菲涅耳繞射、波帶片、柯努螺線與巴比涅原理。", "points": ["光柵解析力與總刻線數有關", "柯努螺線作圖求近場"]},
+    {"no": "第 14–15 章", "title": "偏振光的描述與產生", "originalTitle": "Matrix Treatment of Polarization / Production of Polarized Light", "part": "第一部", "outline": "以瓊斯向量與瓊斯矩陣表示偏振態和元件，接著介紹二向色性、反射、散射、雙折射產生偏振的方法，以及旋光與光彈效應。", "points": ["布魯斯特角得到線偏振", "元件串接即矩陣相乘"]},
+    {"no": "第 16–20 章", "title": "全像、偵測器、矩陣光學、人眼與像差", "originalTitle": "Holography / Optical Detectors and Displays / Matrix Methods in Paraxial Optics / Optics of the Eye / Aberration Theory", "part": "第二部", "outline": "依序介紹全像紀錄與重建、熱型與量子型偵測器和顯示器、光線傳遞矩陣與基點、眼睛構造與視力矯正，以及三階像差理論。", "points": ["全像同時記錄振幅與相位", "矩陣法求基點"]},
+    {"no": "第 21–25 章", "title": "傅立葉光學、薄膜與材料性質", "originalTitle": "Fourier Optics / Theory of Multilayer Films / Fresnel Equations / Nonlinear Optics and the Modulation of Light / Optical Properties of Materials", "part": "第二部", "outline": "收錄空間頻率與光學資訊處理、多層膜的反射率設計、菲涅耳公式推導、非線性光學與光調制，以及介電質和金屬的光學性質。", "points": ["多層膜用矩陣計算", "電光等效應用來調制光"]},
+    {"no": "第 26–28 章", "title": "雷射運作、光束與近代應用", "originalTitle": "Laser Operation / Characteristics of Laser Beams / Selected Modern Applications", "part": "第二部", "outline": "以速率方程深入雷射增益與閾值，描述高斯光束的傳播，最後挑選光學鑷子、雷射冷卻、超短脈衝、奈米光子學等應用。", "points": ["閾值條件決定能否起振", "高斯光束的束腰與發散"]}
+  ],
+  "forWhom": "理工科大二、大三初學光學者。需要普通物理與微積分，矩陣運算和微分方程的基本概念有幫助。",
+  "howToRead": "依序讀第一部即可完成一門基礎課，第二部按興趣挑。覺得《光學》篇幅太大的人可用它當主教材，需要更深的繞射或傅立葉分析時再查專書。",
+  "critique": "優點是好讀、模組化；限制是許多主題點到為止，電磁理論的推導較簡略。第 3 版的元件與顯示技術例子已有些年代，通訊與奈米光子學的進展需另外補充。",
+  "related": ["hecht-optics", "born-wolf-principles-of-optics", "goodman-fourier-optics", "saleh-teich-photonics", "siegman-lasers"],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {"status": "verified", "source": "https://assets.cambridge.org/97811084/28262/frontmatter/9781108428262_frontmatter.pdf"}
+}

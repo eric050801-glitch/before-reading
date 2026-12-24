@@ -101,7 +101,8 @@
         "rank": 3,
         "title": "狼廳",
         "original": "Wolf Hall",
-        "author": "希拉蕊．曼特爾"
+        "author": "希拉蕊．曼特爾",
+        "id": "wolf-hall"
       },
       {
         "rank": 4,
@@ -290,7 +291,8 @@
         "rank": 7,
         "title": "雙螺旋",
         "original": "The Double Helix",
-        "author": "詹姆斯．華生"
+        "author": "詹姆斯．華生",
+        "id": "double-helix"
       },
       {
         "rank": 8,
@@ -396,6 +398,13 @@
         "author": "鮑希斯．維昂"
       },
       {
+        "rank": 14,
+        "title": "玫瑰的名字",
+        "original": "The Name of the Rose",
+        "author": "安伯托．艾可",
+        "id": "name-of-the-rose"
+      },
+      {
         "rank": 21,
         "title": "美麗新世界",
         "original": "Brave New World",
@@ -424,11 +433,32 @@
         "id": "one-hundred-years-of-solitude"
       },
       {
+        "rank": 38,
+        "title": "飄",
+        "original": "Gone with the Wind",
+        "author": "瑪格麗特．米契爾",
+        "id": "gone-with-the-wind"
+      },
+      {
+        "rank": 44,
+        "title": "巴斯克維爾的獵犬",
+        "original": "The Hound of the Baskervilles",
+        "author": "柯南．道爾",
+        "id": "hound-of-the-baskervilles"
+      },
+      {
         "rank": 46,
         "title": "大亨小傳",
         "original": "The Great Gatsby",
         "author": "史考特．費茲傑羅",
         "id": "great-gatsby"
+      },
+      {
+        "rank": 88,
+        "title": "麥田捕手",
+        "original": "The Catcher in the Rye",
+        "author": "J. D. 沙林傑",
+        "id": "catcher-in-the-rye"
       },
       {
         "rank": 93,
@@ -498,6 +528,18 @@
         "original": "The Tale of Genji",
         "author": "紫式部",
         "id": "tale-of-genji"
+      },
+      {
+        "title": "咆哮山莊",
+        "original": "Wuthering Heights",
+        "author": "艾蜜莉．勃朗特",
+        "id": "wuthering-heights"
+      },
+      {
+        "title": "戰爭與和平",
+        "original": "War and Peace",
+        "author": "列夫．托爾斯泰",
+        "id": "war-and-peace"
       }
     ]
   },
@@ -561,12 +603,25 @@
       {
         "rank": 9,
         "title": "呼蘭河傳",
-        "author": "蕭紅"
+        "author": "蕭紅",
+        "id": "tales-of-hulan-river"
       },
       {
         "rank": 10,
         "title": "老殘遊記",
         "author": "劉鶚"
+      },
+      {
+        "rank": 29,
+        "title": "射鵰英雄傳",
+        "author": "金庸",
+        "id": "legend-of-the-condor-heroes"
+      },
+      {
+        "rank": 70,
+        "title": "城南舊事",
+        "author": "林海音",
+        "id": "memories-of-peking"
       },
       {
         "rank": 96,
@@ -604,7 +659,8 @@
         "rank": 3,
         "title": "戴洛維夫人",
         "original": "Mrs Dalloway",
-        "author": "維吉尼亞．吳爾芙"
+        "author": "維吉尼亞．吳爾芙",
+        "id": "mrs-dalloway"
       },
       {
         "rank": 4,
@@ -616,7 +672,8 @@
         "rank": 5,
         "title": "簡愛",
         "original": "Jane Eyre",
-        "author": "夏綠蒂．勃朗特"
+        "author": "夏綠蒂．勃朗特",
+        "id": "jane-eyre"
       },
       {
         "rank": 6,
@@ -628,19 +685,22 @@
         "rank": 7,
         "title": "咆哮山莊",
         "original": "Wuthering Heights",
-        "author": "艾蜜莉．勃朗特"
+        "author": "艾蜜莉．勃朗特",
+        "id": "wuthering-heights"
       },
       {
         "rank": 8,
         "title": "塊肉餘生記",
         "original": "David Copperfield",
-        "author": "狄更斯"
+        "author": "狄更斯",
+        "id": "david-copperfield"
       },
       {
         "rank": 9,
         "title": "科學怪人",
         "original": "Frankenstein",
-        "author": "瑪麗．雪萊"
+        "author": "瑪麗．雪萊",
+        "id": "frankenstein"
       },
       {
         "rank": 10,
@@ -870,7 +930,7 @@
     "ranked": true,
     "complete": false,
     "about": "依豆瓣網友的評分與評價人數由系統計算，名次會隨時變動。使用者以中國大陸讀者為主，中文作品與暢銷翻譯小說占多數，各書版本以簡體版為準；第 5 名收的是《三體》三部曲全集。這裡列前十名與書架上的書。",
-    "asOf": "2026-12-23",
+    "asOf": "2026-12-24",
     "source": "https://book.douban.com/top250",
     "sourceName": "豆瓣讀書官網",
     "items": [
@@ -912,7 +972,8 @@
       {
         "rank": 7,
         "title": "飄",
-        "author": "瑪格麗特．米契爾"
+        "author": "瑪格麗特．米契爾",
+        "id": "gone-with-the-wind"
       },
       {
         "rank": 8,
@@ -927,7 +988,8 @@
       {
         "rank": 10,
         "title": "三國演義",
-        "author": "羅貫中"
+        "author": "羅貫中",
+        "id": "romance-of-three-kingdoms"
       },
       {
         "rank": 14,
@@ -940,6 +1002,12 @@
         "title": "小王子",
         "author": "聖修伯里",
         "id": "little-prince"
+      },
+      {
+        "rank": 22,
+        "title": "梅岡城故事",
+        "author": "哈波．李",
+        "id": "to-kill-a-mockingbird"
       },
       {
         "rank": 31,
@@ -960,6 +1028,18 @@
         "id": "sapiens"
       },
       {
+        "rank": 39,
+        "title": "笑傲江湖",
+        "author": "金庸",
+        "id": "smiling-proud-wanderer"
+      },
+      {
+        "rank": 42,
+        "title": "城南舊事",
+        "author": "林海音",
+        "id": "memories-of-peking"
+      },
+      {
         "rank": 47,
         "title": "萬曆十五年",
         "author": "黃仁宇",
@@ -970,6 +1050,36 @@
         "title": "藝術的故事",
         "author": "貢布里希",
         "id": "story-of-art"
+      },
+      {
+        "rank": 52,
+        "title": "射鵰英雄傳",
+        "author": "金庸",
+        "id": "legend-of-the-condor-heroes"
+      },
+      {
+        "rank": 53,
+        "title": "西遊記",
+        "author": "吳承恩",
+        "id": "journey-to-the-west"
+      },
+      {
+        "rank": 55,
+        "title": "一個都不留",
+        "author": "阿嘉莎．克莉絲蒂",
+        "id": "and-then-there-were-none"
+      },
+      {
+        "rank": 56,
+        "title": "追風箏的孩子",
+        "author": "卡勒德．胡賽尼",
+        "id": "the-kite-runner"
+      },
+      {
+        "rank": 70,
+        "title": "嫌疑犯X的獻身",
+        "author": "東野圭吾",
+        "id": "devotion-of-suspect-x"
       },
       {
         "rank": 75,
@@ -1014,6 +1124,12 @@
         "id": "tao-te-ching"
       },
       {
+        "rank": 121,
+        "title": "13．67",
+        "author": "陳浩基",
+        "id": "the-borrowed-1367"
+      },
+      {
         "rank": 125,
         "title": "那不勒斯故事",
         "author": "艾琳娜．斐蘭德",
@@ -1050,6 +1166,12 @@
         "id": "when-breath-becomes-air"
       },
       {
+        "rank": 206,
+        "title": "水滸傳",
+        "author": "施耐庵",
+        "id": "water-margin"
+      },
+      {
         "rank": 207,
         "title": "理想國",
         "author": "柏拉圖",
@@ -1066,6 +1188,12 @@
         "title": "論語",
         "author": "孔子及其弟子",
         "id": "analects"
+      },
+      {
+        "rank": 250,
+        "title": "銀河便車指南",
+        "author": "道格拉斯．亞當斯",
+        "id": "hitchhikers-guide"
       }
     ]
   },

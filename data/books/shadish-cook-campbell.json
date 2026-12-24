@@ -1,0 +1,226 @@
+{
+ "id": "shadish-cook-campbell",
+ "title": "實驗與準實驗設計",
+ "originalTitle": "Experimental and Quasi-Experimental Designs for Generalized Causal Inference",
+ "author": "威廉．沙迪許、湯瑪斯．庫克、唐納德．坎貝爾",
+ "authorOriginal": "William R. Shadish, Thomas D. Cook, Donald T. Campbell",
+ "year": 2002,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "psychsci",
+ "classNo": "170",
+ "tags": [
+  "因果推論",
+  "研究設計",
+  "效度",
+  "準實驗",
+  "方案評估",
+  "教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "怎樣設計研究才能推論因果，不能隨機分派時又該如何補強。",
+ "guide": [
+  "想知道一項教學法、政策或治療有沒有效，需要回答兩件事：效果是不是它造成的，以及換了人、地點、做法和測量之後還成不成立。這本書就圍繞這兩個問題。",
+  "前三章建立實驗的邏輯與四類效度。接著比較沒有隨機分派的各種設計，包括中斷時間序列與迴歸不連續，再談隨機實驗的做法和倫理、招募、執行、流失等現場難題。後段處理如何把單一研究或多個研究的結果推廣出去，最後檢討全書的假設。",
+  "讀時把自己的研究設計攤在旁邊最有用。每看到一種效度威脅，就問它在你的情境是否可能發生、能靠什麼設計元素排除，而不是事後用統計補救。"
+ ],
+ "philosophy": [
+  "沿襲坎貝爾的傳統：因果推論靠逐一排除合理的替代解釋。好的設計比事後的統計調整更可靠，增加比較組、前測、時間點等元素能讓替代解釋變得不可信。",
+  "作者把效度看作推論的性質，而非方法自帶的保證，隨機實驗也會出錯。外推則靠累積與推理，沒有一個程序能自動完成。"
+ ],
+ "keyPoints": [
+  {
+   "title": "四類效度",
+   "text": "統計結論、內部、建構與外部效度分別問：有沒有共變、是否因果、量到的是什麼概念、能推廣到哪裡。"
+  },
+  {
+   "title": "威脅清單",
+   "text": "歷史、成熟、迴歸平均、流失、選擇等是常見的替代解釋。清單用來提示思考，不是打勾就算完成。"
+  },
+  {
+   "title": "設計先於分析",
+   "text": "非等組比較的選擇偏差很難靠統計模型完全消除，加入前測、多個控制組或非等值依變項更有力。"
+  },
+  {
+   "title": "強的準實驗",
+   "text": "中斷時間序列和迴歸不連續在條件合適時，能提供相當有說服力的因果證據。"
+  },
+  {
+   "title": "隨機化不是終點",
+   "text": "受試者沒照分派接受處理、中途流失、組間互相影響，都會削弱隨機實驗。"
+  },
+  {
+   "title": "推廣靠原則",
+   "text": "作者以表面相似、排除無關、做出區辨、內插外推和因果解釋五項原則引導外推，並用整合分析擴大依據。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "準實驗",
+   "text": "有刻意操弄處理並觀察結果，但受試單位沒有經過隨機分派的研究。"
+  },
+  {
+   "term": "迴歸不連續設計",
+   "text": "依某個分數的切截點決定誰接受處理，再看結果在切截點兩側是否出現落差。"
+  },
+  {
+   "term": "中斷時間序列",
+   "text": "在長期重複測量中加入處理，檢查介入點之後水準或趨勢是否改變。"
+  },
+  {
+   "term": "迴歸平均",
+   "text": "因分數極端而被挑中的對象，再次測量時平均會往整體平均靠近。"
+  },
+  {
+   "term": "治療意向分析",
+   "text": "依原本分派的組別分析，不管實際是否接受處理，以保留隨機化的好處。"
+  }
+ ],
+ "structureNote": "依 Houghton Mifflin 2002 年版（現由 Cengage 發行），共十四章。本書承接坎貝爾與史丹利、庫克與坎貝爾的早期著作。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "實驗與概化因果推論",
+   "originalTitle": "Experiments and Generalized Causal Inference",
+   "outline": "界定原因、效果與因果關係，區分隨機實驗、準實驗、自然實驗與相關研究，並提出因果推廣的問題。也交代實驗方法的發展背景。",
+   "points": [
+    "因果要靠反事實比較"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "統計結論效度與內部效度",
+   "originalTitle": "Statistical Conclusion Validity and Internal Validity",
+   "outline": "提出效度的架構，逐項說明影響共變判斷的威脅，如檢定力不足與違反假設，以及影響因果判斷的威脅。兩類效度是後面評估各種設計的主軸。",
+   "points": [
+    "威脅清單是思考工具"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "建構效度與外部效度",
+   "originalTitle": "Construct Validity and External Validity",
+   "outline": "討論研究中的人、處理、結果與情境代表什麼概念，以及因果關係在這些方面改變時是否依然成立。兩者都涉及從研究個案推到更廣的對象。",
+   "points": [
+    "單一操作與單一方法是常見弱點"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "缺控制組或缺前測的準實驗設計",
+   "originalTitle": "Quasi-Experimental Designs That Either Lack a Control Group or Lack Pretest Observations on the Outcome",
+   "outline": "分析單組與僅有後測等較弱設計，說明它們的漏洞，以及加上哪些元素可以改善。作者視它們為資源不足時的起點。",
+   "points": [
+    "弱設計需要更多背景知識"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "兼用控制組與前測的準實驗設計",
+   "originalTitle": "Quasi-Experimental Designs That Use Both Control Groups and Pretests",
+   "outline": "以非等組前後測為基礎，討論配對、世代控制、交換複製等作法，以及結果型態如何影響可信度。不同的交互作用型態可排除不同威脅。",
+   "points": [
+    "組合設計元素比單一技巧有效"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "中斷時間序列設計",
+   "originalTitle": "Quasi-Experimentation: Interrupted Time Series Designs",
+   "outline": "介紹單一與附加控制序列的時間序列設計，討論效果的型態、延遲，以及資料點不足等實務問題。長序列有助於分辨趨勢和介入效果。",
+   "points": [
+    "介入時間點必須明確"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "迴歸不連續設計",
+   "originalTitle": "Regression Discontinuity Designs",
+   "outline": "說明依切截分數分派的邏輯、為何能估計效果，以及函數形式設錯和分派規則未遵守帶來的問題。分派規則清楚是這種設計的關鍵。",
+   "points": [
+    "估計主要適用切截點附近"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "隨機實驗：原理、設計與適用條件",
+   "originalTitle": "Randomized Experiments: Rationale, Designs, and Conditions Conducive to Doing Them",
+   "outline": "解釋隨機分派的作用，整理基本與因子、重複測量、交叉等設計，以及現場做實驗的有利時機。也說明哪些情況不適合做隨機實驗。",
+   "points": [
+    "隨機化使組間期望值相等"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "實務問題一：倫理、招募與隨機分派",
+   "originalTitle": "Practical Problems 1: Ethics, Participant Recruitment, and Random Assignment",
+   "outline": "處理不給處理是否合乎倫理、如何招募足夠受試者，以及分派程序如何執行和防止被更動。招募不足是現場實驗常見的失敗原因。",
+   "points": [
+    "分派程序要防人為干預"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "實務問題二：處理執行與流失",
+   "originalTitle": "Practical Problems 2: Treatment Implementation and Attrition",
+   "outline": "討論確認處理是否照設計實施、受試者不遵從時怎麼分析，以及如何預防和評估流失。這些問題會讓隨機實驗退化成準實驗。",
+   "points": [
+    "各組流失情形不同最危險"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "概化因果推論：扎根理論",
+   "originalTitle": "Generalized Causal Inference: A Grounded Theory",
+   "outline": "指出正式抽樣很少能同時涵蓋人、處理、結果與情境，從科學家實際的推廣方式歸納出五項原則。這套理論不依賴正式的隨機抽樣。",
+   "points": [
+    "推廣是一種論證"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "概化因果推論：單一研究的方法",
+   "originalTitle": "Generalized Causal Inference: Methods for Single Studies",
+   "outline": "說明在一個研究內如何用抽樣與刻意安排的多樣性，落實建構與外部推廣。刻意納入異質的對象與情境可擴大推論範圍。",
+   "points": [
+    "有目的地抽樣也有幫助"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "概化因果推論：多個研究的方法",
+   "originalTitle": "Generalized Causal Inference: Methods for Multiple Studies",
+   "outline": "介紹整合分析等跨研究綜合方法，如何利用研究間的差異檢驗推廣範圍，也討論其限制。研究數量與品質會限制綜合結果的意義。",
+   "points": [
+    "研究間差異本身是資訊"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "對本書假設的批判性評估",
+   "originalTitle": "A Critical Assessment of Our Assumptions",
+   "outline": "回應對因果概念、效度分類、隨機實驗角色與方法論立場的各種批評。作者同時說明哪些立場仍然維持。也坦白指出這套架構仍有未解決之處。",
+   "points": [
+    "方法論主張也需受檢驗"
+   ]
+  }
+ ],
+ "forWhom": "適合心理、教育、公衛、政策與社會科學的研究生，尤其要做介入研究或方案評估的人。需要修過基礎研究方法與統計迴歸。",
+ "howToRead": "先讀第 1–3 章，之後依自己的設計挑第 4–10 章。第 11–14 章可在寫論文討論限制時回頭看。想比較圖形因果模型的取徑，可搭配《因果革命》。",
+ "critique": "效度分類的界線，尤其內部、建構與外部之間，一直有人批評。本書較少使用潛在結果與因果圖的形式語言，迴歸不連續、工具變數、傾向分數等方法在 2002 年後於經濟學與統計學有大幅發展，需另外補充。例子偏社會與教育研究，篇幅長、重複處不少。",
+ "related": [
+  "book-of-why",
+  "science-fictions",
+  "stanovich-think-straight",
+  "casella-berger-statistical-inference"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://www.cengage.com/c/experimental-and-quasi-experimental-designs-for-generalized-causal-inference-1e-shadish/9780395615560/"
+ }
+}

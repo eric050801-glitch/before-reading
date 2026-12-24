@@ -1,0 +1,239 @@
+{
+  "id": "kundu-fluid-mechanics",
+  "title": "流體力學",
+  "originalTitle": "Fluid Mechanics",
+  "author": "皮朱什．昆杜、艾拉．科恩",
+  "authorOriginal": "Pijush K. Kundu, Ira M. Cohen",
+  "year": 1990,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "classical",
+  "classNo": "330",
+  "tags": [
+    "流體力學",
+    "紊流",
+    "邊界層",
+    "地球流體",
+    "工程科學"
+  ],
+  "difficulty": 3,
+  "oneLiner": "從張量與守恆律打底，涵蓋波、紊流到地球與生物流體。",
+  "guide": [
+    "這本書回答的問題是：怎樣由質量、動量、能量守恆寫出流體的方程式，再針對不同情況做出可靠的近似？管流、機翼、海浪、大氣渦旋與血管中的血流，都從同一組方程式出發。",
+    "前幾章準備笛卡兒張量、運動學與守恆律，接著是渦度、數值方法、理想流、重力波、層流、邊界層、不穩定與紊流，最後是地球流體力學、空氣動力學、可壓縮流與生物流體。第六版由 David Dowling 參與修訂。",
+    "讀的時候持續問：哪個無因次參數很大或很小？因此丟掉了哪一項？丟掉之後，邊界條件是否還能滿足？在同類課本裡，它適合想要一本能從大學部一路用到研究所入門的人；若只需要管路與工程計算，一般機械系的流體力學教材更直接。"
+  ],
+  "philosophy": [
+    "昆杜的取徑是物理機制與數學推導並重，先建立通用方程式，再說明各種近似的適用範圍，例子跨工程與地球科學。",
+    "和 Batchelor 相比，它主題更廣、更容易上手；和 Landau 卷六相比，推導步驟多、練習多；和偏機械系的入門教材相比，它用張量記號，控制體積的工程計算較少。"
+  ],
+  "keyPoints": [
+    {
+      "title": "連續體假設",
+      "text": "當觀察尺度遠大於分子平均自由徑，流體可用連續的場來描述。"
+    },
+    {
+      "title": "牛頓流體",
+      "text": "黏性應力與應變率成線性關係，代入動量方程式得到 Navier–Stokes 方程式。"
+    },
+    {
+      "title": "動力相似",
+      "text": "幾何相似且無因次參數相同的流動，有相同的無因次解。"
+    },
+    {
+      "title": "渦度與環量",
+      "text": "在無黏、正壓且體力保守的條件下，物質迴路上的環量守恆。"
+    },
+    {
+      "title": "邊界層",
+      "text": "高 Reynolds 數下黏性仍在壁面薄層中重要，分離由逆壓梯度引發。"
+    },
+    {
+      "title": "紊流封閉",
+      "text": "取平均後出現 Reynolds 應力，未知數多於方程式，需要模型補足。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Reynolds 數",
+      "text": "慣性力與黏性力的相對大小。"
+    },
+    {
+      "term": "物質導數",
+      "text": "隨流體質點移動時所量到的變化率。"
+    },
+    {
+      "term": "科氏參數",
+      "text": "旋轉行星上隨緯度變化的量，等於兩倍自轉角速度乘以緯度正弦。"
+    },
+    {
+      "term": "Mach 數",
+      "text": "流速與聲速的比值，決定壓縮性是否重要。"
+    }
+  ],
+  "structureNote": "依第六版（Kundu、Cohen、Dowling，2015），共 16 章另附 4 個附錄。初版 1990 年由 Kundu 單獨撰寫。第七版章序不同。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "緒論",
+      "originalTitle": "Introduction",
+      "outline": "說明流體的定義與連續體假設，介紹分子輸運、表面張力、流體靜力學、熱力學、分層穩定性與因次分析。熱力學部分供後面的可壓縮流使用。",
+      "points": [
+        "因次分析可先找出控制參數"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "笛卡兒張量",
+      "originalTitle": "Cartesian Tensors",
+      "outline": "建立指標記號、旋轉變換、二階張量、特徵值與 Gauss、Stokes 定理。重點是分清向量與張量在座標旋轉下的行為。",
+      "points": [
+        "對稱與反對稱部分意義不同"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "運動學",
+      "originalTitle": "Kinematics",
+      "outline": "比較 Lagrange 與 Euler 描述，分析流線、應變率與旋轉率，推導 Reynolds 輸運定理。",
+      "points": [
+        "速度梯度可分為應變與旋轉"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "守恆律",
+      "originalTitle": "Conservation Laws",
+      "outline": "推導質量、動量、能量方程式與牛頓流體本構關係，處理旋轉座標、邊界條件與無因次化。也說明何時可使用流函數與 Boussinesq 近似。",
+      "points": [
+        "全書其他章節的共同基礎"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "渦度動力學",
+      "originalTitle": "Vorticity Dynamics",
+      "outline": "討論 Kelvin 與 Helmholtz 定理、渦度方程式、渦絲誘導速度與渦旋交互作用。並以旋轉參考系中的結果為地球流體章節鋪路。",
+      "points": [
+        "渦度隨流體被拉伸與傾斜"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "計算流體力學",
+      "originalTitle": "Computational Fluid Dynamics",
+      "outline": "以對流擴散方程式說明離散化與穩定性，介紹不可壓縮與可壓縮流的求解方法。也列出可繼續研讀的方向。也討論收斂性。",
+      "points": [
+        "數值格式會引入假的擴散"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "理想流",
+      "originalTitle": "Ideal Flow",
+      "outline": "在無旋、定密度假設下用速度位勢與複數位勢疊加基本流，討論物體受力、保角映射與附加質量。同時說明這套理論與邊界層觀念如何銜接。",
+      "points": [
+        "定常理想流中圓柱沒有阻力"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "重力波",
+      "originalTitle": "Gravity Waves",
+      "outline": "分析水面波的色散、表面張力、群速度、非線性波、界面波與內重力波。淺水與深水兩個極限分別討論。也涉及波的反射。",
+      "points": [
+        "深水波的群速度是相速度一半"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "層流",
+      "originalTitle": "Laminar Flow",
+      "outline": "求解黏性流的精確解、潤滑理論、非定常相似解與低 Reynolds 數繞球流。重點是辨認哪些項在特定幾何下可以忽略。",
+      "points": [
+        "黏性擴散長度隨時間平方根增長"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "邊界層與相關主題",
+      "originalTitle": "Boundary Layers and Related Topics",
+      "outline": "推導邊界層方程式與 Blasius 解，討論分離、繞圓柱與球的流動、噴流與二次流。運動球類的側向力是章中的趣味例子。",
+      "points": [
+        "逆壓梯度促成分離"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "不穩定性",
+      "originalTitle": "Instability",
+      "outline": "用正規模態法分析 Kelvin–Helmholtz、熱對流、雙擴散等不穩定，並涉及轉捩。也介紹線性穩定性理論預測不到的轉捩情形。",
+      "points": [
+        "臨界無因次數標示起始點"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "紊流",
+      "originalTitle": "Turbulence",
+      "outline": "以統計平均描述紊流，討論能量級串、自由剪切流、壁面流與封閉模型。對數律是壁面區的重要結果。也介紹能譜。",
+      "points": [
+        "大渦供能，小渦耗散"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "地球流體力學",
+      "originalTitle": "Geophysical Fluid Dynamics",
+      "outline": "在旋轉與分層下處理地轉平衡、Ekman 層、淺水波、位渦、Rossby 波與斜壓不穩定。尺度分析決定哪些項需要保留。",
+      "points": [
+        "大尺度流動常近似地轉平衡"
+      ]
+    },
+    {
+      "no": "第 14 章",
+      "title": "空氣動力學",
+      "originalTitle": "Aerodynamics",
+      "outline": "說明翼型與有限翼展的升力、環量、Kutta 條件與誘導阻力。翼尖渦流解釋了有限翼展的額外阻力。並談流線型外形。",
+      "points": [
+        "升力與環量成正比"
+      ]
+    },
+    {
+      "no": "第 15 章",
+      "title": "可壓縮流",
+      "originalTitle": "Compressible Flow",
+      "outline": "分析聲波、一維等熵流、噴嘴壅塞、震波以及摩擦與加熱的影響。斜震波與膨脹波也在討論之列。也涉及超音速流。",
+      "points": [
+        "超音速時擴張通道使流動加速"
+      ]
+    },
+    {
+      "no": "第 16 章",
+      "title": "生物流體力學導論",
+      "originalTitle": "Introduction to Biofluid Mechanics",
+      "outline": "介紹人體循環系統，建立血管中定常與脈動血流的模型。把流體力學用到生理問題上。並介紹血液的流變性質。脈動流是重點。",
+      "points": [
+        "血管彈性影響脈波傳播"
+      ]
+    }
+  ],
+  "forWhom": "適合物理、機械、航太、大氣與海洋科學的高年級大學生和研究生。需要向量微積分、常偏微分方程與普通熱力學。",
+  "howToRead": "第 1–4 章務必讀熟，之後依領域挑：海洋大氣讀第 8、11–13 章，航太讀第 10、14、15 章。接在力學與數學物理方法之後；之後可接 Batchelor、Pope 或 Landau 卷六。",
+  "critique": "涵蓋面廣使各專題深度有限，紊流、數值方法與生物流體只能當入門。不同版本章序與內容差異大，引用或指定閱讀時要註明版次。",
+  "related": [
+    "landau-fluid-mechanics",
+    "boas-mathematical-methods",
+    "strogatz-nonlinear-dynamics",
+    "riley-mathematical-methods"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://shop.elsevier.com/books/fluid-mechanics/kundu/978-0-12-405935-1"
+  }
+}

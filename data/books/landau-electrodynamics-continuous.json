@@ -1,0 +1,240 @@
+{
+  "id": "landau-electrodynamics-continuous",
+  "title": "朗道理論物理教程 卷八：連續介質電動力學",
+  "originalTitle": "Электродинамика сплошных сред",
+  "author": "列夫．朗道、葉夫根尼．栗弗席茲",
+  "authorOriginal": "Л. Д. Ландау, Е. М. Лифшиц",
+  "year": 1957,
+  "language": "俄文",
+  "languageCode": "ru",
+  "category": "classical",
+  "classNo": "330",
+  "tags": [
+    "電動力學",
+    "凝聚態",
+    "介電質",
+    "磁性",
+    "非線性光學"
+  ],
+  "difficulty": 3,
+  "oneLiner": "物質中的電磁場全書：從導體靜電學到超導、非線性光學與散射。",
+  "guide": [
+    "這一卷回答的問題是：電磁場進入物質之後，怎樣用少數宏觀量把它描述清楚？介電常數、磁化率、電導率從哪些對稱性與熱力學條件受到限制？",
+    "前半部依序處理導體與介電質的靜電學、穩恆電流、靜磁場、鐵磁與反鐵磁、超導、準靜態場與磁流體力學。後半部轉向電磁波：介質中的波動方程式、色散與吸收、各向異性晶體、空間色散、非線性光學，再到快速帶電粒子穿越物質、散射和 X 射線繞射。",
+    "讀的時候可以持續追問：這個宏觀量的定義在什麼尺度和頻率下成立？它依賴熱平衡嗎？和 Jackson 相比，這本把重心放在物質的回應，熱力學與晶體對稱性用得非常多。"
+  ],
+  "philosophy": [
+    "朗道學派從一般原理出發：先寫出熱力學勢或由對稱性決定的張量形式，再看它推出什麼，盡量不依賴特定微觀模型。",
+    "寫法精煉，一段常跨過數步推導。習題附解答，內容往往是正文的延伸。它和同一教程的卷二分工明確：卷二處理真空中的場與相對論，本卷處理介質。"
+  ],
+  "keyPoints": [
+    {
+      "title": "宏觀平均",
+      "text": "介質中的場方程式來自對微觀場的平均，物質性質進入本構關係。"
+    },
+    {
+      "title": "熱力學處理",
+      "text": "靜場中介質的自由能決定力、應力與平衡條件，介電質與磁體可用同一套方法。"
+    },
+    {
+      "title": "因果性與色散",
+      "text": "響應只能發生在原因之後，使介電函數的實部與虛部由 Kramers–Kronig 關係相連。"
+    },
+    {
+      "title": "晶體對稱性",
+      "text": "晶體的對稱群決定介電、壓電、磁性等張量中哪些分量可以非零。"
+    },
+    {
+      "title": "空間色散",
+      "text": "響應依賴鄰近點的場時，介電函數也依賴波向量，可解釋旋光等現象。"
+    },
+    {
+      "title": "非線性響應",
+      "text": "強光場下極化含場的高次項，導致倍頻、參量過程與自聚焦。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "介電函數",
+      "text": "描述介質在給定頻率下電位移與電場比例的量，虛部對應吸收。"
+    },
+    {
+      "term": "磁疇",
+      "text": "鐵磁體中自發磁化方向一致的區域，由靜磁能與交換、異向性能競爭形成。"
+    },
+    {
+      "term": "Meissner 效應",
+      "text": "超導體把內部磁場排出的現象。"
+    },
+    {
+      "term": "Cherenkov 輻射",
+      "text": "帶電粒子速度超過介質中光的相速度時發出的輻射。"
+    }
+  ],
+  "structureNote": "依第二版英譯（Lifshitz 與 Pitaevskii 增訂，Pergamon，1984），共 16 章；章名採英譯本。俄文初版為 1957 年。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "導體的靜電學",
+      "originalTitle": "Electrostatics of conductors",
+      "outline": "由邊界條件求導體周圍的電場與能量，使用鏡像法、保角映射等方法，並討論導體受力。尖端與薄片附近的場行為也在例題中分析。",
+      "points": [
+        "電場能可用電容係數表示"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "介電質的靜電學",
+      "originalTitle": "Electrostatics of dielectrics",
+      "outline": "建立介質中的電場方程式與熱力學關係，討論介電張量、晶體的壓電與鐵電性及相關的力。重點是外場中介質的自由能如何正確定義。",
+      "points": [
+        "熱力學限制介電常數的取值"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "穩恆電流",
+      "originalTitle": "Steady current",
+      "outline": "處理電流分布與電導率張量，討論磁場中的霍爾效應、接觸電位差與熱電現象。各向異性晶體中電流與電場的方向可以不一致。",
+      "points": [
+        "Onsager 關係限制動力係數"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "靜磁場",
+      "originalTitle": "Static magnetic field",
+      "outline": "寫出穩恆電流與磁性物質的場方程式，討論磁能、自感、互感與磁性體受力。並說明宏觀平均後的電流如何改用磁化強度表示。",
+      "points": [
+        "磁能的自變數要分清楚"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "鐵磁性與反鐵磁性",
+      "originalTitle": "Ferromagnetism and antiferromagnetism",
+      "outline": "以磁性對稱性與相變理論描述自發磁化，討論磁異向性、磁疇與磁壁結構。也討論接近居禮點時熱力學量的行為。",
+      "points": [
+        "對稱性決定可能的磁序"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "超導電性",
+      "originalTitle": "Superconductivity",
+      "outline": "從宏觀角度描述超導體的磁性質、超導電流與臨界場，討論中間態與超導相變的熱力學。兩類超導體的區別與渦旋結構也在此說明。",
+      "points": [
+        "磁場排出是基本特徵"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "準靜態電磁場",
+      "originalTitle": "Quasi-static electromagnetic field",
+      "outline": "處理緩變場中的渦電流、集膚效應與運動導體中的感應，忽略位移電流。並討論導體在磁場中運動時的現象。金屬感應加熱即屬此類。",
+      "points": [
+        "良導體中場只滲入薄層"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "磁流體力學",
+      "originalTitle": "Magnetohydrodynamics",
+      "outline": "把流體方程式與電磁方程式耦合，研究磁場隨流體的凍結、磁流體波與間斷面。電漿與液態金屬是典型應用對象。",
+      "points": [
+        "高導電流體中磁力線隨流體運動"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "電磁波方程式",
+      "originalTitle": "The electromagnetic wave equations",
+      "outline": "建立高頻下介質的場方程式，定義色散的介電函數，討論能量、因果性與解析性質。耗散只與介電函數的虛部有關，這點由能量平衡導出。",
+      "points": [
+        "Kramers–Kronig 關係源於因果性"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "電磁波的傳播",
+      "originalTitle": "The propagation of electromagnetic waves",
+      "outline": "討論幾何光學、反射與折射、表面阻抗、波導與共振腔中的傳播。也分析介質界面上反射係數的一般公式。也涉及薄膜情形。",
+      "points": [
+        "邊界性質可用表面阻抗概括"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "各向異性介質中的電磁波",
+      "originalTitle": "Electromagnetic waves in anisotropic media",
+      "outline": "分析單軸與雙軸晶體中的雙折射，以及外加磁場造成的磁光效應。張量的對稱性決定晶體中可能的光學行為。兼論磁化電漿。",
+      "points": [
+        "能流與波向量方向可不同"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "空間色散",
+      "originalTitle": "Spatial dispersion",
+      "outline": "讓介電函數依賴波向量，說明天然旋光性以及吸收線附近的新波。以晶體對稱性判斷哪些修正項可以存在。也討論各向異性的來源。",
+      "points": [
+        "非局域響應帶來新效應"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "非線性光學",
+      "originalTitle": "Non-linear optics",
+      "outline": "討論非線性極化、倍頻與混頻、自聚焦與強光傳播中的不穩定。也討論自作用造成的脈衝形狀變化。二次諧波是代表例子。",
+      "points": [
+        "相位匹配決定轉換效率"
+      ]
+    },
+    {
+      "no": "第 14 章",
+      "title": "快速粒子穿越物質",
+      "originalTitle": "The passage of fast particles through matter",
+      "outline": "計算帶電粒子的游離能量損失、Cherenkov 輻射與穿越輻射。並比較不同速度範圍下能量損失的行為。",
+      "points": [
+        "介質極化影響高速粒子的能損"
+      ]
+    },
+    {
+      "no": "第 15 章",
+      "title": "電磁波的散射",
+      "originalTitle": "Scattering of electromagnetic waves",
+      "outline": "用介電常數的漲落描述散射，討論 Rayleigh 散射、臨界點附近的行為與譜線結構。漲落理論把散射強度和熱力學量連起來。",
+      "points": [
+        "散射強度反映介質漲落"
+      ]
+    },
+    {
+      "no": "第 16 章",
+      "title": "晶體的 X 射線繞射",
+      "originalTitle": "Diffraction of X-rays in crystals",
+      "outline": "推導晶體繞射的一般理論，從弱散射近似談到強繞射條件下的動力學理論。完美晶體中多次散射不可忽略，需另行處理。",
+      "points": [
+        "週期性決定繞射方向"
+      ]
+    }
+  ],
+  "forWhom": "適合修過電動力學、熱力學與統計物理的研究生，做凝聚態、光學或電漿的人尤其受用。晶體對稱性的群論基礎有幫助。",
+  "howToRead": "按研究需要挑章讀：介電與色散看第 2、9 章，磁性看第 4、5 章。每步自己補推導。接在 Jackson 或 Zangwill 之後，熱力學與相變可先讀同教程卷五。",
+  "critique": "使用高斯單位制。超導、磁性與非線性光學只到成書時的宏觀理論，拓撲物態、超材料與現代雷射光學需另讀專書。敘述濃縮，不適合作第一本電動力學。",
+  "related": [
+    "jackson-electrodynamics",
+    "zangwill-electrodynamics",
+    "landau-classical-fields",
+    "landau-statistical-physics",
+    "landau-fluid-mechanics"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://shop.elsevier.com/books/electrodynamics-of-continuous-media/landau/978-0-08-030275-1"
+  }
+}

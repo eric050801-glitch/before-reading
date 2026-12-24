@@ -1,0 +1,68 @@
+{
+ "id": "halliday-fundamentals-of-physics",
+ "title": "物理",
+ "altTitles": ["普通物理學"],
+ "originalTitle": "Fundamentals of Physics",
+ "author": "大衛．哈立德、羅伯特．瑞斯尼克、傑爾．沃克",
+ "authorOriginal": "David Halliday, Robert Resnick, Jearl Walker",
+ "year": 1970,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "physics",
+ "classNo": "330",
+ "tags": ["普通物理", "教科書", "力學", "電磁學", "熱學", "解題訓練"],
+ "difficulty": 2,
+ "oneLiner": "理工科大一普通物理的代表教材，重觀念、範例與大量習題",
+ "guide": [
+  "這是理工科大一普通物理常用的教科書之一，要回答的是：面對一個具體的物理情境，怎麼判斷適用哪條原理、列出方程式並檢查答案。",
+  "內容依傳統順序排列：力學、流體與波、熱學、電磁學、光學、相對論與近代物理。每章把概念分成小單元，配核心觀念提示、隨堂檢查點、逐步解說的範例和章末習題，例子常取自運動、工程與日常現象。",
+  "讀法上要把它當練習本。看懂範例和自己解得出來差很多，建議先遮住解答，寫下已知、未知和打算用的守恆律或定律，做完再檢查單位與極端情況。跟不上時先回頭確認向量和微積分。遇到錯題時，回頭找出是哪個前提判斷錯了。"
+ ],
+ "philosophy": [
+  "教學取徑是觀念先行、由解題鞏固。多數章節從可想像的現象出發，再引入定義與公式，並反覆要求讀者辨認系統、畫受力圖或場的圖像。",
+  "取捨在於廣度和親切感：它涵蓋整個大一課程並一路介紹到近代物理，數學只用到基本微積分，換來的是理論結構的深度有限，各主題之間更深的聯繫要到中高年級課程才看得清楚。"
+ ],
+ "keyPoints": [
+  {"title": "受力分析是基本功", "text": "選定系統、畫出所有外力、寫分量方程式，是力學題的固定起手式。"},
+  {"title": "守恆律省力", "text": "能量、動量與角動量守恆讓人不必追蹤過程細節就能連結初末狀態，但要先確認成立條件。"},
+  {"title": "波動語言通用", "text": "振盪與波的振幅、頻率、相位等概念，在聲、光、交流電與量子物理中重複出現。"},
+  {"title": "用對稱解場", "text": "高斯定律與安培定律在對稱情況下能大幅簡化電場、磁場的計算。"},
+  {"title": "熱學兩個視角", "text": "巨觀的熱力學定律與微觀的分子運動論互相印證。"},
+  {"title": "古典有適用範圍", "text": "高速要用相對論，原子尺度要用量子物理，後段章節說明界線在哪裡。"}
+ ],
+ "concepts": [
+  {"term": "牛頓第二定律", "text": "物體所受淨力等於質量乘加速度，在質量固定且慣性參考系中使用。"},
+  {"term": "功能定理", "text": "合力對質點所作的功等於它動能的變化。"},
+  {"term": "熱力學第二定律", "text": "孤立系統的熵不會減少。"},
+  {"term": "高斯定律", "text": "通過封閉面的電通量正比於面內的淨電荷。"},
+  {"term": "法拉第定律", "text": "通過迴路的磁通量隨時間改變會產生感應電動勢，方向抵抗該變化。"},
+  {"term": "馬克士威方程組", "text": "描述電場與磁場如何由電荷、電流及彼此變化產生的四條方程式。"}
+ ],
+ "structureNote": "依延伸版（第 10 版以後）的 44 章合併整理。源流為兩位作者 1960 年的《Physics》，本書名自 1970 年起出版。不同版本與分冊的章次可能不同。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {"no": "第 1–4 章", "title": "測量與運動學", "originalTitle": "Measurement; Motion; Vectors", "part": "力學", "outline": "單位與換算、直線運動的位置、速度和加速度、向量運算，再擴展到二維與三維，包括拋體、等速圓周運動與相對運動。", "points": ["向量分量是後續工具", "拋體可拆成兩個獨立方向"]},
+  {"no": "第 5–6 章", "title": "力與運動", "originalTitle": "Force and Motion", "part": "力學", "outline": "牛頓三大定律與受力圖，接著處理摩擦力、流體阻力與圓周運動所需的向心力。重點是先辨認每一個力，再分方向列式求解。", "points": ["向心力是合力的角色"]},
+  {"no": "第 7–8 章", "title": "功與能量", "originalTitle": "Kinetic Energy and Work; Potential Energy", "part": "力學", "outline": "定義動能、功與功率，引入保守力和位能，用能量守恆分析彈簧、重力系統與有摩擦的情況。並比較用能量與用受力兩種解法的差別。", "points": ["位能屬於整個系統"]},
+  {"no": "第 9–11 章", "title": "動量與轉動", "originalTitle": "Linear Momentum; Rotation; Angular Momentum", "part": "力學", "outline": "質心、衝量、碰撞與動量守恆；剛體轉動的轉動慣量和力矩；滾動與角動量守恆。碰撞問題依動能是否保留分成彈性與非彈性。", "points": ["平移與轉動公式彼此對應"]},
+  {"no": "第 12–14 章", "title": "平衡、重力與流體", "originalTitle": "Equilibrium and Elasticity; Gravitation; Fluids", "part": "力學", "outline": "靜力平衡條件與材料彈性，萬有引力、位能與行星運動，流體的壓力、浮力和白努利方程式。章末的物理量多以積分或比例關係表達。", "points": ["白努利式有理想流體前提"]},
+  {"no": "第 15–17 章", "title": "振盪與波", "originalTitle": "Oscillations; Waves", "part": "振盪與波", "outline": "簡諧運動、阻尼與共振，繩波的傳播、疊加與駐波，聲波的強度、拍與都卜勒效應。也說明相位、頻率與能量之間的關係。", "points": ["簡諧運動是許多系統的近似"]},
+  {"no": "第 18–20 章", "title": "熱學", "originalTitle": "Temperature, Heat; Kinetic Theory; Entropy", "part": "熱力學", "outline": "溫度、熱與第一定律，理想氣體的分子運動論，熵、第二定律、熱機與冷機效率。並用微觀狀態的數目解釋熵的意義。", "points": ["熱和功取決於過程"]},
+  {"no": "第 21–24 章", "title": "靜電學", "originalTitle": "Coulomb's Law; Electric Fields; Gauss' Law; Electric Potential", "part": "電磁學", "outline": "電荷與庫侖定律、電場與電偶極、用高斯定律處理對稱分布，再以電位描述能量。由單一點電荷逐步推到連續的電荷分布。", "points": ["電場是電位的空間變化"]},
+  {"no": "第 25–27 章", "title": "電容、電流與電路", "originalTitle": "Capacitance; Current and Resistance; Circuits", "part": "電磁學", "outline": "電容器與介電質、電流密度與電阻、電動勢、迴路與節點規則，以及 RC 電路的暫態。重點是判斷元件的串聯與並聯關係。", "points": ["兩條克希荷夫規則解電路"]},
+  {"no": "第 28–30 章", "title": "磁場與感應", "originalTitle": "Magnetic Fields; Induction and Inductance", "part": "電磁學", "outline": "磁力作用於運動電荷與電流，電流產生磁場的必歐－沙伐與安培定律，電磁感應、自感和磁場能量。也比較電場與磁場在作用方式上的不同。", "points": ["磁力不對電荷作功"]},
+  {"no": "第 31–32 章", "title": "交流電與馬克士威方程組", "originalTitle": "Electromagnetic Oscillations; Maxwell's Equations", "part": "電磁學", "outline": "LC 與 RLC 振盪、交流電路與變壓器；位移電流、四條方程式的彙整和物質的磁性。同時指出光是電磁波的理論依據。", "points": ["變化的電場也產生磁場"]},
+  {"no": "第 33–36 章", "title": "電磁波與光學", "originalTitle": "Electromagnetic Waves; Images; Interference; Diffraction", "part": "光學", "outline": "電磁波的能量與偏振、反射折射、面鏡與透鏡成像，雙狹縫干涉、薄膜、單狹縫繞射與光柵。重點在判斷何時可用光線近似、何時必須考慮波動。", "points": ["解析能力受繞射限制"]},
+  {"no": "第 37–40 章", "title": "相對論與原子物理", "originalTitle": "Relativity; Photons and Matter Waves; Atoms", "part": "近代物理", "outline": "時間膨脹、長度收縮與相對論能量動量，光子與物質波、薛丁格方程式的束縛態，以及原子結構。說明古典物理在哪些地方失效。", "points": ["束縛造成能階量子化"]},
+  {"no": "第 41–44 章", "title": "固體、核子與宇宙", "originalTitle": "Conduction of Electricity in Solids; Nuclear Physics; Quarks, Leptons, and the Big Bang", "part": "近代物理", "outline": "能帶與半導體、原子核與放射衰變、核分裂和融合，最後介紹基本粒子分類與大霹靂。屬於全書的延伸導覽部分。", "points": ["導電性差異來自能帶結構"]}
+ ],
+ "forWhom": "理工、醫農相關科系的大一學生。需要高中物理與基本代數、三角，微積分可同步修。",
+ "howToRead": "跟著課程進度讀，每章先看核心觀念與檢查點，再做範例和奇數題。想看更有洞見的敘述可搭配《費曼物理學講義》。購買或借閱前確認授課指定的版次與是否含近代物理。",
+ "critique": "常見意見是篇幅大、版面元素多，初學者容易只找公式套題而抓不到整體脈絡。近代物理章節濃縮，只能當導覽。版本改動頻繁，習題編號常變，增加學生成本。國際改編版可能換單位或題目，和原版不完全相同。",
+ "related": ["giancoli-physics", "feynman-lectures", "theoretical-minimum-classical", "how-to-solve-it"],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {"status": "partial", "source": "https://www.wileyplus.com:443/physics/halliday-fundamentals-of-physics-12e-eprof21332/"}
+}

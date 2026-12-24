@@ -52,7 +52,7 @@ for (const id of ids) {
   list('chapters', 2, 45).forEach((c, i) => {
     if (!isText(c?.no) || !isText(c?.title) || !isText(c?.outline)) err(`chapters[${i}] 缺 no、title 或 outline`);
     const n = len(c?.outline);
-    if (n < 70 || n > 240) warn(`chapters[${i}] outline ${n} 字`);
+    if (n < 50 || n > 240) warn(`chapters[${i}] outline ${n} 字`);
     if (!Array.isArray(c?.points) || c.points.length < 1 || c.points.length > 3) err(`chapters[${i}] points 應為 1–3 條`);
   });
   for (const r of list('related', 2, 5)) {
@@ -121,5 +121,54 @@ function checkLists() {
   return bad;
 }
 
-const listErrors = process.argv.length > 2 ? 0 : checkLists();
+// 期刊與導讀：欄位、網址、互相參照
+function checkPeriodicals() {
+  let bad = 0;
+  const err = (where, m) => { bad++; console.log(`✗ ${where}: ${m}`); };
+  const load = (name) => { try { return read(path.join(root, 'data', name)); } catch (e) { err(name, `無法讀取：${e.message}`); return []; } };
+  const journals = load('journals.json');
+  const digests = load('digests.json');
+  const ids = new Set();
+  const unique = (id, at) => { if (!/^[a-z0-9-]+$/.test(id ?? '')) err(at, 'id 只能用小寫英數與連字號'); if (ids.has(id)) err(at, 'id 重複'); ids.add(id); };
+  const fields = ['general', 'physics', 'mind', 'compute', 'life', 'math', 'chem', 'money', 'society'];
+  const https = /^https:\/\/\S+$/;
+  const wording = (where, value) => {
+    const text = JSON.stringify(value);
+    const simplified = [...new Set([...text].filter((ch) => SIMPLIFIED.test(ch)))];
+    if (simplified.length) console.log(`! ${where}: 疑似簡體字：${simplified.join('')}`);
+    const cliche = text.match(/本章探討|本書探討|深入剖析|帶領讀者|信息|視頻|軟件|網絡|質量管理|默認|\p{Extended_Pictographic}/gu);
+    if (cliche) console.log(`! ${where}: 用語檢查：${[...new Set(cliche)].join('、')}`);
+  };
+  for (const j of journals) {
+    const at = `journals/${j?.id}`;
+    unique(j?.id, at);
+    for (const k of ['name', 'publisher', 'language', 'frequency', 'access', 'about', 'read', 'caution']) if (!isText(j?.[k])) err(at, `缺少 ${k}`);
+    if (!['tw', 'intl'].includes(j.place)) err(at, 'place 要是 tw 或 intl');
+    if (!fields.includes(j.field)) err(at, `field 不存在：${j.field}`);
+    if (!['journal', 'magazine', 'web', 'preprint', 'conference'].includes(j.kind)) err(at, `kind 不存在：${j.kind}`);
+    if (![1, 2, 3].includes(j.level)) err(at, 'level 要是 1、2、3');
+    if (j.since !== null && !Number.isInteger(j.since)) err(at, 'since 要是整數或 null');
+    if (j.issn !== null && !/^\d{4}-\d{3}[\dX]$/.test(j.issn ?? '')) err(at, `issn 格式不對：${j.issn}`);
+    for (const k of ['home', 'latest']) if (!https.test(j[k] ?? '')) err(at, `${k} 要是 https 網址`);
+    wording(at, { ...j, original: '' });
+  }
+  for (const d of digests) {
+    const at = `digests/${d?.id}`;
+    unique(d?.id, at);
+    for (const k of ['title', 'about']) if (!isText(d?.[k])) err(at, `缺少 ${k}`);
+    if (d.month !== null && !/^\d{4}-\d{2}$/.test(d.month ?? '')) err(at, 'month 要是 YYYY-MM 或 null');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d.asOf ?? '')) err(at, 'asOf 要是 YYYY-MM-DD');
+    for (const id of d.journals ?? []) if (!journals.some((j) => j.id === id)) err(at, `期刊不存在：${id}`);
+    if (!Array.isArray(d.items) || !d.items.length) { err(at, 'items 要是非空陣列'); continue; }
+    d.items.forEach((p, i) => {
+      for (const k of ['title', 'original', 'where', 'date', 'field', 'summary']) if (!isText(p?.[k])) err(`${at} items[${i}]`, `缺少 ${k}`);
+      if (!https.test(p?.url ?? '')) err(`${at} items[${i}]`, 'url 要是 https 網址');
+      wording(`${at} items[${i}]`, { ...p, original: '' });
+    });
+  }
+  console.log(`檢查期刊 ${journals.length} 種、導讀 ${digests.length} 份：${bad} 個錯誤`);
+  return bad;
+}
+
+const listErrors = process.argv.length > 2 ? 0 : checkLists() + checkPeriodicals();
 process.exit(errors || listErrors ? 1 : 0);

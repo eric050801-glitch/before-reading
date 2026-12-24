@@ -1,0 +1,219 @@
+{
+ "id": "ashcroft-mermin",
+ "title": "固態物理學",
+ "originalTitle": "Solid State Physics",
+ "author": "尼爾．艾許克羅夫特、大衛．梅爾敏",
+ "authorOriginal": "Neil W. Ashcroft、N. David Mermin",
+ "year": 1976,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "condensed",
+ "classNo": "330",
+ "tags": [
+  "固態物理",
+  "能帶理論",
+  "聲子",
+  "半古典輸運",
+  "研究所教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "從自由電子模型的成敗出發，系統建立固體理論的經典教科書",
+ "guide": [
+  "固體裡有數量龐大的電子與離子，為什麼有些導電、有些絕緣，比熱、熱導與磁性又從何而來？這本書的做法是先拿最簡單的模型去解釋實驗，看它在哪裡失敗，再一層一層補上缺少的物理。",
+  "開頭用 Drude 與 Sommerfeld 模型算出金屬的輸運與熱學性質，接著列出它們解釋不了的事實，由此引入晶格、倒晶格與週期位勢中的布洛赫電子。之後依序處理半古典動力學與費米面量測、聲子、半導體、缺陷、磁性與超導。",
+  "讀的時候可以一直追問兩件事：眼前這個結果用了哪些近似（靜止離子、獨立電子、弛豫時間），以及哪一章會回頭拿掉它。抓住這條線，三十多章的內容就串得起來。"
+ ],
+ "philosophy": [
+  "作者相信固體理論應該從可量測的現象講起，每個近似都要交代適用範圍與代價。獨立電子近似先用到底，再說明它為何常常有效、何時必須放棄。",
+  "教學上重視解析推導與物理圖像，較少依賴大型數值計算。章末習題常延伸正文的結論，是理解內容的一部分。書中使用高斯制，對照現代文獻時要自行換算。"
+ ],
+ "keyPoints": [
+  {
+   "title": "從失敗中學",
+   "text": "自由電子模型能給出不少正確量級，卻無法說明霍爾係數的正號或絕緣體的存在。這些缺口決定了後續章節的順序。"
+  },
+  {
+   "title": "週期性是核心",
+   "text": "布洛赫定理讓單電子態以能帶指標與晶體動量標記，能帶間隙與費米面的位置決定材料是金屬還是絕緣體。"
+  },
+  {
+   "title": "半古典模型",
+   "text": "把能帶結構當成輸入，用波包運動方程描述外場下的電子，可解釋電洞、迴旋運動與磁阻，代價是忽略帶間穿隧。"
+  },
+  {
+   "title": "費米面可量測",
+   "text": "德哈斯—范阿爾芬效應的振盪週期正比於費米面極值截面積的倒數，讓抽象的動量空間幾何能由實驗重建。"
+  },
+  {
+   "title": "晶格要會振動",
+   "text": "靜態晶格解釋不了絕緣體比熱、熱膨脹與熱傳導。簡諧近似給出聲子，非簡諧項才帶來熱膨脹與有限熱導。"
+  },
+  {
+   "title": "交互作用與有序",
+   "text": "磁有序來自庫侖作用與包立原理造成的交換效應，磁偶極作用太弱，撐不起常見的居里溫度。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "布洛赫定理",
+   "text": "週期位勢中的能量本徵態可寫成平面波乘上與晶格同週期的函數。"
+  },
+  {
+   "term": "倒晶格",
+   "text": "滿足 exp(iK·R)=1（R 為任意晶格向量）的所有波向量 K 構成的晶格，用來描述繞射與布里淵區。"
+  },
+  {
+   "term": "弛豫時間近似",
+   "text": "假設電子在單位時間內以 1/τ 的機率碰撞，碰撞後分布回到局域平衡，藉此簡化波茲曼輸運問題。"
+  },
+  {
+   "term": "費米液體",
+   "text": "交互作用電子系統的低能激發可與自由電子一一對應為準粒子，只是有效參數被重整化。"
+  }
+ ],
+ "structureNote": "依 1976 年初版，共 34 章加附錄：自由電子模型、晶體結構、能帶理論、半古典輸運、超越近似、聲子、介電與半導體、缺陷、磁性、超導。超過 25 章，以下依主題合併。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {
+   "no": "第 1–3 章",
+   "title": "自由電子模型及其失敗",
+   "originalTitle": "Drude Theory, Sommerfeld Theory, and Failures of the Free Electron Model",
+   "outline": "用古典的 Drude 模型計算直流與交流電導、霍爾效應與熱導，再以費米—狄拉克統計修正為 Sommerfeld 理論，最後盤點兩者仍解釋不了的實驗事實。",
+   "points": [
+    "電子比熱隨溫度線性變化",
+    "維德曼—夫蘭茲定律的解釋",
+    "失敗清單指向晶格位勢"
+   ]
+  },
+  {
+   "no": "第 4–7 章",
+   "title": "晶格、倒晶格與繞射",
+   "originalTitle": "Crystal Lattices to Classification of Bravais Lattices",
+   "outline": "定義布拉菲晶格、原胞與基底，建立倒晶格與米勒指數，說明 X 射線繞射的布拉格與勞厄條件，並依對稱性分類晶格與晶體結構。",
+   "points": [
+    "勞厄條件與布里淵區邊界",
+    "幾何結構因子造成消光"
+   ]
+  },
+  {
+   "no": "第 8–11 章",
+   "title": "週期位勢中的電子能帶",
+   "originalTitle": "Electron Levels in a Periodic Potential to Other Methods for Calculating Band Structure",
+   "outline": "由布洛赫定理出發，分別從近自由電子與緊束縛兩個極限理解能隙和能帶，再介紹胞腔法、擴增平面波、正交化平面波與贋位勢等計算方法。",
+   "points": [
+    "弱位勢在布拉格面開出能隙",
+    "原子軌域重疊決定帶寬"
+   ]
+  },
+  {
+   "no": "第 12–15 章",
+   "title": "半古典動力學與費米面",
+   "originalTitle": "The Semiclassical Model to Band Structure of Selected Metals",
+   "outline": "建立外加電磁場下布洛赫波包的運動方程，推導金屬的傳導理論，介紹以量子振盪等方法量測費米面，並逐類檢視實際金屬的能帶結構。",
+   "points": [
+    "填滿的能帶不導電",
+    "電洞是近滿帶的自然描述",
+    "簡單金屬到過渡金屬的比較"
+   ]
+  },
+  {
+   "no": "第 16–17 章",
+   "title": "超越弛豫時間與獨立電子",
+   "originalTitle": "Beyond the Relaxation-Time and Independent Electron Approximations",
+   "outline": "以波茲曼方程處理一般的散射機制，再引入 Hartree 與 Hartree-Fock 近似、屏蔽效應，以及朗道費米液體理論的基本想法。",
+   "points": [
+    "Thomas-Fermi 與 Lindhard 屏蔽",
+    "準粒子壽命在費米面附近很長"
+   ]
+  },
+  {
+   "no": "第 18–20 章",
+   "title": "表面、固體分類與內聚能",
+   "originalTitle": "Surface Effects, Classification of Solids, and Cohesive Energy",
+   "outline": "討論功函數與表面對電子的影響，依鍵結型態把固體分為共價、分子、離子與金屬晶體，並估算各類晶體的內聚能。",
+   "points": [
+    "馬德隆能與離子晶體",
+    "凡得瓦力維繫惰性氣體固體"
+   ]
+  },
+  {
+   "no": "第 21–24 章",
+   "title": "晶格振動與聲子",
+   "originalTitle": "Failures of the Static Lattice Model to Measuring Phonon Dispersion Relations",
+   "outline": "指出靜止離子假設的缺陷，先以古典簡諧晶體得到正常模，再量子化為聲子，並說明如何用中子與電磁波的非彈性散射量出色散關係。",
+   "points": [
+    "聲學支與光學支",
+    "德拜與愛因斯坦比熱模型"
+   ]
+  },
+  {
+   "no": "第 25–27 章",
+   "title": "非簡諧、金屬聲子與介電",
+   "originalTitle": "Anharmonic Effects, Phonons in Metals, and Dielectric Properties of Insulators",
+   "outline": "以非簡諧項解釋熱膨脹與晶格熱導，討論傳導電子如何屏蔽離子振動並造成電子—聲子效應，再處理絕緣體的極化、介電函數與鐵電性。",
+   "points": [
+    "倒逆過程限制熱導",
+    "局域場與 Clausius-Mossotti 關係"
+   ]
+  },
+  {
+   "no": "第 28–29 章",
+   "title": "半導體",
+   "originalTitle": "Homogeneous and Inhomogeneous Semiconductors",
+   "outline": "從均勻半導體的能帶、載子濃度與雜質能階講起，再分析 p-n 接面的空乏層、內建電位與整流特性。重點在雜質摻雜如何控制載子種類與數目。",
+   "points": [
+    "質量作用定律",
+    "漂移與擴散的平衡"
+   ]
+  },
+  {
+   "no": "第 30 章",
+   "title": "晶體缺陷",
+   "originalTitle": "Defects in Crystals",
+   "outline": "介紹空缺與間隙原子的熱平衡濃度、色心，以及差排如何讓晶體在遠低於理想強度的應力下產生塑性變形。離子晶體中的缺陷還會影響導電與光吸收。",
+   "points": [
+    "點缺陷源於熵的貢獻",
+    "差排決定機械強度"
+   ]
+  },
+  {
+   "no": "第 31–33 章",
+   "title": "磁性",
+   "originalTitle": "Diamagnetism and Paramagnetism to Magnetic Ordering",
+   "outline": "先處理絕緣體與傳導電子的抗磁和順磁，再說明交換作用與自旋哈密頓量的來源，最後分析鐵磁與反鐵磁有序、平均場理論及自旋波。",
+   "points": [
+    "洪德定則與居里定律",
+    "海森堡模型",
+    "磁振子與低溫磁化強度"
+   ]
+  },
+  {
+   "no": "第 34 章",
+   "title": "超導",
+   "originalTitle": "Superconductivity",
+   "outline": "整理超導的主要現象，介紹 London 方程、BCS 理論的結果、Ginzburg-Landau 理論以及磁通量子化與 Josephson 效應，屬入門層次的概覽。",
+   "points": [
+    "麥斯納效應",
+    "能隙與同位素效應"
+   ]
+  }
+ ],
+ "forWhom": "物理、材料、電子相關的高年級大學生與研究生。需要學過量子力學、統計力學與電磁學。",
+ "howToRead": "第 1 到 10、12、13、22、23 章是主幹。第 11、15 章的計算方法與個別金屬能帶可先略讀。可搭配較精簡的 Kittel 或 Simon 建立全貌，再回來讀推導。",
+ "critique": "成書於 1976 年，沒有量子霍爾效應、高溫超導、石墨烯、拓樸能帶、介觀輸運等後來的發展，能帶計算部分也早於密度泛函方法成為主流。晶體動量的幾何相位（Berry 曲率）造成的反常速度不在其半古典方程中。高斯制單位與偏長的篇幅也常被初學者抱怨。",
+ "related": [
+  "simon-solid-state-basics",
+  "kittel-solid-state-physics",
+  "marder-condensed-matter",
+  "girvin-yang-condensed-matter",
+  "tinkham-superconductivity"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "partial",
+  "source": "https://biblio.co.uk/solid-state-physics-by-neil-w-ashcroft-n-david/work/235672"
+ }
+}

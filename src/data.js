@@ -27,6 +27,10 @@ export async function loadCatalog() {
 
 export const category = (id) => catalog.categories.find((c) => c.id === id) ?? { id: '', name: '未分類' };
 
+// 四十多類全列出來太長，分成八組。選組名等於選組內全部；順序就是畫面順序
+export const GROUPS = { mind: '心理與腦', compute: '電腦與 AI', phys: '物理', stem: '數理與科學', humanities: '人文與社會', money: '經濟與商業', fiction: '小說', life: '生活' };
+export const inCategory = (b, id) => !id || b.category === id || (id in GROUPS && category(b.category).group === id);
+
 export async function loadBook(id) {
   return inline().books?.[id] ?? getJson(`data/books/${encodeURIComponent(id)}.json`);
 }
@@ -50,6 +54,16 @@ export async function loadLists() {
   } catch { return null; }
 }
 
+// 期刊和導讀只有期刊頁用得到，載不到回 null
+async function loadArray(name, path, ok) {
+  try {
+    const rows = inline()[name] ?? await getJson(path);
+    return Array.isArray(rows) ? rows.filter((r) => r && LIST_ID.test(r.id ?? '') && ok(r)) : null;
+  } catch { return null; }
+}
+export const loadJournals = () => loadArray('journals', 'data/journals.json', (j) => typeof j.name === 'string');
+export const loadDigests = () => loadArray('digests', 'data/digests.json', (d) => typeof d.title === 'string' && Array.isArray(d.items));
+
 export function normalize(s) {
   return String(s ?? '').normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/[\s\p{P}\p{S}]/gu, '');
 }
@@ -59,7 +73,7 @@ export function searchBooks(books, q, { lang = '', difficulty = '', cat = '' } =
   return books.filter((b) => {
     if (lang && b.language !== lang) return false;
     if (difficulty && String(b.difficulty) !== difficulty) return false;
-    if (cat && b.category !== cat) return false;
+    if (!inCategory(b, cat)) return false;
     if (!needle) return true;
     // 欄位之間用換行隔開，避免跨欄位誤中
     return [b.title, ...(b.altTitles ?? []), b.originalTitle, b.author, b.authorOriginal, ...(b.tags ?? []), b.oneLiner]

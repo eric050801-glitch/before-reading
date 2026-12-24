@@ -1,0 +1,290 @@
+{
+  "id": "berk-development",
+  "title": "發展心理學",
+  "originalTitle": "Development Through the Lifespan",
+  "author": "蘿拉．柏克",
+  "authorOriginal": "Laura E. Berk",
+  "year": 1998,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "psychsci",
+  "classNo": "170",
+  "tags": [
+    "發展心理學",
+    "教科書",
+    "生命全程",
+    "依附"
+  ],
+  "difficulty": 2,
+  "oneLiner": "從受孕到臨終，逐階段說明身體、認知與社會情緒的發展。",
+  "guide": [
+    "人的能力和性情怎麼隨年齡改變，哪些變化普遍、哪些隨環境而異？本書按照年齡順序回答，從遺傳與產前開始，一路寫到老年與死亡。",
+    "開頭兩章先鋪理論和遺傳環境的基礎，之後每個人生階段大多分成兩章：一章談身體與認知，一章談情緒與社會關係。這個安排讓讀者可以橫向比較同一面向在不同年紀的樣子，例如依附、道德推理或記憶。",
+    "書中大量連結教養、教育、衛生政策等實務問題。讀的時候值得追問：這個結論來自橫斷研究還是長期追蹤？樣本是哪個社會？家長行為和孩子表現之間的相關，有沒有排除遺傳的影響？",
+    "篇幅很大，適合當課本與查閱用書。先弄清楚自己關心的問題屬於哪個年齡、哪個面向，再翻到對應章節，會比從頭讀到尾有效率。想看爭議時，留意同一主題在不同理論下得到的不同解釋。"
+  ],
+  "philosophy": [
+    "柏克採生命全程觀點：發展持續一生、涉及多個面向、具有可塑性，並受歷史與文化脈絡影響。",
+    "教學上讓理論並陳，皮亞傑、維高斯基、資訊處理、生態系統與依附理論各負責解釋一部分。作者重視研究如何轉成政策與照護作法，因此應用內容很多，純理論爭辯相對精簡。"
+  ],
+  "keyPoints": [
+    {
+      "title": "發展持續一生",
+      "text": "成年與老年仍有成長和重組，不只是童年定型後的維持與衰退。"
+    },
+    {
+      "title": "遺傳與環境互動",
+      "text": "基因傾向會影響個人遇到什麼環境，環境也影響傾向表現的程度。"
+    },
+    {
+      "title": "敏感期與可塑性",
+      "text": "早年經驗很重要，之後的改善仍有可能；越早且越持續的支持通常越有效。"
+    },
+    {
+      "title": "情緒安全是基礎",
+      "text": "穩定、有回應的照顧關係與探索行為、情緒調節的發展有關。"
+    },
+    {
+      "title": "脈絡層層相扣",
+      "text": "家庭、學校、社區、經濟政策與文化價值共同影響個人，單看親子互動不夠。"
+    },
+    {
+      "title": "老化差異很大",
+      "text": "同齡長者的健康與認知差距可以很大，生活型態、疾病和社會參與都有關係。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "近側發展區",
+      "text": "兒童獨力做不到、在較熟練者協助下做得到的範圍，出自維高斯基。"
+    },
+    {
+      "term": "依附",
+      "text": "嬰兒與主要照顧者之間持久的情感連結，影響壓力下的尋求安慰方式。"
+    },
+    {
+      "term": "生態系統理論",
+      "text": "布朗芬布倫納把環境看成由近到遠的巢狀層次，彼此影響。"
+    },
+    {
+      "term": "心智理論",
+      "text": "理解他人有自己的信念、慾望和觀點，且可能與事實或自己不同。"
+    },
+    {
+      "term": "橫斷與縱貫設計",
+      "text": "前者同時比較不同年齡的人，後者長期追蹤同一群人；兩者的混淆因素不同。"
+    }
+  ],
+  "structureNote": "依常見的 19 章架構（導論、遺傳與產前，之後依年齡分期，末章為死亡與哀傷）。各版小節與章名略有出入。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "歷史、理論與研究策略",
+      "originalTitle": "History, Theory, and Research Strategies",
+      "outline": "發展研究的基本爭議、生命全程觀點、主要理論流派，以及研究方法、年齡研究設計和倫理。這些是全書比較各年齡研究時的依據。",
+      "points": [
+        "連續或階段、天性或教養",
+        "橫斷、縱貫與序列設計"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "遺傳與環境基礎",
+      "originalTitle": "Genetic and Environmental Foundations",
+      "outline": "基因與染色體的運作、遺傳疾病與產前諮詢，家庭、社經地位、鄰里與文化等環境脈絡，以及兩者如何交互。也介紹行為遺傳學如何估計遺傳的影響。",
+      "points": [
+        "基因與環境相關",
+        "表觀遺傳"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "產前發展、出生與新生兒",
+      "originalTitle": "Prenatal Development, Birth, and the Newborn Baby",
+      "outline": "產前各期的發育、致畸胎物與母體健康、分娩方式與併發症，以及新生兒的反射、狀態與感覺能力。並說明早期照護能怎樣降低出生併發症的影響。",
+      "points": [
+        "致畸胎物的敏感期",
+        "早產與低出生體重"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "嬰幼兒的身體發展",
+      "originalTitle": "Physical Development in Infancy and Toddlerhood",
+      "outline": "身體與腦的快速成長、營養、動作技能的發展，以及嬰兒的學習能力與知覺。重點是經驗如何影響腦的發育。也談餵食方式。",
+      "points": [
+        "腦可塑性",
+        "知覺與動作相互促進"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "嬰幼兒的認知發展",
+      "originalTitle": "Cognitive Development in Infancy and Toddlerhood",
+      "outline": "皮亞傑的感覺動作期與後續研究對它的修正，注意和記憶的進步，社會互動對學習的作用，以及早期語言。也討論嬰兒期的智力測驗能預測什麼。",
+      "points": [
+        "物體恆存",
+        "咿呀學語到詞彙"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "嬰幼兒的情緒與社會發展",
+      "originalTitle": "Emotional and Social Development in Infancy and Toddlerhood",
+      "outline": "艾瑞克森的早期階段、基本情緒與情緒調節、氣質、依附的類型與影響因素，以及自我意識的出現。並說明照顧品質與日後適應的關聯。",
+      "points": [
+        "氣質與教養適配",
+        "陌生情境程序"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "學齡前的身體與認知發展",
+      "originalTitle": "Physical and Cognitive Development in Early Childhood",
+      "outline": "身體與腦的持續成長、健康與動作技能，前運思期思考、維高斯基觀點、心智理論、早期讀寫與算術，以及幼兒教育。",
+      "points": [
+        "假扮遊戲與自我語言",
+        "心智理論"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "學齡前的情緒與社會發展",
+      "originalTitle": "Emotional and Social Development in Early Childhood",
+      "outline": "自我概念與自尊、情緒理解、同儕關係、道德發展與攻擊行為、性別角色形成，以及教養方式。也討論兒童看電視與使用媒體的影響。",
+      "points": [
+        "民主權威型教養",
+        "體罰的壞處"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "學齡兒童的身體與認知發展",
+      "originalTitle": "Physical and Cognitive Development in Middle Childhood",
+      "outline": "生長與健康問題、具體運思、記憶與執行功能、智力測驗與個別差異、語言、讀寫算術與學校教育。並討論資優與學習困難兒童的需要。",
+      "points": [
+        "執行功能",
+        "智力測驗的公平性"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "學齡兒童的情緒與社會發展",
+      "originalTitle": "Emotional and Social Development in Middle Childhood",
+      "outline": "勤奮對自卑的課題、自我理解、道德推理、同儕團體與霸凌、性別認同、家庭變動與壓力下的韌性。也處理兒童如何看待自己和他人的差異。",
+      "points": [
+        "同儕地位與霸凌",
+        "韌性的來源"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "青少年的身體與認知發展",
+      "originalTitle": "Physical and Cognitive Development in Adolescence",
+      "outline": "青春期的生理變化與心理影響、腦發育、健康與性、抽象推理與決策，以及學校適應。並說明這個時期睡眠與飲食的常見問題。",
+      "points": [
+        "早熟與晚熟的影響",
+        "形式運思"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "青少年的情緒與社會發展",
+      "originalTitle": "Emotional and Social Development in Adolescence",
+      "outline": "認同的探索與定向、道德與性別、親子關係轉變、友伴與同儕影響，以及憂鬱、自殺與偏差行為。也檢視哪些家庭與學校條件具有保護作用。",
+      "points": [
+        "認同狀態",
+        "自主與連結並存"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "成年早期的身體與認知發展",
+      "originalTitle": "Physical and Cognitive Development in Early Adulthood",
+      "outline": "體能高峰與老化起點、健康行為、大學經驗與成人思考方式的改變、專業知識養成和職業選擇。重點是成年人如何處理沒有標準答案的問題。",
+      "points": [
+        "相對性與承諾",
+        "生涯決定"
+      ]
+    },
+    {
+      "no": "第 14 章",
+      "title": "成年早期的情緒與社會發展",
+      "originalTitle": "Emotional and Social Development in Early Adulthood",
+      "outline": "親密對孤立的課題、伴侶選擇與愛、友誼與孤獨、單身、同居、婚姻、育兒，以及工作發展。並討論職涯中的性別與族群障礙。",
+      "points": [
+        "親密關係",
+        "家庭生命週期"
+      ]
+    },
+    {
+      "no": "第 15 章",
+      "title": "成年中期的身體與認知發展",
+      "originalTitle": "Physical and Cognitive Development in Middle Adulthood",
+      "outline": "視聽與生殖系統變化、更年期、慢性病與壓力，不同智力成分的消長、實務專長與成人進修。也說明運動與飲食能延緩哪些變化。",
+      "points": [
+        "流體與晶體智力",
+        "健康風險管理"
+      ]
+    },
+    {
+      "no": "第 16 章",
+      "title": "成年中期的情緒與社會發展",
+      "originalTitle": "Emotional and Social Development in Middle Adulthood",
+      "outline": "傳承對停滯、中年是否必有危機、人格的穩定與變化、照顧上下兩代、婚姻與工作滿意度。並討論友誼與手足關係的角色。",
+      "points": [
+        "中年危機並非普遍",
+        "三明治世代"
+      ]
+    },
+    {
+      "no": "第 17 章",
+      "title": "成年晚期的身體與認知發展",
+      "originalTitle": "Physical and Cognitive Development in Late Adulthood",
+      "outline": "壽命與老化理論、感官與身體改變、常見疾病與失智、記憶和處理速度的變化，以及補償策略。也談認知訓練能改善到什麼程度。",
+      "points": [
+        "初級與次級老化",
+        "選擇、最適化與補償"
+      ]
+    },
+    {
+      "no": "第 18 章",
+      "title": "成年晚期的情緒與社會發展",
+      "originalTitle": "Emotional and Social Development in Late Adulthood",
+      "outline": "統整對絕望、生命回顧、情緒幸福感、社會網路的縮減與選擇、居住安排、喪偶與退休。並討論長者虐待與照護需求。",
+      "points": [
+        "社會情緒選擇理論",
+        "成功老化"
+      ]
+    },
+    {
+      "no": "第 19 章",
+      "title": "死亡、臨終與哀傷",
+      "originalTitle": "Death, Dying, and Bereavement",
+      "outline": "死亡的生理過程、不同年齡對死亡的理解、臨終者的心理、臨終場所與安寧照護、生命末期決定，以及喪親哀傷。",
+      "points": [
+        "哀傷沒有固定階段順序",
+        "安寧緩和照護"
+      ]
+    }
+  ],
+  "forWhom": "心理、教育、護理、社工科系學生，以及想有系統了解孩子或長輩的人。內容涉及虐待、自殺與死亡。",
+  "howToRead": "讀完前兩章後，可直接跳到需要的年齡段。想追某個主題，例如記憶或依附，就沿各階段的對應章節橫向讀。",
+  "critique": "教養行為與子女表現的關聯多來自相關研究，共享的基因與孩子對父母的反向影響常難排除。新生兒能模仿大人表情的經典結果，大型縱貫研究未能重現。延宕滿足對長期成就的預測力，控制背景後大幅縮小。用腦發展早期研究推論「黃金三歲」或音樂提升智力，屬於過度延伸。皮亞傑低估嬰幼兒能力，而以注視時間推論嬰兒懂什麼的方法也有解讀爭議。哈洛的恆河猴分離實驗影響依附研究甚深，動物倫理上受到嚴厲批評。依附分類與教養理想主要建立在西方中產樣本上。",
+  "related": [
+    "myers-psychology",
+    "mindset",
+    "peak",
+    "stanovich-think-straight",
+    "being-mortal"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "partial",
+    "source": "https://www.wob.com/en-au/books/laura-e-berk/development-through-the-lifespan/9780205940844"
+  }
+}

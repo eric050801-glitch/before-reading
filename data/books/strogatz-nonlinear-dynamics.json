@@ -1,0 +1,229 @@
+{
+  "id": "strogatz-nonlinear-dynamics",
+  "title": "非線性動力學與混沌",
+  "originalTitle": "Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering",
+  "author": "史蒂芬．斯特格茲",
+  "authorOriginal": "Steven H. Strogatz",
+  "year": 1994,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "classical",
+  "classNo": "330",
+  "tags": [
+    "非線性動力學",
+    "混沌",
+    "分岔理論",
+    "碎形",
+    "應用數學"
+  ],
+  "difficulty": 3,
+  "oneLiner": "不必解出微分方程式，靠幾何圖像看懂非線性系統的長期行為。",
+  "guide": [
+    "大部分非線性微分方程式寫不出解析解，這本書回答的是：那還能知道什麼？答案是很多。固定點在哪裡、是否穩定、參數改變時行為何時突變、有沒有週期運動、會不會混沌，都可以由幾何與近似方法判斷。",
+    "全書按相空間維度推進。一維流講固定點與分岔，圓上的流引入振盪；二維部分談線性系統、相平面、極限環與各類分岔；接著用 Lorenz 方程式、單峰映射、碎形與奇異吸引子走進混沌。第三版另加一章 Kuramoto 同步模型。例子橫跨雷射、族群、化學振盪、超導接面。",
+    "讀的時候先畫圖，再計算。每遇到一個模型就問：無因次化後剩幾個參數？哪個參數跨過臨界值時圖像會改變？它和一般微分方程課本的差別在於目標不是求解公式，而是判讀行為。"
+  ],
+  "philosophy": [
+    "斯特格茲主張直覺與例子先行，嚴格定理在需要時敘述並說明用法，多數不證明。解析方法、圖像與數值實驗三者並用。",
+    "取捨在於深度與嚴謹度：中心流形、遍歷理論、哈密頓混沌只略提或不提。它適合在學過常微分方程後讀，比 Arnold 或 Guckenheimer 與 Holmes 的書平易得多，可當它們的前置。"
+  ],
+  "keyPoints": [
+    {
+      "title": "相空間思考",
+      "text": "把方程式看成向量場，問軌跡的去向，取代求出時間函數。"
+    },
+    {
+      "title": "分岔",
+      "text": "參數連續改變時，固定點或週期軌道的數目、穩定性突然改變，常有普適的標準型。"
+    },
+    {
+      "title": "維度限制行為",
+      "text": "直線上的自治系統不能振盪；平面上的自治流不會混沌；三維以上的連續流才可能。"
+    },
+    {
+      "title": "極限環",
+      "text": "孤立的閉合軌道，代表系統自我維持的振盪，是非線性才有的現象。"
+    },
+    {
+      "title": "決定性混沌",
+      "text": "有界、非週期且對初始條件敏感的長期行為，出現在完全確定的系統中。"
+    },
+    {
+      "title": "普適性",
+      "text": "不同的單峰映射經倍週期走向混沌時，參數間距的比值趨向同一個常數。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Lyapunov 指數",
+      "text": "相鄰軌跡分離的平均指數速率，正值表示對初始條件敏感。"
+    },
+    {
+      "term": "Hopf 分岔",
+      "text": "固定點失去或獲得穩定性時，一對共軛複數特徵值穿越虛軸，伴隨極限環生滅。"
+    },
+    {
+      "term": "龐加萊截面",
+      "text": "取軌跡反覆穿過某一截面的點，把連續流化成離散映射。"
+    },
+    {
+      "term": "碎形維度",
+      "text": "描述集合在不同尺度下填滿空間程度的數，可以不是整數。"
+    },
+    {
+      "term": "指標理論",
+      "text": "以向量場沿閉曲線的旋轉圈數，限制閉合軌道內部固定點的類型。"
+    }
+  ],
+  "structureNote": "依第三版（2024），第 1 章為總覽，其後分四部：一維流、二維流、混沌、集體行為，共 13 章。初版（1994）與第二版為 12 章。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "總覽",
+      "originalTitle": "Overview",
+      "outline": "回顧動力學簡史，說明非線性為何重要，並用相空間維度與是否線性把各類問題排成一張地圖。也藉此交代本書採用的幾何觀點。",
+      "points": [
+        "全書依維度由低到高推進"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "直線上的流",
+      "originalTitle": "Flows on the Line",
+      "part": "一維流",
+      "outline": "以向量場圖像分析一階方程式的固定點與穩定性，討論族群成長、存在唯一性與位能觀點。並簡要談到用電腦做數值積分的基本方法。",
+      "points": [
+        "一維系統不會振盪"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "分岔",
+      "originalTitle": "Bifurcations",
+      "part": "一維流",
+      "outline": "介紹鞍結、跨臨界與叉式分岔，以雷射閾值、旋轉環上的珠子與蟲害爆發為例。每一類分岔都配有標準型，方便在新模型中辨認。",
+      "points": [
+        "過阻尼極限需無因次化檢驗"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "圓上的流",
+      "originalTitle": "Flows on the Circle",
+      "part": "一維流",
+      "outline": "相位變數讓一維系統可以振盪，分析非均勻振子、過阻尼擺、螢火蟲同步與 Josephson 接面。重點是拓撲不同的相空間如何容許新的行為。",
+      "points": [
+        "鞍結分岔附近週期變得很長"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "線性系統",
+      "originalTitle": "Linear Systems",
+      "part": "二維流",
+      "outline": "用特徵值與特徵向量分類平面固定點，以戀愛關係的玩具模型作例子。這套分類是理解非線性固定點附近行為的基礎。",
+      "points": [
+        "跡與行列式決定類型"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "相平面",
+      "originalTitle": "Phase Plane",
+      "part": "二維流",
+      "outline": "以線性化分析非線性固定點，討論競爭物種、保守系統、可逆系統、單擺與指標理論。也用單擺示範能量面與週期軌道的關係。",
+      "points": [
+        "閉合軌道內的指標和受限制"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "極限環",
+      "originalTitle": "Limit Cycles",
+      "part": "二維流",
+      "outline": "說明如何排除或證明閉合軌道，介紹龐加萊－班迪克森定理、鬆弛振盪與弱非線性振子的攝動法。這些工具讓人在解不出方程式時仍能判斷是否有振盪。",
+      "points": [
+        "雙時間尺度法避免久期項"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "再談分岔",
+      "originalTitle": "Bifurcations Revisited",
+      "part": "二維流",
+      "outline": "推廣到二維的分岔，處理 Hopf 分岔、化學振盪、環的全域分岔、耦合振子與龐加萊映射。也以驅動擺和接面說明遲滯現象。",
+      "points": [
+        "全域分岔無法只靠局部線性化"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "Lorenz 方程式",
+      "originalTitle": "Lorenz Equations",
+      "part": "混沌",
+      "outline": "從混沌水車推導 Lorenz 系統，分析其固定點與奇異吸引子，討論混沌的定義。並以混沌訊號做通訊加密作為應用例子。",
+      "points": [
+        "體積收縮但軌跡不收斂到點"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "一維映射",
+      "originalTitle": "One-Dimensional Maps",
+      "part": "混沌",
+      "outline": "以邏輯斯諦映射研究倍週期、週期窗口、Lyapunov 指數與重整化。也比較不同映射的分岔圖有何共同結構。",
+      "points": [
+        "Feigenbaum 常數具普適性"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "碎形",
+      "originalTitle": "Fractals",
+      "part": "混沌",
+      "outline": "由可數與不可數集合談到 Cantor 集，定義相似維度、盒計數維度與關聯維度。最後以實驗資料說明如何估計碎形維度。",
+      "points": [
+        "維度定義不只一種"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "奇異吸引子",
+      "originalTitle": "Strange Attractors",
+      "part": "混沌",
+      "outline": "用拉伸與摺疊解釋吸引子的結構，介紹麵包師映射、Hénon 映射、Rössler 系統與受迫振子。也介紹由時間序列重建吸引子的方法。",
+      "points": [
+        "敏感性與有界性可以並存"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "Kuramoto 模型",
+      "originalTitle": "Kuramoto Model",
+      "part": "集體行為",
+      "outline": "分析大量耦合相位振子，以序參量說明耦合超過臨界值時如何自發同步。第三版新增，串起非線性動力學與統計物理的觀念。",
+      "points": [
+        "少數可解的高維非線性系統"
+      ]
+    }
+  ],
+  "forWhom": "適合物理、數學、工程與理論生物的大三以上學生。需要多變數微積分、線性代數與基礎常微分方程。",
+  "howToRead": "第 2–8 章要親手畫相圖並做習題；第 11 章可略讀。搭配簡單的數值積分程式效果很好。接在常微分方程與力學之後；讀完可接神經科學的動力系統、流體不穩定性或更嚴格的分岔理論。",
+  "critique": "定理多不附證明，想要嚴格基礎的讀者需另找書。偏重耗散系統，哈密頓混沌與 KAM 理論不在範圍內；資料驅動與高維系統的方法幾乎未涉及。",
+  "related": [
+    "izhikevich-dynamical-systems-neuroscience",
+    "chaos-gleick",
+    "taylor-classical-mechanics",
+    "arnold-classical-mechanics",
+    "gerstner-neuronal-dynamics"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://www.routledge.com/Nonlinear-Dynamics-and-Chaos/Strogatz/p/book/9780367026509"
+  }
+}

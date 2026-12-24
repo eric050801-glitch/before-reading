@@ -1,0 +1,229 @@
+{
+ "id": "altland-simons",
+ "title": "凝態場論",
+ "originalTitle": "Condensed Matter Field Theory",
+ "author": "亞歷山大．阿特蘭、班．賽門斯",
+ "authorOriginal": "Alexander Altland、Ben Simons",
+ "year": 2006,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "condensed",
+ "classNo": "330",
+ "tags": [
+  "量子場論",
+  "路徑積分",
+  "多體物理",
+  "重整化群",
+  "拓樸",
+  "研究所教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "以泛函積分為主要語言，教凝態多體問題的場論方法",
+ "guide": [
+  "大量交互作用粒子的低能行為，常由少數集體自由度決定。要怎樣從微觀哈密頓量出發，推出描述這些自由度的有效理論？本書用泛函場積分回答這個問題。",
+  "先由聲子鏈引入連續場論，接著建立二次量子化、路徑積分與微擾展開，再以 Hubbard-Stratonovich 變換處理電漿、超流與超導等對稱破缺。之後是重整化群與響應函數，後半部轉向拓樸項、相對論場論、規範理論與非平衡系統。",
+  "讀的時候要盯住每次近似的控制參數：鞍點展開為何成立、哪些漲落被丟掉、有效作用量的每一項由什麼對稱性允許。書中的問題附解答提示，動手做才學得到技巧。"
+ ],
+ "philosophy": [
+  "作者主張場論最好透過具體的凝態問題學會，形式工具在需要時才引入。泛函積分能把對稱性、鞍點、漲落與拓樸放在同一套語言裡。",
+  "相較於以費曼圖和格林函數為中心的傳統多體教科書，本書把有效作用量放在前面。嚴格性讓位給物理直覺與可操作的計算。"
+ ],
+ "keyPoints": [
+  {
+   "title": "場積分為主軸",
+   "text": "以玻色與費米相干態建構配分函數的泛函積分，虛時間形式讓有限溫度問題自然納入。"
+  },
+  {
+   "title": "引入序參量場",
+   "text": "Hubbard-Stratonovich 變換把四費米子作用化為費米子耦合輔助場，積掉費米子後得到序參量的有效理論。"
+  },
+  {
+   "title": "對稱破缺與模",
+   "text": "連續對稱自發破缺會出現無能隙的 Goldstone 模。帶電系統中規範場吸收相位模，即 Anderson-Higgs 機制。"
+  },
+  {
+   "title": "流向決定相",
+   "text": "重整化群逐步積掉短波長自由度，耦合常數的流與不動點解釋臨界現象的普適性。"
+  },
+  {
+   "title": "拓樸項改變物理",
+   "text": "θ 項、Wess-Zumino 項與 Chern-Simons 項不影響局部運動方程的常見直覺，卻能決定能譜與量子化響應。"
+  },
+  {
+   "title": "非平衡的統一",
+   "text": "從古典隨機過程的場論到 Keldysh 形式，以閉合時間路徑處理遠離平衡的系統。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "相干態",
+   "text": "湮滅算符的本徵態。費米子版本的本徵值是反對易的 Grassmann 數。"
+  },
+  {
+   "term": "有效作用量",
+   "text": "積掉部分自由度後，剩下的慢變量所滿足的作用量。"
+  },
+  {
+   "term": "Keldysh 形式",
+   "text": "讓時間沿正向與反向各走一次的場論方法，不需假設系統處於熱平衡。"
+  },
+  {
+   "term": "Berezinskii-Kosterlitz-Thouless 轉變",
+   "text": "二維 XY 類系統中由渦旋對解束縛驅動的相變。"
+  }
+ ],
+ "structureNote": "依第三版（2023），分兩部共 12 章：前 7 章是基本方法，後 5 章是拓樸、相對論場論、規範理論與非平衡。前兩版（2006、2010）章節配置不同。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "從粒子到場",
+   "originalTitle": "From Particles to Fields",
+   "part": "第一部",
+   "outline": "以一維諧振子鏈取連續極限得到聲子場論，介紹泛函與變分原理、電磁場的量子化與 Noether 定理。也藉此說明低能有效理論的想法。",
+   "points": [
+    "低能集體模可用連續場描述",
+    "對稱性對應守恆流"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "二次量子化",
+   "originalTitle": "Second Quantization",
+   "part": "第一部",
+   "outline": "建立產生與湮滅算符的形式，應用到固體中的電子、交互作用電子氣與量子自旋系統。並示範如何用緊束縛與 Hubbard 型模型描述強關聯效應。",
+   "points": [
+    "自旋波展開",
+    "統計性質寫進對易關係"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "路徑積分",
+   "originalTitle": "Path Integral",
+   "part": "第一部",
+   "outline": "由單粒子 Feynman 路徑積分談到鞍點與瞬子，再建構多體相干態場積分與配分函數，並以玻色化作為案例。",
+   "points": [
+    "虛時間與量子統計力學",
+    "雙井穿隧的瞬子計算"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "微擾論",
+   "originalTitle": "Perturbation Theory",
+   "part": "第一部",
+   "outline": "從低階展開、Wick 定理與圖形規則講起，計算交互作用電子氣的基態能量，再做無限階求和，並處理無序電子氣。",
+   "points": [
+    "隨機相位近似",
+    "雜質平均的圖形技巧"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "對稱破缺與集體現象",
+   "originalTitle": "Broken Symmetry and Collective Phenomena",
+   "part": "第一部",
+   "outline": "以平均場加漲落的方式分析電漿理論、玻色—愛因斯坦凝聚與超流、超導，以及無序電子氣的場論。各例子都遵循同一套選序參量、找鞍點、展開漲落的步驟。",
+   "points": [
+    "Goldstone 模",
+    "由 BCS 推到 Ginzburg-Landau"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "重整化群",
+   "originalTitle": "Renormalization Group",
+   "part": "第一部",
+   "outline": "先看兩個例子，再建立一般理論，分析鐵磁相變、非線性 σ 模型與 BKT 轉變。並說明如何由流方程找出不動點與相圖。",
+   "points": [
+    "ε 展開",
+    "臨界指數與普適類"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "響應函數",
+   "originalTitle": "Response Functions",
+   "part": "第一部",
+   "outline": "把理論接到實驗：線性響應、相關函數的解析結構、電磁響應與各類探測方法。也說明散射實驗量到的其實是哪一個相關函數。",
+   "points": [
+    "漲落耗散定理",
+    "推遲函數與 Matsubara 函數的關係"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "拓樸場論",
+   "originalTitle": "Topological Field Theory",
+   "part": "第二部",
+   "outline": "從環上粒子與同倫理論出發，依序介紹 θ 項、Wess-Zumino 項與 Chern-Simons 項，連到拓樸量子物質。",
+   "points": [
+    "整數與半整數自旋鏈的差別",
+    "量子化的霍爾響應"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "相對論場論",
+   "originalTitle": "Relativistic Field Theory",
+   "part": "第二部",
+   "outline": "介紹 Dirac 理論及其在凝態系統中的出現，並說明量子反常如何使古典對稱在量子化後失效。兩者都對能帶拓樸材料的理解很重要。",
+   "points": [
+    "能帶交叉給出 Dirac 費米子",
+    "手徵反常"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "規範理論",
+   "originalTitle": "Gauge Theory",
+   "part": "第二部",
+   "outline": "以聯絡與曲率的幾何觀點看規範場，再談古典與量子格點規範理論以及拓樸規範理論。規範不變性限制了作用量允許出現的項。",
+   "points": [
+    "規範不變性的幾何意義",
+    "禁閉與去禁閉相"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "古典非平衡",
+   "originalTitle": "Nonequilibrium (Classical)",
+   "part": "第二部",
+   "outline": "從非平衡統計力學基本概念、Langevin 與 Boltzmann 理論、隨機過程，發展到隨機動力學的場論表述。",
+   "points": [
+    "Martin-Siggia-Rose 型作用量",
+    "細緻平衡的破壞"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "量子非平衡",
+   "originalTitle": "Nonequilibrium (Quantum)",
+   "part": "第二部",
+   "outline": "由量子主方程引入 Keldysh 場論，處理與環境耦合的粒子、費米子、動力學方程、非平衡量子傳輸與全計數統計。",
+   "points": [
+    "量子 Boltzmann 方程的推導",
+    "電流漲落的高階矩"
+   ]
+  }
+ ],
+ "forWhom": "凝態理論或相關領域的研究生。需要扎實的量子力學與統計力學、複變分析，以及基本固態物理。",
+ "howToRead": "第 1–6 章是核心，建議依序讀並做問題。第 7 章可提前看。第二部各章相對獨立，按研究方向挑。想補固態背景可配 Ashcroft & Mermin。",
+ "critique": "篇幅大、步調快，部分推導留給讀者，初學者常在第 3、4 章卡住。早先版本的印刷錯誤頗受抱怨，推導對不上時應查勘誤。強關聯系統中超出鞍點與微擾控制的問題，本書方法的能力有限。",
+ "related": [
+  "wen-many-body-field-theory",
+  "girvin-yang-condensed-matter",
+  "ashcroft-mermin",
+  "bernevig-topological",
+  "tinkham-superconductivity"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://assets.cambridge.org/97811084/94601/toc/9781108494601_toc.pdf"
+ }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "born-wolf-principles-of-optics",
+  "title": "光學原理",
+  "originalTitle": "Principles of Optics",
+  "author": "馬克斯．玻恩、埃米爾．沃爾夫",
+  "authorOriginal": "Max Born, Emil Wolf",
+  "year": 1959,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "optics",
+  "classNo": "330",
+  "tags": ["電磁光學", "繞射理論", "同調理論", "研究所教科書", "經典參考書"],
+  "difficulty": 3,
+  "oneLiner": "從馬克士威方程組嚴格推導古典波動光學的權威參考書",
+  "guide": [
+    "這本書要回答的是：干涉、繞射、成像這些光學現象，能否全部從電磁理論出發，以清楚的數學條件推導出來？它處理的是古典光學，也就是把光當電磁場，重點在傳播、干涉與繞射。",
+    "全書先建立電磁場的基本性質與介質的回應，再說明幾何光學如何作為短波長極限出現，接著是成像、像差與儀器。中段是干涉、繞射、部分同調光與嚴格繞射理論，後段處理超音波繞射、非均勻介質散射、金屬與晶體光學。",
+    "它適合當查證用的參考書。讀某一節時，先弄清楚作者在哪裡引入近似，例如純量場、旁軸或小角度條件，再看結果在什麼範圍內成立，收穫會比逐頁硬啃大得多。"
+  ],
+  "philosophy": [
+    "作者的立場是光學應該有一套由電磁理論出發的系統基礎，經驗公式和幾何作圖都要能在其中找到位置。因此寫法偏重一般化的表述，再逐步化簡到可計算的特例。",
+    "範圍上刻意集中在古典場論，原子對光的發射與吸收、量子現象基本不在討論之列。部分同調理論是本書特色之一，與沃爾夫本人的研究密切相關。"
+  ],
+  "keyPoints": [
+    {"title": "由場方程出發", "text": "馬克士威方程組加上物質方程式是全書起點，反射、折射、能量流與偏振都由此推出。"},
+    {"title": "光線是極限情形", "text": "波長趨近零時得到程函方程式，光線、費馬原理與幾何成像因此有了波動理論上的根據。"},
+    {"title": "像差要分兩層看", "text": "幾何像差用光線偏差描述；當像差小到和波長相當，必須改用繞射理論分析像點附近的光強分布。"},
+    {"title": "繞射理論有層次", "text": "惠更斯－菲涅耳原理與克希何夫理論是好用的近似；少數問題，例如半平面繞射，可以嚴格求解，藉此檢驗近似。"},
+    {"title": "同調是相關性", "text": "實際光源既非完全同調也非完全不同調，用互同調函數描述場的相關，可統一處理條紋可見度與成像。"},
+    {"title": "介質決定傳播", "text": "金屬以複數折射率處理吸收與反射，晶體以介電張量描述非均向性，雙折射由此得出。"}
+  ],
+  "concepts": [
+    {"term": "程函方程式", "text": "短波長極限下波前相位函數滿足的方程式，波前的法線方向即光線方向。"},
+    {"term": "繞射積分", "text": "由邊界或孔徑上的場值計算空間中場分布的積分式，常見的有克希何夫與瑞利－索末菲形式。"},
+    {"term": "部分同調", "text": "兩處光場之間相關程度介於零與一的狀態，可由干涉條紋的可見度量測。"},
+    {"term": "色散", "text": "折射率隨光的頻率改變的現象，源自介質中帶電粒子對電場的回應。"}
+  ],
+  "structureNote": "依劍橋大學出版社第 7 版（含 60 週年紀念印本）：歷史導言加 15 章，書末有多篇數學與理論附錄。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {"no": "第 1 章", "title": "電磁場的基本性質", "originalTitle": "Basic properties of the electromagnetic field", "outline": "從馬克士威方程組、物質方程式與邊界條件開始，導出能量定律與波動方程式，討論平面波與偏振、反射與折射公式，以及分層介質中的傳播。", "points": ["能量流由坡印廷向量描述", "分層介質可用特徵矩陣處理"]},
+    {"no": "第 2 章", "title": "電磁勢與極化", "originalTitle": "Electromagnetic potentials and polarization", "outline": "以電磁勢和極化向量重寫場方程，從微觀偶極的觀點連結介質的折射率，並處理色散與積分形式的傳播問題。其中也包括介質折射率與密度的關係式。", "points": ["洛倫茲－洛倫茨公式", "以微觀回應解釋折射"]},
+    {"no": "第 3 章", "title": "幾何光學基礎", "originalTitle": "Foundations of geometrical optics", "outline": "取短波長極限得到程函方程式，定義光線與光程，導出費馬原理、折射定律和波前與光線的關係。並以向量方式寫出反射與折射定律。", "points": ["幾何光學是波動的極限", "費馬原理"]},
+    {"no": "第 4 章", "title": "光學成像的幾何理論", "originalTitle": "Geometrical theory of optical imaging", "outline": "用哈密頓特徵函數研究成像，討論理想成像、射影變換、旋轉對稱系統的旁軸性質與基點。也說明完美成像受到哪些一般性限制。", "points": ["特徵函數描述整個系統", "旁軸成像與基點"]},
+    {"no": "第 5 章", "title": "像差的幾何理論", "originalTitle": "Geometrical theory of aberrations", "outline": "以波像差與光線像差展開分析旋轉對稱系統，整理初級的賽德像差：球差、彗差、像散、場曲與畸變，以及色差的處理。", "points": ["五種初級單色像差", "波像差與光線像差的關係"]},
+    {"no": "第 6 章", "title": "成像儀器", "originalTitle": "Image-forming instruments", "outline": "把成像理論用到實際器材，包括眼睛、照相機、折射與反射望遠鏡、顯微鏡等，說明各自的設計考量與像差修正。", "points": ["折射與反射系統各有限制"]},
+    {"no": "第 7 章", "title": "干涉與干涉儀理論", "originalTitle": "Elements of the theory of interference and interferometers", "outline": "分析雙光束干涉、波前分割與振幅分割、平板條紋、多光束干涉、鍍膜與駐波，並介紹多種干涉儀及其在長度與光譜量測上的應用。", "points": ["條紋定域位置取決於光源", "法布立－培若的高解析力"]},
+    {"no": "第 8 章", "title": "繞射理論基礎", "originalTitle": "Elements of the theory of diffraction", "outline": "由惠更斯－菲涅耳原理與克希何夫理論出發，處理夫朗和斐與菲涅耳繞射、各種孔徑、光柵、儀器解析力，以及全像術的波前重建。", "points": ["解析力由繞射限定", "全像術即波前重建"]},
+    {"no": "第 9 章", "title": "像差的繞射理論", "originalTitle": "The diffraction theory of aberrations", "outline": "計算有像差時焦點附近的三維光強分布，介紹用圓多項式展開像差函數的方法，以及可容忍像差量的判準。任尼克的相位襯托法也依繞射觀點來理解。", "points": ["任尼克圓多項式", "小像差下的中心光強"]},
+    {"no": "第 10 章", "title": "部分同調光的干涉與繞射", "originalTitle": "Interference and diffraction with partially coherent light", "outline": "定義互同調函數，推導其傳播規律，討論范西特－任尼克定理、部分同調照明下的成像，以及部分偏振的矩陣描述。", "points": ["非同調光源傳播後產生同調", "同調矩陣描述部分偏振"]},
+    {"no": "第 11 章", "title": "嚴格繞射理論", "originalTitle": "Rigorous diffraction theory", "outline": "把繞射當作電磁邊值問題求解，以理想導體半平面的繞射等例子得到嚴格解，並和近似理論比較。也說明如何用干涉量測天體的角大小。", "points": ["索末菲半平面問題"]},
+    {"no": "第 12 章", "title": "超音波對光的繞射", "originalTitle": "Diffraction of light by ultrasonic waves", "outline": "超音波在液體中造成週期性的折射率變化，如同移動的光柵。章中以積分方程式等方法分析繞射光各階的方向與強度。", "points": ["聲波形成折射率光柵"]},
+    {"no": "第 13 章", "title": "非均勻介質的散射", "originalTitle": "Scattering from inhomogeneous media", "outline": "建立散射的積分方程式，討論一階玻恩近似與雷托夫近似、週期性位能的散射、光學定理，以及由散射資料反推結構的繞射斷層原理。", "points": ["弱散射下的玻恩近似", "繞射斷層成像原理"]},
+    {"no": "第 14 章", "title": "金屬光學", "originalTitle": "Optics of metals", "outline": "導電介質中的波以複數折射率描述，討論衰減、金屬表面的反射、金屬薄膜，以及小金屬球的散射理論。重點在吸收材料與介電質的差異。", "points": ["趨膚深度與高反射率", "米氏散射"]},
+    {"no": "第 15 章", "title": "晶體光學", "originalTitle": "Optics of crystals", "outline": "以介電張量描述非均向介質，討論晶體中的波法線與光線方向、單軸與雙軸晶體的雙折射、偏振干涉圖樣，以及吸收晶體。", "points": ["波法線與能量方向可不同", "單軸與雙軸晶體"]}
+  ],
+  "forWhom": "光學、光電或物理研究生與研究人員。需要電磁學、向量分析、複變函數和傅立葉分析的基礎。",
+  "howToRead": "當參考書用最有效率。想打底可讀第 1、3、7、8、10 章；光學設計者看第 4 到 6、9 章。初學者先讀《光學》這類大學教科書，再回來查推導。",
+  "critique": "公認嚴謹但難讀，符號密、例題與習題幾乎沒有。雷射、量子光學、非線性光學與光纖等領域著墨很少，部分儀器的介紹也顯得舊。查現代應用需搭配其他專書。",
+  "related": ["hecht-optics", "goodman-fourier-optics", "saleh-teich-photonics", "novotny-nano-optics", "fox-quantum-optics"],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {"status": "verified", "source": "https://www.cambridge.org/core/books/principles-of-optics/D12868B8AE26B83D6D3C2193E94FFC32"}
+}

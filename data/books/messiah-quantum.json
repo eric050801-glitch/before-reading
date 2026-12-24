@@ -1,0 +1,307 @@
+{
+ "id": "messiah-quantum",
+ "title": "量子力學（梅西亞）",
+ "originalTitle": "Mécanique quantique",
+ "author": "阿爾伯特．梅西亞",
+ "authorOriginal": "Albert Messiah",
+ "year": 1959,
+ "language": "法文",
+ "languageCode": "fr",
+ "category": "quantum",
+ "classNo": "330",
+ "tags": [
+  "量子力學",
+  "經典教科書",
+  "散射理論",
+  "角動量",
+  "相對論量子力學"
+ ],
+ "difficulty": 3,
+ "oneLiner": "兩卷本的完備參考書，從歷史起源一路寫到輻射場量子化。",
+ "guide": [
+  "梅西亞這套書源自法國原子能研究機構附近的研究生教學，想解決的問題是：做核物理與原子物理的研究者，需要一套完整、可查、推導交代清楚的量子力學。",
+  "上卷從舊量子論與物質波講起，經波動力學與 WKB 近似，建立狄拉克形式，再解中心力場、庫侖問題與諧振子。下卷處理對稱性、近似方法、碰撞理論，最後是狄拉克方程與場的量子化。",
+  "全書接近一千多頁，散射、角動量和對稱性寫得尤其詳盡，附錄收有大量特殊函數與耦合係數的公式。讀時宜先想清楚自己要查哪個問題，再沿著章節回溯需要的基礎。",
+  "它的價值在於把許多現代課本一筆帶過的步驟完整寫出，例如相移分析的收斂條件、時間反演下的相位約定、複合系統的散射。做理論計算時遇到符號或因子對不上，拿它核對很實際。"
+ ],
+ "philosophy": [
+  "作者的取徑是先給足物理背景，再建立抽象形式。讀者先在波動力學中熟悉詮釋與半古典極限，之後才換到希爾伯特空間的語言，理解形式是為了統一已知結果。",
+  "他重視完整與一致的記號，寧可把對稱變換、相因子約定寫到底，使本書成為研究計算時可以依靠的底本。全書的章節因此彼此呼應、方便回查。"
+ ],
+ "keyPoints": [
+  {
+   "title": "由歷史困難入手",
+   "text": "黑體輻射、光電效應與原子光譜顯示古典理論的不足，物質波隨後登場。讀者因此清楚新理論要解決哪些具體矛盾。"
+  },
+  {
+   "title": "半古典極限",
+   "text": "WKB 方法說明古典力學如何作為短波長近似出現，以及轉折點如何處理。這也替古典軌道圖像劃出適用範圍。"
+  },
+  {
+   "title": "形式理論分兩步",
+   "text": "先建立向量空間與算符的數學框架，再談物理狀態、觀測與不同繪景。如此安排能避免數學結構與物理詮釋混在一起。"
+  },
+  {
+   "title": "對稱決定守恆量",
+   "text": "平移、旋轉、反射與時間反演系統地整理，支撐角動量與選擇定則。反么正的時間反演另有專節處理相位問題。"
+  },
+  {
+   "title": "碰撞理論深入",
+   "text": "從分波法到形式散射理論與么正性，是核與粒子物理計算的基礎。許多公式附有適用條件，方便直接引用。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "分波相移",
+   "text": "中心位能下各角動量分量只改變相位，截面由這些相移決定。"
+  },
+  {
+   "term": "時間反演",
+   "text": "一種反么正對稱操作，使動量與角動量反號。"
+  },
+  {
+   "term": "不可約張量算符",
+   "text": "在旋轉下按固定角動量方式變換的一組算符，矩陣元可拆成幾何與動力兩部分。"
+  },
+  {
+   "term": "繪景",
+   "text": "把時間依賴分配給狀態或算符的不同寫法，預測相同。"
+  },
+  {
+   "term": "狄拉克方程",
+   "text": "描述自旋二分之一粒子的相對論波動方程。"
+  }
+ ],
+ "structureNote": "依英譯本兩卷（North-Holland，1961–1962；Dover 後出合訂本），共二十一章。章名由通行英譯本整理後中譯，未逐一比對目錄頁。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "量子理論的起源",
+   "originalTitle": "The Origins of the Quantum Theory",
+   "part": "上卷",
+   "outline": "回顧古典理論無法解釋的輻射與原子現象，整理光量子、波耳模型與對應原理等舊量子論的成果及其侷限。作者藉此說明建立新力學的必要性。",
+   "points": [
+    "舊量子論能算能階卻缺乏一致基礎"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "物質波與薛丁格方程式",
+   "originalTitle": "Matter Waves and the Schrödinger Equation",
+   "part": "上卷",
+   "outline": "由德布羅意關係出發討論自由波包的傳播，建立受力粒子的波動方程，說明定態與不含時方程的關係。並指出這個方程適用的非相對論範圍。",
+   "points": [
+    "波包群速度對應粒子速度"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "一維量子化系統",
+   "originalTitle": "One-Dimensional Quantized Systems",
+   "part": "上卷",
+   "outline": "分析方形位能的束縛態、反射與穿透，歸納一維薛丁格方程解的性質，說明能階何時離散、何時連續。也用一維例子比較束縛態與散射態的數學性質。",
+   "points": [
+    "邊界條件決定能譜"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "波粒二象性的統計詮釋與不確定關係",
+   "originalTitle": "Statistical Interpretation and the Uncertainty Relations",
+   "part": "上卷",
+   "outline": "以機率解讀波函數，定義位置與動量的分布，推出不確定關係，並用理想實驗討論互補性。章末檢視量測儀器與被測系統的關係。",
+   "points": [
+    "量測精度受波動性質限制"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "波動力學形式及其詮釋",
+   "originalTitle": "Development of the Formalism of Wave Mechanics",
+   "part": "上卷",
+   "outline": "引入厄米算符、本徵函數展開與守恆量，討論測量結果的機率，以及對易觀測量完全集。並說明能量、動量算符在此形式中的角色。",
+   "points": [
+    "任意波函數可按本徵函數展開"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "古典近似與 WKB 方法",
+   "originalTitle": "Classical Approximation and the WKB Method",
+   "part": "上卷",
+   "outline": "考察波包何時按古典軌跡運動，發展按 ħ 展開的近似，給出轉折點連接公式與位壘穿透。另比較它和舊量子論量子化條件的關聯。",
+   "points": [
+    "WKB 要求勢能在波長尺度上變化緩慢"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "量子理論的一般形式：數學框架",
+   "originalTitle": "General Formalism: Mathematical Framework",
+   "part": "上卷",
+   "outline": "整理向量空間、狄拉克左右矢、線性與么正算符、表象及張量積，作為抽象理論的工具。重點包括自伴算符的譜與完備性條件。",
+   "points": [
+    "表象選擇不改變物理內容"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "量子理論的一般形式：物理描述",
+   "originalTitle": "General Formalism: Description of Physical Phenomena",
+   "part": "上卷",
+   "outline": "把物理量與狀態對應到算符和向量，討論量子化規則、演化繪景、密度矩陣與古典類比。也交代量子理論與古典帕松括號的對應。",
+   "points": [
+    "混合態以密度矩陣描述"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "薛丁格方程的分離變數與中心位能",
+   "originalTitle": "Central Potential and Separation of Variables",
+   "part": "上卷",
+   "outline": "利用球座標與角動量分離三維問題，討論徑向方程的邊界行為、束縛態與兩體問題的化約。結果是後面三章具體問題的共同起點。",
+   "points": [
+    "球對稱使角度部分普遍相同"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "散射問題、中心位能與相移法",
+   "originalTitle": "Scattering Problems and the Phase-Shift Method",
+   "part": "上卷",
+   "outline": "定義截面，把散射波按角動量分解，分析相移、低能行為、共振及短程位能的影響。並討論截面中的干涉項與全同靶的差別。",
+   "points": [
+    "低能散射由低角動量主導"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "庫侖交互作用",
+   "originalTitle": "The Coulomb Interaction",
+   "part": "上卷",
+   "outline": "求解氫型原子的束縛能階，再處理庫侖散射及其長程性造成的相位修正，涉及拋物座標解法。也比較量子與古典庫侖截面的一致之處。",
+   "points": [
+    "長程力使漸近波含對數相位"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "諧振子",
+   "originalTitle": "The Harmonic Oscillator",
+   "part": "上卷",
+   "outline": "以產生、消滅算符求譜，討論相干的波包運動、熱平衡分布，以及多維與耦合振子。章末延伸到帶電粒子在磁場中的能階。",
+   "points": [
+    "能階等間距，是場量子化的基礎"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "量子力學中的角動量",
+   "originalTitle": "Angular Momentum in Quantum Mechanics",
+   "part": "下卷",
+   "outline": "由對易關係建立本徵態，處理自旋、旋轉矩陣、角動量合成、克萊布希－戈登係數與不可約張量。附帶整理常用耦合係數的對稱性質。",
+   "points": [
+    "矩陣元可由維格納－埃卡特定理化簡"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "全同粒子與包立不相容原理",
+   "originalTitle": "Identical Particles: Pauli Exclusion Principle",
+   "part": "下卷",
+   "outline": "提出對稱化要求，建構費米子與玻色子的狀態，應用到多電子原子與複合粒子的統計。也討論自旋與統計的經驗關係。",
+   "points": [
+    "費米子波函數交換後變號"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "不變性與守恆定理、時間反演",
+   "originalTitle": "Invariance and Conservation Theorems, Time Reversal",
+   "part": "下卷",
+   "outline": "一般討論對稱變換的么正表示，涵蓋平移、旋轉、反射、電荷無關性與反么正的時間反演。時間反演部分特別說明半整數自旋系統的簡併。",
+   "points": [
+    "對稱性導出守恆量與簡併"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "定態微擾",
+   "originalTitle": "Stationary Perturbations",
+   "part": "下卷",
+   "outline": "以預解式方法系統展開能階與投影算符，涵蓋非簡併與簡併情形，並用於原子能階修正。並估計級數收斂與近似的適用條件。",
+   "points": [
+    "簡併子空間需整體處理"
+   ]
+  },
+  {
+   "no": "第 17 章",
+   "title": "含時薛丁格方程的近似解",
+   "originalTitle": "Approximate Solutions of the Time-Dependent Schrödinger Equation",
+   "part": "下卷",
+   "outline": "比較含時微擾、突然近似與絕熱近似，說明各自適用的時間尺度與躍遷機率的估計。另討論週期擾動下的共振行為。",
+   "points": [
+    "哈密頓量變化快慢決定適用方法"
+   ]
+  },
+  {
+   "no": "第 18 章",
+   "title": "變分法及相關問題",
+   "originalTitle": "The Variational Method and Associated Problems",
+   "part": "下卷",
+   "outline": "以能量泛函的駐值性質估計能階，介紹哈特利與哈特利－福克方法及分子中的絕熱分離。並指出它推廣到激發態時所需的正交條件。",
+   "points": [
+    "試探函數誤差對能量只有二階影響"
+   ]
+  },
+  {
+   "no": "第 19 章",
+   "title": "碰撞理論",
+   "originalTitle": "Collision Theory",
+   "part": "下卷",
+   "outline": "以格林函數與積分方程建立形式散射理論，討論玻恩級數、么正性、互易性、扭曲波與複合系統反應。章中也整理全同粒子參與散射時的對稱化處理。",
+   "points": [
+    "S 矩陣么正性反映機率守恆"
+   ]
+  },
+  {
+   "no": "第 20 章",
+   "title": "狄拉克方程",
+   "originalTitle": "The Dirac Equation",
+   "part": "下卷",
+   "outline": "建立相對論波動方程，檢查洛倫茲協變性與非相對論極限，解中心力場，討論負能解與電荷共軛。氫原子能階在此得到包含自旋效應的結果。",
+   "points": [
+    "單粒子詮釋有其極限"
+   ]
+  },
+  {
+   "no": "第 21 章",
+   "title": "場量子化與輻射理論",
+   "originalTitle": "Field Quantization and Radiation Theory",
+   "part": "下卷",
+   "outline": "介紹全同粒子的二次量子化，再量子化電磁場，計算原子與輻射的發射、吸收與散射。章末以多極展開討論輻射躍遷的選擇定則。",
+   "points": [
+    "光子數可以改變"
+   ]
+  }
+ ],
+ "forWhom": "研究生與研究者，尤其做原子、核與散射計算的人。需熟悉解析力學、電磁學與傅立葉分析。",
+ "howToRead": "當參考書用最合適：查角動量（第 13 章）、對稱（第 15 章）、碰撞（第 19 章）很方便。和格里菲斯相比難度與份量高出許多；和櫻井相比較傳統、較完整，但沒有路徑積分等題材。可接在一門大學量子力學之後，再往量子場論走。",
+ "critique": "寫作年代早，沒有貝爾不等式、量子資訊、幾何相位與路徑積分的系統介紹，相對論部分也停在場論入門。篇幅長、習題解答支援少，記號和部分相位約定需與現代文獻核對。",
+ "related": [
+  "cohen-tannoudji-quantum",
+  "merzbacher-quantum",
+  "sakurai-advanced-quantum-mechanics",
+  "landau-quantum-mechanics",
+  "dirac-principles"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "recalled",
+  "source": null
+ }
+}

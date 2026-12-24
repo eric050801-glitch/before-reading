@@ -1,0 +1,196 @@
+{
+  "id": "mtw-gravitation",
+  "title": "重力",
+  "originalTitle": "Gravitation",
+  "author": "米斯納、索恩、惠勒",
+  "authorOriginal": "Charles W. Misner, Kip S. Thorne, John Archibald Wheeler",
+  "year": 1973,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "classical",
+  "classNo": "330",
+  "tags": [
+    "廣義相對論",
+    "微分幾何",
+    "黑洞",
+    "宇宙學",
+    "重力波"
+  ],
+  "difficulty": 3,
+  "oneLiner": "以幾何語言全面講述廣義相對論的巨冊，常被稱為 MTW。",
+  "guide": [
+    "這本一千兩百多頁的書回答的是：把重力理解為時空曲率之後，整套物理要怎麼重寫？從自由落體、場方程式到恆星、宇宙、黑洞與重力波，都在同一套幾何語言下處理。",
+    "全書分十部、44 章，先在平直時空裡練習張量與微分形式，再建立彎曲時空的數學，之後才推出愛因斯坦方程式並展開應用，最後觸及量子重力等前沿想法。內容分成兩條路線，第一軌是核心，第二軌是進階；另有大量方框文字收納例子、歷史與計算。",
+    "讀的時候要追問：這個量有沒有與座標無關的意義？觀察者實際量到的是什麼？和同類書相比，它的幾何直覺與涵蓋面特別突出，但不適合第一次接觸。使用時可以把它想成三種書的合體：微分幾何教材、廣義相對論課本，以及當時研究成果的總匯。需要哪一部分，就從那一部分的前置章節切入。"
+  ],
+  "philosophy": [
+    "作者相信幾何圖像先於分量運算。張量被描述成有插槽的機器，微分形式畫成一層層曲面，惠勒式的口號與插圖貫穿全書。",
+    "取捨是寧可重複、多角度講解，也不追求精簡。和 Wald 的數學取向、Weinberg 的場論取向相比，它強調幾何；和 Carroll、Hartle 相比，它更像參考書與第二本教材。"
+  ],
+  "keyPoints": [
+    {
+      "title": "幾何即重力",
+      "text": "自由落體沿測地線運動，潮汐效應對應時空曲率，重力不再是平直背景上的一種力。"
+    },
+    {
+      "title": "物質決定曲率",
+      "text": "愛因斯坦方程式把愛因斯坦張量與應力能量張量相連，守恆律由幾何恆等式保證。"
+    },
+    {
+      "title": "局部即狹義相對論",
+      "text": "夠小的時空區域中可取局部慣性系，非重力物理回到狹義相對論的形式。"
+    },
+    {
+      "title": "座標無關表述",
+      "text": "以向量、形式與張量本身寫定律，分量只是為計算而選的表示。"
+    },
+    {
+      "title": "雙軌編排",
+      "text": "讀者可只走第一軌得到完整的基礎課程，再依需要進入第二軌。"
+    },
+    {
+      "title": "可觀測檢驗",
+      "text": "太陽系實驗與後牛頓形式用來比較廣義相對論與其他重力理論。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "測地線偏離",
+      "text": "相鄰自由落體的相對加速度，由黎曼曲率張量決定。"
+    },
+    {
+      "term": "微分形式",
+      "text": "完全反對稱的協變張量場，讓積分定理有統一寫法。"
+    },
+    {
+      "term": "事件視界",
+      "text": "時空中的因果邊界，邊界內的事件無法向遠處送出訊號。"
+    },
+    {
+      "term": "重力波",
+      "text": "時空度規的橫向擾動，以光速傳播，有兩種偏振。"
+    }
+  ],
+  "structureNote": "依 1973 年版（2017 年 Princeton 重印，內文相同並加新序）。共 10 部 44 章，以下依部合併。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "時空物理",
+      "originalTitle": "Spacetime Physics",
+      "part": "第 I 部",
+      "outline": "用事件、光錐與自由粒子的世界線概述幾何動力學，預告時空告訴物質怎麼運動、物質告訴時空怎麼彎曲的整體圖像，作為全書的導覽。",
+      "points": [
+        "先建立圖像再進入數學"
+      ]
+    },
+    {
+      "no": "第 2–7 章",
+      "title": "平直時空中的物理",
+      "originalTitle": "Physics in Flat Spacetime",
+      "part": "第 II 部",
+      "outline": "在狹義相對論中建立向量、一形式與張量，改寫電磁學，介紹微分形式、應力能量張量與加速觀察者，最後說明為何重力無法安放在平直時空的理論中。",
+      "points": [
+        "應力能量張量是場方程式的源"
+      ]
+    },
+    {
+      "no": "第 8–15 章",
+      "title": "彎曲時空的數學",
+      "originalTitle": "The Mathematics of Curved Spacetime",
+      "part": "第 III 部",
+      "outline": "發展微分幾何：切向量、仿射聯絡、平行移動、曲率與測地線偏離、度規、曲率計算方法與比安基恆等式，並以幾何語言重寫牛頓重力作對照。",
+      "points": [
+        "嘉當方法可有效計算曲率"
+      ]
+    },
+    {
+      "no": "第 16–22 章",
+      "title": "愛因斯坦的重力理論",
+      "originalTitle": "Einstein's Geometric Theory of Gravity",
+      "part": "第 IV 部",
+      "outline": "由等效原理出發推出場方程式，討論弱場近似、系統的質量與角動量、守恆律、變分原理與初值問題，以及熱力學、流體與幾何光學在彎曲時空中的形式。",
+      "points": [
+        "總能量一般無法局域定義"
+      ]
+    },
+    {
+      "no": "第 23–26 章",
+      "title": "相對論性恆星",
+      "originalTitle": "Relativistic Stars",
+      "part": "第 V 部",
+      "outline": "建立球對稱恆星的結構方程式，討論中子星等緻密天體、史瓦西幾何中的軌道，以及恆星脈動與穩定性。流體靜力平衡在此要加上相對論修正。",
+      "points": [
+        "壓力本身也是重力來源"
+      ]
+    },
+    {
+      "no": "第 27–30 章",
+      "title": "宇宙",
+      "originalTitle": "The Universe",
+      "part": "第 VI 部",
+      "outline": "從均勻各向同性模型講宇宙膨脹與演化，討論觀測參數，再放寬對稱假設看各向異性與不均勻模型。也交代早期宇宙中元素的合成。",
+      "points": [
+        "成書早於宇宙加速膨脹的發現"
+      ]
+    },
+    {
+      "no": "第 31–34 章",
+      "title": "重力塌縮與黑洞",
+      "originalTitle": "Gravitational Collapse and Black Holes",
+      "part": "第 VII 部",
+      "outline": "分析史瓦西幾何的座標與全域結構、塌縮過程、旋轉與帶電黑洞，以及視界與奇異點定理等全域方法。附帶討論黑洞的力學性質。",
+      "points": [
+        "座標奇異與真正奇異不同"
+      ]
+    },
+    {
+      "no": "第 35–37 章",
+      "title": "重力波",
+      "originalTitle": "Gravitational Waves",
+      "part": "第 VIII 部",
+      "outline": "處理重力波在弱場與彎曲背景上的傳播、由源產生的四極輻射，以及偵測方法。同時說明重力波帶走能量的意義。",
+      "points": [
+        "成書時尚無直接偵測"
+      ]
+    },
+    {
+      "no": "第 38–40 章",
+      "title": "廣義相對論的實驗檢驗",
+      "originalTitle": "Experimental Tests of General Relativity",
+      "part": "第 IX 部",
+      "outline": "整理等效原理實驗、其他度規理論與後牛頓參數化，再檢視太陽系中的各項檢驗。用來說明理論如何與觀測對接。",
+      "points": [
+        "實驗數據停在 1970 年代初"
+      ]
+    },
+    {
+      "no": "第 41–44 章",
+      "title": "前沿",
+      "originalTitle": "Frontiers",
+      "part": "第 X 部",
+      "outline": "介紹旋量、Regge 離散幾何、超空間，以及重力塌縮對基礎物理提出的問題，帶有強烈的惠勒色彩。全書以對未知物理的提問收尾。",
+      "points": [
+        "屬於展望性質"
+      ]
+    }
+  ],
+  "forWhom": "適合研究生、做重力研究的人，或已讀過一本廣相入門想深挖幾何與物理意義的人。需要狹義相對論、多變數微積分、線性代數與分析力學。",
+  "howToRead": "照第一軌讀，配合老師或書中的路線建議；方框常比正文更有啟發。不宜從頭到尾硬讀。建議接在 Hartle 或 Carroll 之後，或與其並讀當參考。",
+  "critique": "份量龐大、敘述迂迴，常數採用幾何單位制，查找不易。實驗、宇宙學與重力波部分已明顯過時：沒有暴脹、暗能量與重力波直接偵測。彎曲時空量子場論與量子重力的內容幾乎沒有或僅屬臆想。",
+  "related": [
+    "carroll-spacetime-geometry",
+    "hartle-gravity",
+    "landau-classical-fields",
+    "schutz-general-relativity",
+    "black-holes-and-time-warps"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "partial",
+    "source": "https://en.wikipedia.org/wiki/Gravitation_(book)"
+  }
+}

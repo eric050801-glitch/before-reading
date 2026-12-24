@@ -1,0 +1,219 @@
+{
+ "id": "lehninger-biochemistry",
+ "title": "生物化學原理",
+ "altTitles": [
+  "Lehninger 生物化學"
+ ],
+ "originalTitle": "Lehninger Principles of Biochemistry",
+ "author": "大衛．尼爾森、麥可．考克斯",
+ "authorOriginal": "David L. Nelson、Michael M. Cox",
+ "year": 1982,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "chemistry",
+ "classNo": "390",
+ "tags": [
+  "生物化學",
+  "蛋白質",
+  "酵素動力學",
+  "代謝",
+  "分子生物學",
+  "大學教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "從分子結構、能量代謝到遺傳訊息，說明生命的化學基礎",
+ "guide": [
+  "細胞裡的反應服從一般的化學與熱力學定律，卻能維持高度有序、接受精確調控並複製自己。這是怎麼做到的？本書由分子結構開始，一層一層回答，是生命科學與化學領域長年通用的教科書。",
+  "全書分三大部分。結構與催化依序談水、蛋白質、酵素、醣、核酸、脂質、膜與訊息傳遞；生物能量學與代謝涵蓋糖解、檸檬酸循環、氧化磷酸化、光合作用與各類生合成；資訊傳遞路徑則處理染色體、複製、修復、轉錄、轉譯與基因調控。",
+  "讀代謝章節時，與其背中間物，不如追問每一步的自由能變化有多大、在哪裡受到調控、輔酶搬運了什麼。物理背景的讀者可以特別留意非平衡穩態與偶聯反應的處理，以及標準自由能與細胞內實際自由能的差別。"
+ ],
+ "philosophy": [
+  "原作者 Lehninger 以少數化學原理組織生物化學的寫法被後續作者延續：結構決定功能，代謝由熱力學方向與酵素調控共同決定，演化解釋各生物間的共通性。",
+  "教學上強調實驗方法與醫學例子，讓讀者知道結論從哪裡來。為了完整，細節極多。"
+ ],
+ "keyPoints": [
+  {
+   "title": "弱作用力",
+   "text": "氫鍵、離子作用、疏水效應與凡得瓦力個別很弱，合起來決定摺疊與分子辨識。"
+  },
+  {
+   "title": "酵素降低能障",
+   "text": "酵素藉由穩定過渡態降低活化能，加快反應而不改變平衡常數。"
+  },
+  {
+   "title": "能量偶聯",
+   "text": "不利反應可透過共同中間物與 ATP 水解等有利反應偶聯，使整體自由能變化為負。"
+  },
+  {
+   "title": "化學滲透",
+   "text": "電子傳遞鏈把質子打過膜形成電化學梯度，ATP 合成酶利用此梯度合成 ATP。"
+  },
+  {
+   "title": "相反途徑分控",
+   "text": "合成與分解路徑至少在部分步驟使用不同酵素，以便分別調控並避免無效循環。"
+  },
+  {
+   "title": "訊息的流動",
+   "text": "DNA 複製、轉錄與轉譯各有校對與調控機制，基因表現受多層次控制。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "Michaelis 常數",
+   "text": "反應速率達最大值一半時的受質濃度。僅在特定條件下等於解離常數。"
+  },
+  {
+   "term": "異位調節",
+   "text": "分子結合在活性部位以外的位置，改變蛋白質構形與活性。"
+  },
+  {
+   "term": "氧化還原電位",
+   "text": "衡量物質接受電子的傾向，兩半反應的電位差決定自由能變化。"
+  },
+  {
+   "term": "超螺旋",
+   "text": "DNA 雙股因扭轉張力而再次盤繞的狀態，由拓樸異構酶調整。"
+  }
+ ],
+ "structureNote": "依第八版（2021，Hoskins 加入共同作者）的 28 章，分結構與催化、生物能量學與代謝、資訊路徑三部。超過 25 章，以下依主題合併。第一版由 Lehninger 撰寫。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {
+   "no": "第 1–2 章",
+   "title": "生物化學基礎與水",
+   "originalTitle": "The Foundations of Biochemistry; Water",
+   "outline": "從細胞、化學、物理、遺傳與演化角度概觀生命，再討論水的性質、弱作用力、酸鹼與緩衝溶液。也說明生物系統如何靠耗能維持遠離平衡。",
+   "points": [
+    "疏水效應來自熵",
+    "Henderson-Hasselbalch 方程"
+   ]
+  },
+  {
+   "no": "第 3–4 章",
+   "title": "蛋白質的組成與結構",
+   "originalTitle": "Amino Acids, Peptides, and Proteins; Three-Dimensional Structure",
+   "part": "結構與催化",
+   "outline": "介紹胺基酸、胜肽與蛋白質純化定序，再分層說明二級到四級結構、摺疊與錯誤摺疊，以及結構測定方法。層析與電泳是分析蛋白質的基本方法。",
+   "points": [
+    "α 螺旋與 β 摺板",
+    "類澱粉沉積與疾病"
+   ]
+  },
+  {
+   "no": "第 5–6 章",
+   "title": "蛋白質功能與酵素",
+   "originalTitle": "Protein Function; Enzymes",
+   "part": "結構與催化",
+   "outline": "以血紅素、抗體與分子馬達說明配體結合，接著講酵素催化機制、動力學、抑制與調控。肌肉收縮是把化學能轉為機械功的代表。",
+   "points": [
+    "協同性的 S 形結合曲線",
+    "競爭性與非競爭性抑制"
+   ]
+  },
+  {
+   "no": "第 7–9 章",
+   "title": "醣、核酸與 DNA 技術",
+   "originalTitle": "Carbohydrates; Nucleotides and Nucleic Acids; DNA-Based Information Technologies",
+   "part": "結構與催化",
+   "outline": "說明單醣到多醣與醣綴合物、核苷酸和雙螺旋結構，以及選殖、定序、基因組學與基因編輯等技術。基因定序技術的進展改變了研究方式。",
+   "points": [
+    "鹼基配對與堆疊",
+    "PCR 與 CRISPR"
+   ]
+  },
+  {
+   "no": "第 10–12 章",
+   "title": "脂質、膜與訊息傳遞",
+   "originalTitle": "Lipids; Biological Membranes and Transport; Biochemical Signaling",
+   "part": "結構與催化",
+   "outline": "介紹儲存與膜脂質、流體鑲嵌的膜結構與各類運輸蛋白，再說明受體如何把胞外訊號轉為細胞反應。膜電位與離子通道是神經訊號的基礎。",
+   "points": [
+    "主動與被動運輸",
+    "G 蛋白與受體激酶"
+   ]
+  },
+  {
+   "no": "第 13–15 章",
+   "title": "能量學與醣代謝",
+   "originalTitle": "Introduction to Metabolism; Glycolysis; Glycogen Metabolism",
+   "part": "生物能量學與代謝",
+   "outline": "建立代謝的自由能與氧化還原基礎，接著講糖解、糖質新生、五碳糖磷酸途徑，以及動物肝醣的分解與合成和代謝調控。乳酸與酒精發酵用來再生 NAD+。",
+   "points": [
+    "ΔG 與 ΔG′° 的差別",
+    "激素控制肝醣開關"
+   ]
+  },
+  {
+   "no": "第 16–18 章",
+   "title": "燃料分子的氧化",
+   "originalTitle": "The Citric Acid Cycle; Fatty Acid Catabolism; Amino Acid Oxidation",
+   "part": "生物能量學與代謝",
+   "outline": "說明乙醯輔酶 A 的生成與檸檬酸循環、脂肪酸 β 氧化與酮體，以及胺基酸分解和尿素循環。各步驟多在粒線體或過氧化體中進行。",
+   "points": [
+    "循環中間物兼供生合成"
+   ]
+  },
+  {
+   "no": "第 19–20 章",
+   "title": "氧化磷酸化與光合作用",
+   "originalTitle": "Oxidative Phosphorylation; Photosynthesis and Carbohydrate Synthesis in Plants",
+   "part": "生物能量學與代謝",
+   "outline": "分析粒線體呼吸鏈與 ATP 合成酶的旋轉催化，再看葉綠體的光反應、碳固定與植物醣類合成。兩者的共同原理是跨膜的質子梯度。",
+   "points": [
+    "質子驅動力",
+    "Calvin 循環與光呼吸"
+   ]
+  },
+  {
+   "no": "第 21–23 章",
+   "title": "生合成與代謝整合",
+   "originalTitle": "Lipid Biosynthesis; Biosynthesis of Amino Acids and Nucleotides; Hormonal Regulation",
+   "part": "生物能量學與代謝",
+   "outline": "介紹脂質與膽固醇、胺基酸與核苷酸的合成及固氮，最後看各器官如何在激素協調下分工。血液中脂蛋白的運送與膽固醇調節也在範圍內。",
+   "points": [
+    "回饋抑制",
+    "胰島素與升糖素的拮抗"
+   ]
+  },
+  {
+   "no": "第 24–26 章",
+   "title": "基因、DNA 與 RNA 代謝",
+   "originalTitle": "Genes and Chromosomes; DNA Metabolism; RNA Metabolism",
+   "part": "資訊路徑",
+   "outline": "從染色體、超螺旋與染色質講起，再說明複製、修復、重組，以及轉錄與 RNA 加工、催化性 RNA。端粒與轉位子等主題也有介紹。",
+   "points": [
+    "聚合酶的校對",
+    "剪接"
+   ]
+  },
+  {
+   "no": "第 27–28 章",
+   "title": "蛋白質合成與基因調控",
+   "originalTitle": "Protein Metabolism; Regulation of Gene Expression",
+   "part": "資訊路徑",
+   "outline": "說明遺傳密碼、核糖體上的轉譯、蛋白質的分送與降解，再比較細菌與真核生物的基因調控。蛋白質如何依訊號序列送往目的地是重點之一。",
+   "points": [
+    "lac 操縱組",
+    "染色質修飾與轉錄因子"
+   ]
+  }
+ ],
+ "forWhom": "生科、化學、醫藥相關科系學生，以及想轉入生物物理的研究生。需要普通化學與基本有機化學。",
+ "howToRead": "先讀第 1–6 章與第 13 章打基礎，其餘按課程或興趣選讀。章末的數據分析問題值得做。",
+ "critique": "篇幅龐大、名詞密集，容易淹沒主線。為求涵蓋，許多調控網路只給代表例，定量與物理模型的處理不及生物物理專書。研究進展快，前沿內容需查新版與綜述。",
+ "related": [
+  "mcmurry-organic",
+  "clayden-organic",
+  "atkins-physical-chemistry",
+  "what-is-life",
+  "vital-question"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "partial",
+  "source": "https://lastminutelecture.com/books/lehninger-principles-of-biochemistry-8th-edition/"
+ }
+}

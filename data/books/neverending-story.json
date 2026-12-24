@@ -1,0 +1,64 @@
+{
+  "id": "neverending-story",
+  "title": "說不完的故事",
+  "altTitles": ["永遠講不完的故事", "大魔域"],
+  "originalTitle": "Die unendliche Geschichte",
+  "author": "麥克．安迪",
+  "authorOriginal": "Michael Ende",
+  "year": 1979,
+  "language": "德文",
+  "languageCode": "de",
+  "category": "fantasy",
+  "classNo": "870",
+  "tags": ["書中書", "成長奇幻", "想像力", "兒童文學", "寓言"],
+  "difficulty": 2,
+  "oneLiner": "想像力能救一個世界，也能讓人忘了自己是誰。",
+  "guide": [
+    "巴斯提安是個胖胖的、膽小的男孩，母親過世後父親幾乎不再理他，在學校又受欺負。他從舊書店偷走一本《說不完的故事》，躲在學校閣樓裡讀。",
+    "書裡的幻想國正被「虛無」一塊塊吞掉，統治它的童女皇病重。少年奧特里歐奉命踏上大搜尋，尋找救治的方法。讀著讀著，閣樓裡的男孩發現自己和故事之間的距離越來越近。",
+    "全書二十六章，依德文字母順序起頭，原版用兩種顏色區分現實與幻想。前後兩半的氣氛很不同：前半是清楚的冒險任務，後半轉向對願望與自我的追問。可以帶著這個問題讀：一個人真正想要的東西，要怎樣才知道？",
+    "書中書的形式讓翻頁這個動作有了重量。敘事者常在支線處停下，說那是另一個故事，留給讀者自己想像。幻想國的地理與居民千奇百怪，不必一次記住。"
+  ],
+  "philosophy": [
+    "安迪認為幻想和現實互相需要。失去想像的人世界會變得貧乏，只躲在想像裡的人則會迷失；健康的狀態是能進去，也能帶著收穫回來。",
+    "他也懷疑「想要什麼就有什麼」的自由。表面的願望常出於羞愧和虛榮，要走過許多彎路，才會碰到接納自己、愛人與被愛這類較深的渴望。"
+  ],
+  "keyPoints": [
+    {"title": "讀者被捲入", "text": "讀書的男孩和書中人物彼此呼應，閱讀本身成為情節的一部分。"},
+    {"title": "虛無的威脅", "text": "幻想國的消失方式是一片看了讓人目盲的空白，常被解讀為想像力與意義的流失。"},
+    {"title": "命名的力量", "text": "給事物取名字在書中能讓它存在並更新，是人類獨有的能力。"},
+    {"title": "願望的代價", "text": "奧鈴上刻著做你想做的事。這句話遠比字面困難，使用它也並非沒有代價。"},
+    {"title": "友誼的考驗", "text": "真正的朋友未必順著你。書中最深的情誼恰好要在衝突裡證明。"},
+    {"title": "另一個故事", "text": "敘事者常把支線交代一半便說那是另一個故事，讓世界顯得沒有邊界。"}
+  ],
+  "concepts": [
+    {"term": "幻想國", "text": "由人類想像構成的國度，沒有固定地理，距離和方向常隨心念改變。"},
+    {"term": "奧鈴", "text": "兩條蛇首尾相銜的徽章，代表童女皇的授權與保護。"},
+    {"term": "童女皇", "text": "幻想國的中心，不發號施令、不評判善惡，她的存在維繫一切生靈。"},
+    {"term": "虛無", "text": "吞噬幻想國的空無，被吸進去的存在會在人類世界變成謊言。"}
+  ],
+  "structureNote": "全書二十六章，各章首字母依序為 A 到 Z。本頁合併為 11 條。章名依德文直譯，人名譯法各中譯本不一。",
+  "chapterUnit": "章",
+  "grouped": true,
+  "chapters": [
+    {"no": "第 1–2 章", "title": "危機與使命", "originalTitle": "Phantásien in Not／Atréjus Berufung", "outline": "巴斯提安在舊書店拿走那本書，逃到學校閣樓。書中各族使者趕往象牙塔求救，才知道童女皇自己也病了。醫者代她把奧鈴交給草原少年奧特里歐，請他放下武器出發尋找解方。", "points": ["兩個男孩的故事同時展開"]},
+    {"no": "第 3–5 章", "title": "沼澤老龜到南方神諭", "originalTitle": "Die uralte Morla／Ygramul, die Viele／Die Zweisiedler", "outline": "奧特里歐穿越悲傷沼澤，愛馬陷溺而死。巨龜指點他去找南方神諭。他在怪物依格拉姆爾處救出幸運龍福虎，自己忍受毒傷瞬間移到遠方，由一對研究神諭的小矮人夫婦醫治。", "points": ["失去與結伴接連發生"]},
+    {"no": "第 6–7 章", "title": "三道魔門", "originalTitle": "Die drei magischen Tore／Die Stimme der Stille", "outline": "奧特里歐通過三道考驗心志的門，其中一面鏡子映出一個閣樓裡的胖男孩。神諭只以聲音存在，用詩句告訴他：童女皇需要一個新名字，而只有人類孩子能給。", "points": ["解方指向書外的讀者"]},
+    {"no": "第 8–9 章", "title": "尋找邊界與鬼城", "originalTitle": "Im Gelichterland／Spukstadt", "outline": "奧特里歐乘龍尋找人類世界，在風中跌落。他進入即將被虛無吞沒的鬼城，遇見被鎖住的狼人，得知投入虛無的生物會變成人間的謊言。那匹狼正是奉命追殺他的使者。", "points": ["幻想與謊言被連在一起"]},
+    {"no": "第 10–12 章", "title": "新名字", "originalTitle": "Der Flug zum Elfenbeinturm／Die Kindliche Kaiserin／Der Alte vom Wandernden Berge", "outline": "福虎救出奧特里歐回到象牙塔。童女皇表示任務已經完成，因為讀者正跟著他。巴斯提安仍不敢開口，她上山讓老人從頭抄寫故事，形成循環，逼得男孩喊出「月童」。", "points": ["巴斯提安進入故事"]},
+    {"no": "第 13–15 章", "title": "夜林、沙漠與獅子", "originalTitle": "Perelín, der Nachtwald／Goab, die Wüste der Farben／Graógramán, der Bunte Tod", "outline": "童女皇給他一粒沙，幻想國由他的願望重生。他戴上奧鈴，變得俊美強壯，造出夜林和彩色沙漠，和日死夜生的獅子結為朋友。奧鈴上寫著做你想做的事，獅子告誡這指的是找出真正的意願。", "points": ["願望開始改變他本人"]},
+    {"no": "第 16–18 章", "title": "銀城的英雄", "originalTitle": "Die Silberstadt Amargánth／Ein Drache für Held Hynreck／Die Acharai", "outline": "巴斯提安穿過千門神殿找到奧特里歐與福虎。他在比武中勝出、獻上大量故事，又隨手造出惡龍讓人有功可立。他改造悲泣的醜陋生物，結果未必是好事。朋友發現他正在忘記原來的世界。", "points": ["善意的創造也會帶來麻煩"]},
+    {"no": "第 19–21 章", "title": "猜忌與疏遠", "originalTitle": "Die Weggenossen／Die Sehende Hand／Das Sternenkloster", "outline": "追隨者越來越多，巴斯提安不願回家。女巫夏伊德假裝臣服，挑撥他與朋友。奧特里歐請他交出奧鈴遭拒。在星辰修道院後，他對奧特里歐與福虎的不信任加深。", "points": ["權力讓他失去勸告者"]},
+    {"no": "第 22 章", "title": "象牙塔之戰", "originalTitle": "Die Schlacht um den Elfenbeinturm", "outline": "童女皇不在塔中，巴斯提安決定自己加冕。奧特里歐率軍阻止，雙方死傷慘重，塔身起火。巴斯提安用劍刺傷好友，隨後騎黑馬追擊。女巫夏伊德的黑甲巨人也加入廝殺。", "points": ["他走到離自己最遠的地方"]},
+    {"no": "第 23–24 章", "title": "舊帝城與照護之屋", "originalTitle": "Die Alte-Kaiser-Stadt／Dame Aiuóla", "outline": "他闖入舊帝城，看到一群耗盡記憶、再也回不去的人，才明白每個願望都拿記憶交換。剩下的願望帶他尋找同伴，再到改變之屋，由艾烏拉夫人像母親般照顧，心中生出想去愛人的渴望。", "points": ["醒悟之後開始往回走"]},
+    {"no": "第 25–26 章", "title": "記憶礦坑與生命之水", "originalTitle": "Das Bergwerk der Bilder／Die Wasser des Lebens", "outline": "巴斯提安幾乎忘光一切，在礦坑挖出父親被冰封的夢境畫面。奧特里歐陪他走到生命之泉，並承諾替他收拾未完的故事。他恢復原貌、帶著對父親的愛回到家，父子相擁和解，舊書店主人聽他說完經過。", "points": ["接納原本的自己才能回家"]}
+  ],
+  "forWhom": "喜歡讀書、也想過躲進書裡的讀者。適合少年與成人，後半的心理主題對大人尤其有分量。",
+  "howToRead": "前十二章可以當冒險小說快讀，之後放慢，留意巴斯提安每次願望前的心情。找得到雙色印刷版本更容易分辨兩個世界。",
+  "critique": "公認的德語兒童文學經典，也有人認為後半寓意太明顯、節奏拖長，或批評作品鼓勵逃避現實，作者則持相反看法。書中有戰爭、死亡與親子疏離，幼童可能需要陪讀。1984 年的電影《大魔域》只改編前半部，安迪對改動極為不滿，公開與它劃清界線。",
+  "related": ["wizard-of-earthsea", "the-hobbit", "harry-potter-1", "little-prince", "sophies-world"],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": true,
+  "toc": {"status": "verified", "source": "https://de.wikipedia.org/wiki/Inhalt_und_Interpretation_der_Unendlichen_Geschichte"}
+}

@@ -1,0 +1,270 @@
+{
+ "id": "bernevig-topological",
+ "title": "拓樸絕緣體與拓樸超導體",
+ "originalTitle": "Topological Insulators and Topological Superconductors",
+ "author": "安德烈．伯內維格、泰勒．休斯",
+ "authorOriginal": "B. Andrei Bernevig、Taylor L. Hughes",
+ "year": 2013,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "condensed",
+ "classNo": "330",
+ "tags": [
+  "拓樸能帶",
+  "Berry 相位",
+  "陳數",
+  "Z2 不變量",
+  "Majorana",
+  "研究所教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "用晶格模型與明確計算，從 Berry 相位一路講到拓樸超導",
+ "guide": [
+  "兩個都有能隙的系統，為什麼有時無法在不關閉能隙的前提下互相連續變形？這個差別如何反映在邊界態與量子化響應上？本書以非交互作用能帶理論回答。",
+  "前段建立 Berry 相位、陳數與時間反演對稱，接著用磁場中的方格子、石墨烯與二能帶模型示範量子霍爾與陳絕緣體。中段進入量子自旋霍爾效應與三維拓樸絕緣體，討論 Z2 不變量的幾種算法與高維維度約化。最後處理拓樸超導與拓樸絕緣體表面的鄰近效應。",
+  "建議邊讀邊自己把模型對角化、畫出邊緣能譜。每遇到一個不變量，先弄清楚它受哪個對稱性保護、破壞對稱後會怎樣。"
+ ],
+ "philosophy": [
+  "作者偏好從具體的晶格與連續模型下手，讓拓樸性質在可以親手計算的例子裡顯現，抽象的分類理論放在其次。",
+  "取捨很清楚：以單粒子能帶為範圍，換取推導的完整與透明。交互作用造成的拓樸序與分數化現象基本上不在其中。"
+ ],
+ "keyPoints": [
+  {
+   "title": "幾何相位是起點",
+   "text": "布洛赫態在動量空間的 Berry 聯絡與曲率，是定義各種能帶拓樸量的基本工具。"
+  },
+  {
+   "title": "陳數與霍爾電導",
+   "text": "填滿能帶的 Berry 曲率在布里淵區積分得到整數陳數，霍爾電導為此整數乘上 e²/h。"
+  },
+  {
+   "title": "體邊對應",
+   "text": "體態不變量非零時，邊界上必然出現跨越能隙的態，其手性或對數由體態決定。"
+  },
+  {
+   "title": "時間反演與 Z2",
+   "text": "自旋 1/2 電子的 Kramers 簡併讓邊緣態可被保護，分類是二元的，具反演對稱時可由高對稱點的宇稱算出。"
+  },
+  {
+   "title": "Majorana 端態",
+   "text": "無自旋 p 波配對鏈的拓樸相在兩端各有一個零能 Majorana 模，合起來構成一個非局域費米子態。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "Berry 曲率",
+   "text": "Berry 聯絡的旋度，相當於參數空間中的等效磁場。"
+  },
+  {
+   "term": "陳絕緣體",
+   "text": "不需淨外加磁場、但時間反演被破壞而具有非零陳數的能帶絕緣體。"
+  },
+  {
+   "term": "Kramers 定理",
+   "text": "時間反演不變且總自旋為半整數的系統，每個能階至少二重簡併。"
+  },
+  {
+   "term": "量子自旋霍爾態",
+   "text": "二維時間反演不變的拓樸絕緣體，邊緣有成對反向傳播且自旋相關的通道。"
+  }
+ ],
+ "structureNote": "依 2013 年 Princeton 版的 18 章加附錄。泰勒．休斯參與合寫。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "導論",
+   "originalTitle": "Introduction",
+   "outline": "說明拓樸相與以對稱破缺分類的相有何不同，並交代本書的範圍。也簡述拓樸能帶理論的發展背景，以及後續章節會用到的幾類系統。",
+   "points": [
+    "以全域不變量區分相"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "Berry 相位",
+   "originalTitle": "Berry Phase",
+   "outline": "由絕熱演化導出幾何相位、Berry 聯絡與曲率，以二能階系統中的磁單極結構作例子。並討論波函數無法全域選定相位的情形。",
+   "points": [
+    "規範變換下的行為",
+    "簡併點是曲率的源"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "霍爾電導與陳數",
+   "originalTitle": "Hall Conductance and Chern Numbers",
+   "outline": "用線性響應推導霍爾電導，證明它等於填滿能帶的陳數，並說明非零陳數阻礙全域光滑規範。整數性因此對微小擾動穩定。",
+   "points": [
+    "TKNN 公式",
+    "量子化的拓樸來源"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "時間反演對稱",
+   "originalTitle": "Time-Reversal Symmetry",
+   "outline": "建立反么正算符對無自旋與自旋 1/2 系統的作用，推導 Kramers 定理及其對能帶的限制。這些性質是後面討論 Z2 分類的基礎。",
+   "points": [
+    "T² = -1 導致簡併",
+    "時間反演下霍爾電導為零"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "方格子上的磁場",
+   "originalTitle": "Magnetic Field on the Square Lattice",
+   "outline": "以磁平移群與 Hofstadter 問題分析有理磁通下的能帶分裂與簡併。磁通使原本的平移算符彼此不再對易。",
+   "points": [
+    "磁單位胞",
+    "Harper 方程"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "霍爾電導與邊緣模",
+   "originalTitle": "Hall Conductance and Edge Modes: The Bulk-Edge Correspondence",
+   "outline": "藉由磁通插入的論證與圓柱幾何的能譜，建立體態陳數和手性邊緣態之間的關係。邊緣態的穩定性來自體內的拓樸量。",
+   "points": [
+    "Laughlin 規範論證",
+    "邊緣態數目對應陳數"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "石墨烯",
+   "originalTitle": "Graphene",
+   "outline": "分析蜂巢晶格的 Dirac 錐、保護它的對稱性，以及不同質量項開出能隙後的拓樸性質。也比較不同質量項對兩個谷的影響。",
+   "points": [
+    "反演與時間反演保護 Dirac 點",
+    "Haldane 模型"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "陳絕緣體的簡單模型",
+   "originalTitle": "Simple Models for the Chern Insulator",
+   "outline": "用二維 Dirac 哈密頓量與方格子二能帶模型，追蹤參數改變時能隙閉合如何改變陳數。這類模型是後面各種拓樸絕緣體的基本組件。",
+   "points": [
+    "每個 Dirac 點貢獻半整數",
+    "相變發生在能隙閉合處"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "時間反演不變的拓樸絕緣體",
+   "originalTitle": "Time-Reversal-Invariant Topological Insulators",
+   "outline": "介紹 Kane-Mele 模型與 HgTe 量子井的 BHZ 模型，說明螺旋邊緣態及其實驗實現。也說明量子井厚度如何控制能帶次序與相變。",
+   "points": [
+    "能帶反轉",
+    "背向散射受時間反演禁止"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "Z2 不變量",
+   "originalTitle": "Z2 Invariants",
+   "outline": "從 Pfaffian 零點與時間反演極化等角度定義二維絕緣體的 Z2 指標。並說明它們在實際模型中如何計算。",
+   "points": [
+    "不同定義彼此等價",
+    "奇偶性決定邊緣態保護"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "不同維度的能帶交叉",
+   "originalTitle": "Crossings in Different Dimensions",
+   "outline": "依對稱性計算能階交叉需要調整的參數數目，用以分析拓樸相變如何發生。時間反演與反演對稱會改變所需的參數個數。",
+   "points": [
+    "餘維度論證",
+    "Weyl 型交叉"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "具反演對稱的時間反演拓樸絕緣體",
+   "originalTitle": "Time-Reversal Topological Insulators with Inversion Symmetry",
+   "outline": "利用時間反演不變動量上佔據態的宇稱本徵值，簡化 Z2 不變量的計算，並推廣到三維。因此只需少數幾個動量點的資訊即可判斷拓樸性質。",
+   "points": [
+    "Fu-Kane 宇稱判據",
+    "強與弱拓樸絕緣體"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "高維的量子霍爾效應與陳絕緣體",
+   "originalTitle": "Quantum Hall Effect and Chern Insulators in Higher Dimensions",
+   "outline": "建構四維陳絕緣體，以第二陳數描述其非線性電磁響應與三維邊界態。它是下一章維度約化的母理論。重點在寫出其作用量。",
+   "points": [
+    "第二陳數"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "由四維到三維的維度約化",
+   "originalTitle": "Dimensional Reduction of 4-D Chern Insulators to 3-D Time-Reversal Insulators",
+   "outline": "把四維理論約化得到三維與二維時間反演不變絕緣體，推導拓樸磁電響應的場論。約化後的作用量可解釋表面的半整數量子霍爾響應。",
+   "points": [
+    "軸子角 θ = π",
+    "磁電效應量子化"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "Z2 拓樸不變量的實驗後果",
+   "originalTitle": "Experimental Consequences of the Z2 Topological Invariant",
+   "outline": "討論量子自旋霍爾邊緣傳輸與拓樸絕緣體表面態可觀測到的訊號。也說明哪些訊號能區分拓樸與尋常的表面態。量子化的邊緣傳導是主要例子。",
+   "points": [
+    "量子化邊緣電導",
+    "表面單一 Dirac 錐"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "一維與二維的拓樸超導體",
+   "originalTitle": "Topological Superconductors in One and Two Dimensions",
+   "outline": "用 BdG 形式分析 Kitaev 鏈與手性 p 波超導體，說明端點與渦旋中的 Majorana 零模。",
+   "points": [
+    "粒子電洞冗餘",
+    "渦旋零模與非阿貝爾統計"
+   ]
+  },
+  {
+   "no": "第 17 章",
+   "title": "時間反演不變的拓樸超導體",
+   "originalTitle": "Time-Reversal-Invariant Topological Superconductors",
+   "outline": "推廣到保有時間反演對稱的超導體，分析其成對的邊界 Majorana 態與對應的不變量。並以具體的晶格或連續模型展示其能譜。",
+   "points": [
+    "螺旋 Majorana 邊緣態"
+   ]
+  },
+  {
+   "no": "第 18 章",
+   "title": "拓樸絕緣體表面的超導與磁性鄰近效應",
+   "originalTitle": "Superconductivity and Magnetism in Proximity to Topological Insulator Surfaces",
+   "outline": "在拓樸絕緣體的邊緣與表面引入超導或磁性能隙，研究不同區域交界處出現的束縛態與一維通道。這些構造是在固態系統中尋找 Majorana 模的常見途徑。",
+   "points": [
+    "超導渦旋中的 Majorana 模",
+    "磁性區界的手性通道"
+   ]
+  }
+ ],
+ "forWhom": "做凝態理論或拓樸材料實驗的研究生。需要量子力學、固態能帶理論與二次量子化，線性響應有基礎更好。",
+ "howToRead": "第 2–4、6、8 章是基礎，接著讀第 9、10、12 章。高維與約化（13、14 章）可依興趣跳過。超導部分從第 16 章讀起即可。",
+ "critique": "以 2013 年為界，拓樸晶體絕緣體、高階拓樸、拓樸半金屬與對稱指標等發展涵蓋很少。交互作用對分類的改變幾乎未談。公式與符號慣例建議自行驗算。書中寄望的 Majorana 實驗證據，後來仍有爭議。",
+ "related": [
+  "altland-simons",
+  "girvin-yang-condensed-matter",
+  "ashcroft-mermin",
+  "tinkham-superconductivity",
+  "wen-many-body-field-theory"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "partial",
+  "source": "https://oeaw.ac.at/resources/Record/9781400846733/TOC"
+ }
+}

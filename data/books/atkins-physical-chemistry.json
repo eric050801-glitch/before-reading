@@ -1,0 +1,280 @@
+{
+ "id": "atkins-physical-chemistry",
+ "title": "物理化學",
+ "originalTitle": "Atkins' Physical Chemistry",
+ "author": "彼得．阿特金斯等",
+ "authorOriginal": "Peter Atkins、Julio de Paula、James Keeler",
+ "year": 1978,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "chemistry",
+ "classNo": "340",
+ "tags": [
+  "熱力學",
+  "量子化學",
+  "光譜學",
+  "化學動力學",
+  "大學教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "用熱力學、量子理論與動力學解釋化學現象的標準教科書",
+ "guide": [
+  "反應往哪個方向走、走多快，分子為什麼是那個形狀、又吸收哪些波長的光？物理化學用少數幾條物理原理回答這些問題，這本書是這門課最常見的教材之一，許多化學系用它上完整學年。",
+  "內容大致分三塊。第一塊是熱力學、相平衡與化學平衡；第二塊是量子理論、原子與分子結構、光譜和統計熱力學；第三塊是分子運動、反應動力學與固體表面過程。近年版本把全書切成「主題」與更小的單元，單元之間盡量可獨立閱讀，授課順序可以調動。",
+  "讀的時候要分清兩種語言：熱力學只談巨觀的狀態函數，不需假設分子存在；量子與統計力學則從分子能階出發。統計熱力學那一部分正是兩者的橋梁，值得特別花時間。每推出一條式子，也記下它假設了理想氣體、理想溶液還是平衡態。"
+ ],
+ "philosophy": [
+  "作者的信念是化學現象可以由物理定律理解。數學是必要的工具，但每條式子都應回到分子層次的圖像，讓學生知道符號代表什麼、何時可以使用。",
+  "編排上走模組化路線，重要推導與所需數學另設專欄，附大量例題與自我檢查。好處是容易查找、方便教師調整順序，代價是原本連貫的敘事被切得較碎。"
+ ],
+ "keyPoints": [
+  {
+   "title": "狀態函數",
+   "text": "內能、焓、熵與 Gibbs 自由能只依賴狀態，讓複雜過程可以拆成方便計算的路徑。"
+  },
+  {
+   "title": "化學勢",
+   "text": "定溫定壓下物質由化學勢高處流向低處，相變、混合與化學平衡都能用同一條件描述。"
+  },
+  {
+   "title": "量子化能階",
+   "text": "平移、轉動、振動與電子能階的間距不同，對應不同波段的光譜。"
+  },
+  {
+   "title": "配分函數",
+   "text": "由分子能階計算配分函數，即可得到熱力學量與平衡常數，把微觀和巨觀接起來。"
+  },
+  {
+   "title": "速率與機制",
+   "text": "速率定律由實驗決定，反應機制需能推出它。過渡態理論提供速率常數的分子解釋。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "Gibbs 自由能",
+   "text": "G = H − TS。定溫定壓下自發過程使 G 減少，平衡時 G 達極小。"
+  },
+  {
+   "term": "分子軌域",
+   "text": "分布於整個分子的單電子波函數，常以原子軌域線性組合近似。"
+  },
+  {
+   "term": "Boltzmann 分布",
+   "text": "熱平衡下某能階的佔據數正比於簡併度乘以 exp(−E/kT)。"
+  },
+  {
+   "term": "活化能",
+   "text": "速率常數隨溫度變化的 Arrhenius 參數，反映反應需越過的能量門檻。"
+  }
+ ],
+ "structureNote": "依第 12 版的 19 個「主題」（Focus），每個主題下再分若干單元。作者為 Atkins、de Paula 與 Keeler。早期版本章節配置不同。",
+ "chapterUnit": "主題",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "主題 1",
+   "title": "氣體的性質",
+   "originalTitle": "The Properties of Gases",
+   "outline": "從理想氣體定律與分子運動論出發，再以壓縮因子和 van der Waals 方程描述真實氣體。臨界現象與對應狀態原理也在此出現。",
+   "points": [
+    "分子速率分布",
+    "分子間作用造成偏差"
+   ]
+  },
+  {
+   "no": "主題 2",
+   "title": "熱力學第一定律",
+   "originalTitle": "The First Law",
+   "outline": "定義功、熱、內能與焓，處理熱容量與熱化學，並用偏微分關係描述狀態函數。熱化學部分用 Hess 定律組合各種反應焓。",
+   "points": [
+    "定壓熱量等於焓變",
+    "絕熱膨脹"
+   ]
+  },
+  {
+   "no": "主題 3",
+   "title": "第二與第三定律",
+   "originalTitle": "The Second and Third Laws",
+   "outline": "以熵判斷自發方向，計算各類過程的熵變，再引入 Helmholtz 與 Gibbs 自由能。並討論熱機效率與絕對零度附近的行為。",
+   "points": [
+    "第三定律給出絕對熵",
+    "Maxwell 關係式"
+   ]
+  },
+  {
+   "no": "主題 4",
+   "title": "純物質的物理變化",
+   "originalTitle": "Physical Transformations of Pure Substances",
+   "outline": "用化學勢解讀相圖與相界線，討論相變的熱力學分類。也比較一階與連續相變在熱力學量上的差異。相穩定性由此判斷。",
+   "points": [
+    "Clapeyron 方程",
+    "臨界點與三相點"
+   ]
+  },
+  {
+   "no": "主題 5",
+   "title": "簡單混合物",
+   "originalTitle": "Simple Mixtures",
+   "outline": "以偏莫耳量與化學勢處理溶液、依數性質和二元相圖，並引入活性。二元系統的蒸餾與液固相圖是主要應用例子。",
+   "points": [
+    "Raoult 與 Henry 定律",
+    "非理想性用活性修正"
+   ]
+  },
+  {
+   "no": "主題 6",
+   "title": "化學平衡",
+   "originalTitle": "Chemical Equilibrium",
+   "outline": "由反應 Gibbs 能得到平衡常數，分析溫度與壓力的影響，再延伸到電化學電池與電極電位。由此可預測反應在不同條件下的平衡組成。",
+   "points": [
+    "van 't Hoff 方程",
+    "Nernst 方程"
+   ]
+  },
+  {
+   "no": "主題 7",
+   "title": "量子理論",
+   "originalTitle": "Quantum Theory",
+   "outline": "介紹量子現象的起源、波函數與算符，求解平移、振動與轉動的模型系統。同時整理量子力學的基本假設與不確定原理。",
+   "points": [
+    "盒中粒子與穿隧",
+    "諧振子與球諧函數"
+   ]
+  },
+  {
+   "no": "主題 8",
+   "title": "原子結構與光譜",
+   "originalTitle": "Atomic Structure and Spectra",
+   "outline": "解氫原子，再以軌域近似討論多電子原子、週期性、項符號與選擇律。原子光譜的精細結構也由此解釋。也用到微擾理論。",
+   "points": [
+    "屏蔽與穿透效應",
+    "自旋軌道耦合"
+   ]
+  },
+  {
+   "no": "主題 9",
+   "title": "分子結構",
+   "originalTitle": "Molecular Structure",
+   "outline": "比較價鍵與分子軌域理論，處理雙原子與多原子分子，並簡介計算化學。雙原子分子的能階圖用來說明磁性與鍵強。",
+   "points": [
+    "鍵級與成鍵軌域",
+    "Hückel 近似"
+   ]
+  },
+  {
+   "no": "主題 10",
+   "title": "分子對稱性",
+   "originalTitle": "Molecular Symmetry",
+   "outline": "以對稱操作與點群分類分子，用特徵表判斷軌域重疊與光譜躍遷是否允許。群論讓許多積分不必計算即可判定為零。",
+   "points": [
+    "不可約表示"
+   ]
+  },
+  {
+   "no": "主題 11",
+   "title": "分子光譜",
+   "originalTitle": "Molecular Spectroscopy",
+   "outline": "討論轉動、振動、Raman 與電子光譜，以及激發態的衰減與雷射。譜線寬度與強度的來源也有說明。多原子分子亦同。",
+   "points": [
+    "選擇律由躍遷偶極決定",
+    "Franck-Condon 原理"
+   ]
+  },
+  {
+   "no": "主題 12",
+   "title": "磁共振",
+   "originalTitle": "Magnetic Resonance",
+   "outline": "說明 NMR 的化學位移與偶合、脈衝技術與弛豫，以及電子順磁共振。二維與固態技術的概念亦有介紹。Overhauser 效應亦在內。",
+   "points": [
+    "自旋在磁場中的能階分裂",
+    "Fourier 轉換 NMR"
+   ]
+  },
+  {
+   "no": "主題 13",
+   "title": "統計熱力學",
+   "originalTitle": "Statistical Thermodynamics",
+   "outline": "由 Boltzmann 分布與配分函數導出熱力學量，計算氣體性質與平衡常數。熱容量與殘餘熵是典型的應用。",
+   "points": [
+    "正則系綜",
+    "統計熵"
+   ]
+  },
+  {
+   "no": "主題 14",
+   "title": "分子間作用",
+   "originalTitle": "Molecular Interactions",
+   "outline": "從電偶極矩與極化率談各種分子間力，以及液體和大分子的相關性質。也涉及液體表面張力與高分子的構形。也討論自組裝結構。",
+   "points": [
+    "色散力",
+    "氫鍵"
+   ]
+  },
+  {
+   "no": "主題 15",
+   "title": "固體",
+   "originalTitle": "Solids",
+   "outline": "介紹晶體結構與繞射、鍵結類型，以及固體的力學、電、磁與光學性質。半導體與超導等電子性質亦在其中。液晶與軟物質也略提。",
+   "points": [
+    "Bragg 定律",
+    "能帶與導電性"
+   ]
+  },
+  {
+   "no": "主題 16",
+   "title": "分子運動",
+   "originalTitle": "Molecules in Motion",
+   "outline": "以動力論處理氣體的擴散、熱傳與黏滯，再看液體中離子的遷移與擴散方程。電導率的量測用來推得離子的遷移率。",
+   "points": [
+    "Stokes-Einstein 關係"
+   ]
+  },
+  {
+   "no": "主題 17",
+   "title": "化學動力學",
+   "originalTitle": "Chemical Kinetics",
+   "outline": "由實驗決定速率定律，積分分析濃度隨時間的變化，建立反應機制、連鎖反應、酵素與光化學動力學。速率常數與平衡常數的關係也一併說明。",
+   "points": [
+    "穩態近似",
+    "Michaelis-Menten 機制"
+   ]
+  },
+  {
+   "no": "主題 18",
+   "title": "反應動態學",
+   "originalTitle": "Reaction Dynamics",
+   "outline": "用碰撞理論、擴散控制與過渡態理論解釋速率常數，並討論分子束實驗、位能面與電子轉移。溶液中反應的離子強度效應亦在範圍內。",
+   "points": [
+    "Eyring 方程",
+    "Marcus 理論"
+   ]
+  },
+  {
+   "no": "主題 19",
+   "title": "固體表面的過程",
+   "originalTitle": "Processes at Solid Surfaces",
+   "outline": "討論表面的結構與吸附、等溫線、異相催化和電極上的反應。也介紹研究表面組成與結構的實驗技術。也涉及腐蝕與電池。",
+   "points": [
+    "Langmuir 等溫線",
+    "Butler-Volmer 方程"
+   ]
+  }
+ ],
+ "forWhom": "化學、化工、材料與生科相關科系學生。需要普通化學、普通物理與多變數微積分，碰過微分方程更順。",
+ "howToRead": "搭配課程按主題讀，例題先自己算。物理系背景的人可快讀主題 7、8，重心放在熱力學應用、光譜與動力學。部分院校使用分冊版。",
+ "critique": "常見意見是模組化後脈絡零碎、數學步驟省略，自學者不易看出整體邏輯。熱力學與量子部分的嚴謹程度低於物理系的專門教科書。版本之間章節與習題編號變動大，作業要對版次。",
+ "related": [
+  "tro-chemistry",
+  "zumdahl-chemical-principles",
+  "halliday-fundamentals-of-physics",
+  "lehninger-biochemistry",
+  "clayden-organic"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "partial",
+  "source": "https://www.oup.com.au/books/higher-education/science/9780198847816-atkins-physical-chemistry"
+ }
+}

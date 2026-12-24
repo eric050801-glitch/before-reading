@@ -1,0 +1,288 @@
+{
+ "id": "koch-biophysics-of-computation",
+ "title": "計算的生物物理學",
+ "originalTitle": "Biophysics of Computation: Information Processing in Single Neurons",
+ "author": "克里斯多夫．柯霍",
+ "authorOriginal": "Christof Koch",
+ "year": 1999,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "neuro",
+ "classNo": "390",
+ "tags": [
+  "生物物理",
+  "樹突運算",
+  "纜線理論",
+  "離子通道",
+  "突觸"
+ ],
+ "difficulty": 3,
+ "oneLiner": "單一神經元遠比開關複雜，它的樹突、突觸與通道本身就能做運算。",
+ "guide": [
+  "這本書的問題很具體：一個神經細胞能做哪些運算，靠的是哪些物理機制。類神經網路常把神經元當成加總後過門檻的單元，作者逐一檢查這個簡化漏掉了什麼。",
+  "前半從細胞膜方程式出發，經纜線理論、樹突樹與突觸輸入，走到霍奇金與赫胥黎模型和各種離子通道。後半處理鈣的擴散與緩衝、樹突棘、可塑性、簡化模型、隨機性、叢發放電，以及樹突上的非線性事件。",
+  "閱讀時可以一直追問兩件事：某個機制在生理參數下能不能真的實現某種運算，例如乘法、否決或方向選擇；又有哪些實驗證據支持神經系統確實這樣用。作者對這兩點通常分開交代，可行不代表已被證實。"
+ ],
+ "philosophy": [
+  "作者主張要理解大腦的資訊處理，必須認真看待生物硬體。膜、通道、化學擴散各有時間與空間尺度，它們限制也擴充了神經元能做的事。",
+  "取徑是物理學式的：先建立可分析的方程式，用估算確認數量級，再以數值模擬補足。重點放在運算意義，而非羅列分子細節。"
+ ],
+ "keyPoints": [
+  {
+   "title": "膜是漏電電容",
+   "text": "膜電位的變化受膜電容與電導支配，時間常數決定神經元整合輸入的時間範圍，是理解後面各章的起點。"
+  },
+  {
+   "title": "樹突不是等電位",
+   "text": "訊號沿樹突傳播時會衰減、延遲、變形，輸入落在哪裡會影響它對細胞本體的作用。"
+  },
+  {
+   "title": "突觸改變電導",
+   "text": "突觸輸入打開通道而非單純注入電流，因此多個輸入之間會非線性交互作用，例如抑制性分流可以局部否決興奮。"
+  },
+  {
+   "title": "通道提供非線性",
+   "text": "電壓與鈣依賴的電流決定放電型態、適應與叢發，也讓樹突能產生局部的主動事件。"
+  },
+  {
+   "title": "化學也在運算",
+   "text": "鈣離子的擴散、緩衝與結合形成另一套較慢的訊號系統，和可塑性密切相關。"
+  },
+  {
+   "title": "雜訊無法忽略",
+   "text": "通道開關與突觸傳遞帶有隨機性，影響脈衝時間的可靠度，也限制運算的精確度。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "長度常數",
+   "text": "穩定輸入下，膜電位沿無限長纜線衰減到原值約 37% 的距離。"
+  },
+  {
+   "term": "分流抑制",
+   "text": "反轉電位接近靜止電位的抑制性突觸，主要靠增加膜電導削弱附近的興奮性訊號。"
+  },
+  {
+   "term": "輸入電阻",
+   "text": "穩定狀態下電壓變化與注入電流的比值，決定同樣電流能推動膜電位多少。"
+  },
+  {
+   "term": "樹突棘",
+   "text": "樹突表面的微小突起，許多興奮性突觸位於其上，能把鈣訊號侷限在局部。"
+  },
+  {
+   "term": "相位平面分析",
+   "text": "把兩個狀態變數畫在平面上，由零等值線與固定點判斷放電、靜止或振盪。"
+  }
+ ],
+ "structureNote": "依 Oxford University Press 版（1999 年，2004 年平裝本），共 21 章：先被動膜與樹突，再主動電流與化學訊號，最後討論簡化模型、隨機性、樹突非線性與總結。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "膜方程式",
+   "originalTitle": "The Membrane Equation",
+   "outline": "以單一區室建立等效電路，說明靜止電位、膜時間常數，以及電流與突觸電導輸入下的反應。後面各章的模型都由這條方程式擴充而來。",
+   "points": [
+    "時間常數決定整合快慢"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "線性纜線理論",
+   "originalTitle": "Linear Cable Theory",
+   "outline": "把神經纖維視為分布式的電阻電容系統，推導纜線方程式，討論長度常數與不同邊界條件下的解。也比較不同頻率的訊號衰減快慢。",
+   "points": [
+    "訊號隨距離衰減並延遲"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "被動樹突樹",
+   "originalTitle": "Passive Dendritic Trees",
+   "outline": "把纜線理論推廣到分支結構，分析樹狀形態的輸入與轉移阻抗，以及可化簡成等效圓柱的條件。同時討論輸入落在遠端時的效果。",
+   "points": [
+    "位置決定輸入的影響力"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "突觸輸入",
+   "originalTitle": "Synaptic Input",
+   "outline": "介紹化學與電性突觸，興奮與抑制性受體的時間特性，並說明以電導變化描述突觸為何重要。兩類突觸的反轉電位與快慢各不相同。",
+   "points": [
+    "電導輸入使加總呈非線性"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "被動樹突樹中的突觸交互作用",
+   "originalTitle": "Synaptic Interactions in a Passive Dendritic Tree",
+   "outline": "分析多個突觸在樹突上如何互相影響，特別是分流抑制能否實現帶有否決性質的邏輯運算與方向選擇。比較興奮與抑制放在不同位置的結果。",
+   "points": [
+    "抑制放在路徑上效果最明顯"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "動作電位的霍奇金與赫胥黎模型",
+   "originalTitle": "The Hodgkin-Huxley Model of Action-Potential Generation",
+   "outline": "說明鈉、鉀電導的閘門變數如何由電壓鉗實驗定出，模型怎樣產生並傳導動作電位。也交代模型哪些地方是由資料擬合出來的。",
+   "points": [
+    "閾值由動力學產生"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "神經興奮性的相空間分析",
+   "originalTitle": "Phase Space Analysis of Neuronal Excitability",
+   "outline": "將多變數模型化簡成二維系統，用相平面解釋興奮性、閾值與重複放電的出現。零等值線與固定點是主要的分析工具。",
+   "points": [
+    "二維化簡保留定性行為"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "離子通道",
+   "originalTitle": "Ionic Channels",
+   "outline": "從單一通道的開關行為出發，以馬可夫動力學模型連結微觀隨機事件與巨觀電流。並介紹通道開關時間的統計分布。",
+   "points": [
+    "巨觀電流是大量通道的平均"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "超越霍奇金與赫胥黎：鈣與鈣依賴鉀電流",
+   "originalTitle": "Beyond Hodgkin and Huxley: Calcium and Calcium-Dependent Potassium Currents",
+   "outline": "介紹鈣電流、多種鉀電流與其他電導，說明它們如何塑造放電頻率與適應現象。鈣離子進入細胞也使電訊號與化學訊號相連。",
+   "points": [
+    "多種電流共同決定放電型態"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "電壓依賴電流的線性化",
+   "originalTitle": "Linearizing Voltage-Dependent Currents",
+   "outline": "在小幅擾動下把主動電流近似為線性元件，說明膜為何能出現類似電感的行為與共振。這個近似讓纜線理論可以繼續使用。",
+   "points": [
+    "主動膜可有頻率選擇性"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "擴散、緩衝與結合",
+   "originalTitle": "Diffusion, Buffering, and Binding",
+   "outline": "建立細胞內鈣等分子的反應擴散方程式，分析緩衝蛋白如何限制訊號的範圍與持續時間。也說明擴散距離與時間之間的平方關係。",
+   "points": [
+    "化學訊號比電訊號侷限且緩慢"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "樹突棘",
+   "originalTitle": "Dendritic Spines",
+   "outline": "檢視棘的幾何與電學性質，以及棘頸對電訊號和鈣濃度的影響，討論它的可能功能。棘可能讓單一突觸的生化事件彼此隔開。",
+   "points": [
+    "棘頸影響鈣訊號的隔離"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "突觸可塑性",
+   "originalTitle": "Synaptic Plasticity",
+   "outline": "整理短期易化與抑制、長期增強與減弱等現象，以及它們可支撐的學習規則與運算功能。並討論突觸前後活動的時間順序有何影響。",
+   "points": [
+    "不同時間尺度的可塑性並存"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "單一神經元的簡化模型",
+   "originalTitle": "Simplified Models of Individual Neurons",
+   "outline": "比較放電率單元、整合放電模型及其變形，說明各自保留與捨棄哪些生物性質。也比較它們重現放電行為的能力。",
+   "points": [
+    "簡化模型依問題挑選"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "單細胞的隨機模型",
+   "originalTitle": "Stochastic Models of Single Cells",
+   "outline": "用隨機過程描述脈衝序列，探討大量隨機突觸輸入下放電的不規則性從何而來。興奮與抑制的平衡是討論重點之一。",
+   "points": [
+    "不規則放電可來自輸入起伏"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "叢發放電細胞",
+   "originalTitle": "Bursting Cells",
+   "outline": "說明哪些電流組合與形態會產生成串脈衝，以及叢發可能傳遞的訊息。同時比較不同類型細胞的例子，以及叢發相對於單一脈衝有何特別之處。",
+   "points": [
+    "叢發是一種特殊的輸出模式"
+   ]
+  },
+  {
+   "no": "第 17 章",
+   "title": "輸入電阻、時間常數與脈衝起始",
+   "originalTitle": "Input Resistance, Time Constants, and Spike Initiation",
+   "outline": "考慮主動電流後重新檢視幾個常用的量，並討論動作電位在細胞何處起始。這些量在主動膜上會隨電壓改變。起始位置多與軸突有關。",
+   "points": [
+    "常用參數並非固定值"
+   ]
+  },
+  {
+   "no": "第 18 章",
+   "title": "被動樹的突觸輸入",
+   "originalTitle": "Synaptic Input to a Passive Tree",
+   "outline": "分析大量背景突觸活動如何改變樹突的電學性質，進而影響時間整合與空間範圍。背景活動越強，有效時間常數通常越短。",
+   "points": [
+    "網路活動會改變神經元本身"
+   ]
+  },
+  {
+   "no": "第 19 章",
+   "title": "樹突樹中的電壓依賴事件",
+   "originalTitle": "Voltage-Dependent Events in the Dendritic Tree",
+   "outline": "討論樹突上的鈉、鈣與受體依賴的主動反應，脈衝的反向傳播，以及局部非線性可做的運算。這使單一細胞的運算能力大幅增加。",
+   "points": [
+    "樹突可分成半獨立的運算單位"
+   ]
+  },
+  {
+   "no": "第 20 章",
+   "title": "非傳統耦合",
+   "originalTitle": "Unconventional Coupling",
+   "outline": "介紹化學突觸以外的溝通方式，例如電場效應、可擴散的訊號分子與神經調節物質。這些方式的作用範圍與速度和突觸大不相同。",
+   "points": [
+    "訊號不一定經由突觸傳遞"
+   ]
+  },
+  {
+   "no": "第 21 章",
+   "title": "總結：用神經元做運算",
+   "originalTitle": "Computing with Neurons: A Summary",
+   "outline": "回顧各種生物物理機制能實現的基本運算，並列出尚待實驗回答的問題。也作為全書各機制的索引。並反思常用的神經元抽象。",
+   "points": [
+    "機制存在不等於已被利用"
+   ]
+  }
+ ],
+ "forWhom": "適合神經科學、物理、電機背景的研究生，特別是想做單細胞建模或神經形態硬體的人。需要微分方程、基本電路與細胞神經生理知識。",
+ "howToRead": "第 1–4、6 章是基礎，建議依序讀；其後可依興趣挑章。每章末的重點回顧適合先讀，用來決定要不要細看推導。想要較淺的編碼與網路視角，可搭配《理論神經科學》。",
+ "critique": "成書於 1990 年代末，之後雙光子造影、光遺傳學與樹突膜片鉗累積的大量樹突運算證據未能收入，通道分類與分子細節也有更新。許多運算機制在書中是理論上可行，活體中是否使用仍待驗證。網路層次的討論很少，篇幅大、數學密度高。",
+ "related": [
+  "gerstner-neuronal-dynamics",
+  "izhikevich-dynamical-systems-neuroscience",
+  "dayan-abbott-theoretical-neuroscience",
+  "kandel-principles-of-neural-science"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://www.eyrolles.com/Loisirs/Livre/biophysics-of-computation-9780195181999"
+ }
+}

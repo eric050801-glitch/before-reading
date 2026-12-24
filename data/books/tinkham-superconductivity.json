@@ -1,0 +1,206 @@
+{
+ "id": "tinkham-superconductivity",
+ "title": "超導導論",
+ "originalTitle": "Introduction to Superconductivity",
+ "author": "麥可．廷卡姆",
+ "authorOriginal": "Michael Tinkham",
+ "year": 1975,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "condensed",
+ "classNo": "330",
+ "tags": [
+  "超導",
+  "BCS 理論",
+  "Ginzburg-Landau",
+  "Josephson 效應",
+  "渦旋"
+ ],
+ "difficulty": 3,
+ "oneLiner": "緊扣實驗現象，講清楚 BCS、GL 與 Josephson 物理",
+ "guide": [
+  "零電阻與完全抗磁性從哪裡來？磁場、電流、溫度與樣品尺寸又如何破壞超導？本書把現象學理論與微觀理論放在一起，讓讀者知道遇到具體實驗時該用哪一個。",
+  "從歷史概觀與電動力學起步，接著以變分法和 Bogoliubov 變換建立 BCS 理論，再講 Ginzburg-Landau 理論及第二類超導體的渦旋。中段用兩章處理 Josephson 效應，之後是漲落、高溫超導、特殊主題與非平衡超導。",
+  "讀時可以留意幾個長度尺度（穿透深度、相干長度、平均自由程）的大小關係，多數行為的分類都由它們決定。另外注意每個公式是否只在臨界溫度附近成立。"
+ ],
+ "philosophy": [
+  "作者是實驗物理學家，重視能直接和量測比較的結果。推導做到足以理解適用條件為止，不追求多體形式的完整。",
+  "Ginzburg-Landau 理論在書中地位很高：它用序參量處理空間不均勻與磁場問題，比解微觀方程實用得多，再由微觀理論提供其係數的意義。"
+ ],
+ "keyPoints": [
+  {
+   "title": "電子配對",
+   "text": "吸引作用下費米海對 Cooper 對不穩定。BCS 基態是大量重疊配對的相干疊加，激發需要跨越能隙。"
+  },
+  {
+   "title": "相干因子",
+   "text": "準粒子躍遷矩陣元依微擾的時間反演性質相加或相消，解釋超音波衰減與核磁弛豫的不同溫度行為。"
+  },
+  {
+   "title": "兩類超導體",
+   "text": "GL 參數 κ 小於或大於 1/√2 決定界面能正負。第二類超導體允許磁通以量子化渦旋進入。"
+  },
+  {
+   "title": "相位即變量",
+   "text": "Josephson 電流由兩側序參量的相位差決定，直流電壓使相位隨時間演化並產生交流電流。"
+  },
+  {
+   "title": "小接面物理",
+   "text": "電容很小時充電能重要，相位成為量子變量，出現巨觀量子穿隧與庫侖阻塞。"
+  },
+  {
+   "title": "漲落不可忽略",
+   "text": "臨界溫度以上仍有短暫的配對漲落，影響電導與抗磁性，低維與高溫超導體中更明顯。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "相干長度",
+   "text": "序參量能發生顯著變化的特徵長度，乾淨與髒極限下數值不同。"
+  },
+  {
+   "term": "穿透深度",
+   "text": "磁場從表面向超導體內部衰減的特徵距離。"
+  },
+  {
+   "term": "磁通量子",
+   "text": "超導環或渦旋中的磁通以 h/2e 為單位，分母的 2e 反映配對電荷。"
+  },
+  {
+   "term": "磁通蠕動",
+   "text": "受釘扎的渦旋因熱擾動跳出位阱而緩慢移動，造成耗散與持續電流衰減。"
+  }
+ ],
+ "structureNote": "依第二版（1996，McGraw-Hill；2004 年由 Dover 重印）的 11 章：現象與電動力學、BCS、GL、渦旋、Josephson 效應、漲落、高溫超導與非平衡。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "歷史概觀",
+   "originalTitle": "Historical Overview",
+   "outline": "回顧零電阻、麥斯納效應、能隙與同位素效應等基本實驗，以及 London、Pippard、GL 到 BCS 的理論脈絡。",
+   "points": [
+    "兩類超導體的區分",
+    "各理論解決了什麼"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "超導體的電動力學",
+   "originalTitle": "Introduction to Electrodynamics of Superconductors",
+   "outline": "從 London 方程與 Pippard 非局域理論說明磁場穿透，討論臨界磁場與中間態。並說明非局域響應何時必須考慮。",
+   "points": [
+    "穿透深度",
+    "退磁效應與中間態"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "BCS 理論",
+   "originalTitle": "The BCS Theory",
+   "outline": "由 Cooper 問題出發建立基態與有限溫度理論，推導能隙方程和熱力學量，並用相干因子分析穿隧、超音波與電磁吸收。",
+   "points": [
+    "弱耦合下 2Δ(0) 約 3.5 kTc",
+    "態密度在能隙邊緣發散"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "Ginzburg-Landau 理論",
+   "originalTitle": "Ginzburg-Landau Theory",
+   "outline": "寫下序參量的自由能泛函與方程，應用於界面、薄膜臨界電流與磁場中的行為。序參量的振幅代表超導電子密度，相位梯度對應超流。",
+   "points": [
+    "κ 決定超導體類型",
+    "適用於 Tc 附近"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "傳統第二類超導體的磁性",
+   "originalTitle": "Magnetic Properties of Classic Type II Superconductors",
+   "outline": "計算上下臨界磁場、單一渦旋與渦旋晶格的結構，再討論磁通流阻、釘扎與蠕動。並解釋混合態中磁通與電流如何分布。",
+   "points": [
+    "Abrikosov 渦旋晶格",
+    "臨界電流由釘扎決定"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "Josephson 效應一",
+   "originalTitle": "Josephson Effect I: Basic Phenomena and Applications",
+   "outline": "導出直流與交流 Josephson 關係，用 RCSJ 模型分析接面動力學，並說明磁場干涉與 SQUID。",
+   "points": [
+    "傾斜洗衣板位能",
+    "SQUID 量測微弱磁通"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "Josephson 效應二",
+   "originalTitle": "Josephson Effect II: Phenomena Unique to Small Junctions",
+   "outline": "處理小電容接面中的熱活化與量子穿隧、相位與粒子數的不確定關係，以及充電效應。耗散環境對相位動力學的影響也在討論之內。",
+   "points": [
+    "巨觀量子穿隧",
+    "庫侖阻塞與單電子效應"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "傳統超導體的漲落效應",
+   "originalTitle": "Fluctuation Effects in Classic Superconductors",
+   "outline": "分析轉變點附近的漲落：細線的相位滑移、二維的渦旋對解束縛、Tc 以上的漲落抗磁與順電導。這些效應顯示平均場理論在何處失效。",
+   "points": [
+    "一維無嚴格零電阻",
+    "Aslamazov-Larkin 修正"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "高溫超導體",
+   "originalTitle": "The High-Temperature Superconductors",
+   "outline": "以層狀結構與各向異性為重點，介紹 Lawrence-Doniach 模型，以及渦旋液體、熔化和磁通運動等現象。",
+   "points": [
+    "相干長度短，漲落強",
+    "重點在磁性與渦旋行為"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "特殊主題",
+   "originalTitle": "Special Topics",
+   "outline": "以 Bogoliubov 自洽場方法處理不均勻系統，討論磁性雜質與無能隙超導，以及含時的 GL 理論。",
+   "points": [
+    "配對破壞參數",
+    "Bogoliubov-de Gennes 方程"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "非平衡超導",
+   "originalTitle": "Nonequilibrium Superconductivity",
+   "outline": "分析準粒子分布偏離平衡時的能隙變化、電荷不平衡與弛豫時間，以及相位滑移中心。也涉及超導體中穩態與脈衝擾動的實驗。",
+   "points": [
+    "微波可增強超導",
+    "類電子與類電洞支不平衡"
+   ]
+  }
+ ],
+ "forWhom": "研究超導、低溫或量子元件的研究生。需要量子力學、二次量子化基礎、電磁學與固態物理。",
+ "howToRead": "第 1–4 章必讀。做超導量子電路的人接著讀第 6、7 章，做材料與磁通的讀第 5、9 章。需要格林函數或強耦合理論時另找專書。",
+ "critique": "第二版定稿於 1990 年代中期，高溫超導的配對對稱性與機制、鐵基超導、拓樸超導與超導量子位元等後續進展沒有或只有早期樣貌。非傳統超導的微觀理論不在本書範圍。部分使用高斯制單位。",
+ "related": [
+  "ashcroft-mermin",
+  "altland-simons",
+  "bernevig-topological",
+  "girvin-yang-condensed-matter",
+  "marder-condensed-matter"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "partial",
+  "source": "https://valsec.barnesandnoble.com/w/introduction-to-superconductivity-michael-tinkham/1125800033"
+ }
+}

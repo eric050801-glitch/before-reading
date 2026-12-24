@@ -1,6 +1,6 @@
 import { catalog } from '../data.js';
 import * as store from '../store.js';
-import { esc } from '../ui.js';
+import { esc, categoryOptions } from '../ui.js';
 
 const LANGS = [['中文', 'zh'], ['英文', 'en'], ['日文', 'ja'], ['法文', 'fr'], ['德文', 'de'], ['西班牙文', 'es'], ['韓文', 'ko'], ['其他', '']];
 
@@ -11,7 +11,7 @@ export function render(el, _id, ctx) {
       <label for="a-title">書名</label><input id="a-title" class="field" name="title" maxlength="300" required>
       <label for="a-author">作者</label><input id="a-author" class="field" name="author" maxlength="300">
       <label for="a-lang">語言</label><select id="a-lang" class="field" name="language">${LANGS.map(([n]) => `<option>${n}</option>`).join('')}</select>
-      <label for="a-cat">分類</label><select id="a-cat" class="field" name="category">${catalog.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>
+      <label for="a-cat">分類</label><select id="a-cat" class="field" name="category">${categoryOptions(catalog.categories)}</select>
       <ul class="errors" role="alert"></ul>
       <div class="toolbar"><button class="btn">新增</button><a class="btn ghost" href="#mine">取消</a></div></form></div>`;
   el.onsubmit = (e) => {

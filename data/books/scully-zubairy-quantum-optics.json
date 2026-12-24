@@ -1,0 +1,307 @@
+{
+ "id": "scully-zubairy-quantum-optics",
+ "title": "量子光學",
+ "originalTitle": "Quantum Optics",
+ "author": "馬蘭．史考利、蘇海爾．祖拜里",
+ "authorOriginal": "Marlan O. Scully, M. Suhail Zubairy",
+ "year": 1997,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "quantum",
+ "classNo": "330",
+ "tags": [
+  "量子光學",
+  "雷射理論",
+  "相干態",
+  "光與原子",
+  "量子基礎"
+ ],
+ "difficulty": 3,
+ "oneLiner": "從光場量子化到雷射理論與量子力學基礎實驗的研究所教材。",
+ "guide": [
+  "這本書要回答：什麼時候光必須當作量子場，這會帶來哪些古典波動說不出的現象？兩位作者長期研究雷射與原子相干。",
+  "前三章建立光子、相干態、壓縮態與相空間分布。接著談干涉、原子與場的半古典和全量子作用、原子相干效應、阻尼理論與共振螢光，再用三章多發展雷射與微脈射理論。",
+  "末段把工具用到壓縮光產生、原子光學、貝爾定理、非破壞量測與互補性實驗。讀時可留意每個效應是否真的需要光子概念。",
+  "書中推導多半逐步寫出，每章附習題與文獻，適合做研究時回頭查某個模型。全書沒有太多實驗裝置細節，想知道器件怎麼搭，需要搭配實驗導向的資料。也可對照半古典結果找出分界。答案往往藏在高階關聯函數與雜訊裡。"
+ ],
+ "philosophy": [
+  "作者的取徑是同一物理用多種理論工具各做一遍：密度算符、福克－普朗克方程、海森堡－朗之萬方程、波函數方法，讓讀者比較各自的便利之處。",
+  "他們也相信量子光學是檢驗量子力學基礎的理想場所，因此把詮釋性問題接到具體的光學實驗上。讀者可依手上的問題挑選最省力的工具。"
+ ],
+ "keyPoints": [
+  {
+   "title": "相干態最接近古典光",
+   "text": "湮滅算符的本徵態，光子數呈卜瓦松分布，單模理想雷射常以它近似。光偵測實驗常以它作為古典與量子的分界基準。雷射輸出是典型參照。"
+  },
+  {
+   "title": "壓縮態",
+   "text": "一個正交分量的雜訊低於真空值，代價是另一分量增大。重力波干涉儀一類的精密量測因此受益。兩者乘積仍受不確定關係限制。"
+  },
+  {
+   "title": "二階關聯區分光源",
+   "text": "光子反聚束無法用古典隨機場解釋。同時到達兩個偵測器的機率可以低於隨機水準。共振螢光是代表例子。"
+  },
+  {
+   "title": "原子相干改變光學性質",
+   "text": "相干布居可抑制吸收，使不需布居反轉的增益成為可能。介質的折射率與群速度也會大幅改變。"
+  },
+  {
+   "title": "阻尼伴隨漲落",
+   "text": "系統耦合到熱庫時，耗散和雜訊必須一起出現。主方程與朗之萬方程是描述這點的兩種寫法。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "格勞伯－蘇達香 P 表示",
+   "text": "用相干態展開密度算符的分布，出現負值或高度奇異代表非古典光。"
+  },
+  {
+   "term": "傑恩斯－卡明斯模型",
+   "text": "單一二能階原子與單一腔模式耦合的可解模型。"
+  },
+  {
+   "term": "電磁誘發透明",
+   "text": "控制光造成的量子干涉讓原本被吸收的探測光通過。"
+  },
+  {
+   "term": "主方程",
+   "text": "約化密度算符在熱庫影響下的演化方程。"
+  },
+  {
+   "term": "量子非破壞量測",
+   "text": "重複量測某一量時不因量測本身改變它的後續值。"
+  }
+ ],
+ "structureNote": "依劍橋大學出版社 1997 年版，共二十一章。章名為中譯。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "輻射的量子理論",
+   "originalTitle": "Quantum Theory of Radiation",
+   "outline": "量子化自由電磁場，引入光子數態與場算符，說明真空漲落，並以蘭姆位移作為其可觀測後果的例子。章中也交代規範選擇與模式展開的做法。",
+   "points": [
+    "每個模式是一個諧振子",
+    "真空場有漲落"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "輻射場的相干態與壓縮態",
+   "originalTitle": "Coherent and Squeezed States of the Radiation Field",
+   "outline": "由古典電流產生相干態，討論其性質，再定義壓縮算符與多模壓縮，分析正交分量的雜訊。並說明壓縮態在相空間中呈橢圓形分布。",
+   "points": [
+    "相干態超完備",
+    "壓縮重新分配不確定度"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "量子分布理論與部分相干輻射",
+   "originalTitle": "Quantum Distribution Theory and Partially Coherent Radiation",
+   "outline": "建立 P、Q 與維格納等表示，將算符期望值化為相空間積分，描述熱光與部分相干場。同時舉例說明各分布在實際計算中的便利。",
+   "points": [
+    "不同表示對應不同算符排序",
+    "負值是非古典性的訊號"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "場－場與光子－光子干涉",
+   "originalTitle": "Field–Field and Photon–Photon Interferometry",
+   "outline": "比較一階與二階相干，分析楊氏與漢伯里布朗－特維斯實驗、光偵測理論和雜訊受限的干涉儀。零差與外差偵測的原理也在此說明。",
+   "points": [
+    "一階干涉看不出光子統計",
+    "二階關聯揭露量子性"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "原子－場交互作用：半古典理論",
+   "originalTitle": "Atom–Field Interaction: Semiclassical Theory",
+   "outline": "原子量子化而光場視為古典，推導拉比振盪、密度矩陣方程、馬克士威－薛丁格方程與半古典雷射理論。也推導光子回波等瞬態現象的描述。",
+   "points": [
+    "許多現象不需量子化光場",
+    "弛豫項決定線寬"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "原子－場交互作用：量子理論",
+   "originalTitle": "Atom–Field Interaction: Quantum Theory",
+   "outline": "量子化場後研究傑恩斯－卡明斯模型、崩塌與復甦，並用韋斯科普夫－維格納理論處理自發放射。章中並分析雙光子串級放射的關聯。",
+   "points": [
+    "復甦來自光子數離散",
+    "自發放射源於耦合到多個模式"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "無反轉雷射與其他原子相干效應",
+   "originalTitle": "Lasing without Inversion and Other Effects of Atomic Coherence",
+   "outline": "分析三能階系統中的相干布居囚禁、電磁誘發透明、無反轉放大與折射率增強。相關的量子拍也用同一套語言處理。",
+   "points": [
+    "量子路徑可相消干涉",
+    "相干可改變吸收與放射的平衡"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "量子阻尼理論：密度算符與波函數方法",
+   "originalTitle": "Quantum Theory of Damping: Density Operator and Wave Function Approach",
+   "outline": "消去熱庫自由度得到主方程，轉成相空間的演化方程，並介紹量子跳躍式的波函數模擬。也比較熱庫、壓縮熱庫與相敏放大的差別。",
+   "points": [
+    "馬可夫近似假設熱庫記憶短",
+    "軌跡平均回到主方程"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "量子阻尼理論：海森堡－朗之萬方法",
+   "originalTitle": "Quantum Theory of Damping: Heisenberg–Langevin Approach",
+   "outline": "在算符運動方程中加入阻尼與量子雜訊力，用量子回歸定理計算多時間關聯。並以雜訊關聯函數檢驗漲落與耗散的關係。",
+   "points": [
+    "雜訊力保住對易關係",
+    "關聯函數可由平均值方程推得"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "共振螢光",
+   "originalTitle": "Resonance Fluorescence",
+   "outline": "研究受強場驅動的二能階原子，計算散射光譜的三峰結構與光子反聚束。也說明彈性與非彈性散射成分的區別。並由量子回歸定理取得光譜。",
+   "points": [
+    "強驅動出現莫勒三重峰",
+    "單原子不能同時放出兩個光子"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "雷射量子理論：密度算符方法",
+   "originalTitle": "Quantum Theory of the Laser: Density Operator Approach",
+   "outline": "推導雷射場的主方程，分析閾值上下的光子統計、相位擴散與自然線寬。章中還比較雷射場與相干態的異同。也交代近似條件。",
+   "points": [
+    "遠高於閾值時趨近卜瓦松統計",
+    "線寬來自自發放射造成的相位漂移"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "雷射量子理論：海森堡－朗之萬方法",
+   "originalTitle": "Quantum Theory of the Laser: Heisenberg–Langevin Approach",
+   "outline": "用算符雜訊方程重做雷射分析，比較與前章的結果，討論泵浦統計對雜訊的影響。分析時以分離原子與腔場的變數簡化方程。",
+   "points": [
+    "規律泵浦可降低光子數雜訊",
+    "兩種方法互為檢查"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "微脈射理論",
+   "originalTitle": "Theory of the Micromaser",
+   "outline": "討論原子逐一穿過高品質微波腔時場的建立、穩態光子統計與捕陷態。也給出產生特定光子數態的條件。並討論如何偵測腔內場。",
+   "points": [
+    "腔損耗很小時單原子即可維持場",
+    "可出現次卜瓦松分布"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "關聯放射雷射",
+   "originalTitle": "Correlated Emission Laser: Concept, Theory, and Analysis",
+   "outline": "利用原子相干讓兩個雷射模式的自發放射雜訊相關，以壓低相對相位擴散。章中以三能階原子與量子拍兩種系統為例。",
+   "points": [
+    "相對相位的量子雜訊可以抑制",
+    "有利精密干涉量測"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "量子光學系統中的相位靈敏度",
+   "originalTitle": "Phase Sensitivity in Quantum Optical Systems: Applications",
+   "outline": "分析干涉儀與環形雷射陀螺的量子極限，以及壓縮光如何改善靈敏度。主要結果是找出雜訊的下限與來源。也比較有無原子相干的情形。",
+   "points": [
+    "暗埠注入壓縮真空可降雜訊",
+    "靈敏度受光子統計限制"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "非線性光學過程產生壓縮",
+   "originalTitle": "Squeezing via Nonlinear Optical Processes",
+   "outline": "以參量下轉換和四波混頻為例，計算腔內與輸出場的壓縮頻譜。並說明腔衰減如何限制可得的壓縮。重點放在頻譜分析。",
+   "points": [
+    "輸出場與腔內場的壓縮不同",
+    "閾值附近效果顯著"
+   ]
+  },
+  {
+   "no": "第 17 章",
+   "title": "原子光學",
+   "originalTitle": "Atom Optics",
+   "outline": "把原子的質心運動視為物質波，分析光場對原子的力、繞射與干涉。章中亦處理駐波與行波光場的差別。並討論原子鏡等元件。",
+   "points": [
+    "光可作原子的光柵",
+    "反衝動量成為可觀測效應"
+   ]
+  },
+  {
+   "no": "第 18 章",
+   "title": "EPR 悖論、隱變量與貝爾定理",
+   "originalTitle": "The EPR Paradox, Hidden Variables, and Bell's Theorem",
+   "outline": "從糾纏態與 EPR 論證推到貝爾不等式，討論以光子對和連續變量做的檢驗。也交代偵測效率對實驗結論的限制。",
+   "points": [
+    "定域隱變量給出可檢驗的界限",
+    "糾纏光子是常用資源"
+   ]
+  },
+  {
+   "no": "第 19 章",
+   "title": "量子非破壞量測",
+   "originalTitle": "Quantum Nondemolition Measurements",
+   "outline": "說明何種可觀測量可反覆量測而不被反作用干擾，以克爾效應量測光子數為例。並比較理想量測與實際偵測的差別。",
+   "points": [
+    "要讓量測量和干擾量分開",
+    "反作用落到共軛變量"
+   ]
+  },
+  {
+   "no": "第 20 章",
+   "title": "互補性的量子光學檢驗",
+   "originalTitle": "Quantum Optical Tests of Complementarity",
+   "outline": "用原子通過微波腔或量子擦除的方案，分析路徑資訊與干涉條紋的取捨。章中以雙狹縫幾何作為直觀對照。也討論延遲選擇。",
+   "points": [
+    "路徑資訊可破壞干涉而不靠動量踢擊",
+    "擦除後在條件計數中恢復"
+   ]
+  },
+  {
+   "no": "第 21 章",
+   "title": "雙光子干涉與量子測量問題",
+   "originalTitle": "Two-Photon Interferometry, the Quantum Measurement Problem, and More",
+   "outline": "介紹下轉換光子對的干涉實驗，並討論測量、態塌縮與宏觀疊加等問題。章末並回顧幾種不同的詮釋立場。內容以思想實驗與光學實驗並陳。",
+   "points": [
+    "干涉發生在不可分辨的雙光子路徑之間",
+    "測量問題仍有爭議"
+   ]
+  }
+ ],
+ "forWhom": "研究量子光學、原子物理與量子資訊實驗的研究生。需熟悉研究所量子力學與電動力學。",
+ "howToRead": "第 1 至 6 章加第 8、9 章是核心，雷射與基礎問題依興趣選讀。和福特相比，它重量子化光場與理論工具；和尼爾森、莊相比是物理實作面的光學基礎。適合接在格里菲斯或薩庫萊之後，也能和福克斯的入門書搭配。",
+ "critique": "出版於 1997 年，腔與電路量子電動力學、光頻梳、光力學、參量下轉換之後的迴避漏洞貝爾實驗等進展未涵蓋。雷射理論比重大，反映作者專長。部分推導跳步，且互補性一章中不靠動量干擾的主張曾引起學界爭論。",
+ "related": [
+  "foot-atomic-physics",
+  "cohen-tannoudji-quantum",
+  "nielsen-chuang",
+  "ballentine-quantum",
+  "haken-wolf-atoms-and-quanta"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://www.cambridge.org/core/books/quantum-optics/08DC53888452CBC6CDC0FD8A1A1A4DD7"
+ }
+}

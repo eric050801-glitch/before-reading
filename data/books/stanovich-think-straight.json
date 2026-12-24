@@ -1,0 +1,208 @@
+{
+ "id": "stanovich-think-straight",
+ "title": "這才是心理學",
+ "originalTitle": "How to Think Straight About Psychology",
+ "author": "基思．史坦諾維奇",
+ "authorOriginal": "Keith E. Stanovich",
+ "year": 1986,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "psychsci",
+ "classNo": "170",
+ "tags": [
+  "科學思考",
+  "研究方法",
+  "批判性思考",
+  "偽科學",
+  "入門"
+ ],
+ "difficulty": 1,
+ "oneLiner": "心理學是一門科學，這本書教你分辨研究證據和聽起來有理的說法。",
+ "guide": [
+  "很多人以為心理學就是佛洛伊德、心理測驗或人生建議。作者要回答的是：心理學作為科學，靠什麼判斷一個說法可不可信，一般人面對媒體上的心理學宣稱時又該怎麼想。",
+  "每章處理一個推理工具，依序是可否證性、操作型定義、個案與見證的限制、相關與因果、實驗控制、生態效度的質疑、聚合性證據、多重原因與機率思考，最後討論心理學在大眾眼中的形象。例子多取自日常與研究史，讀起來不像方法學課本。",
+  "讀的時候可以挑一則最近看到的心理學新聞，逐章拿書中的問題檢查：它能被推翻嗎？證據來自個案還是控制研究？只是相關嗎？讀完大概就有一張自己的查核清單。"
+ ],
+ "philosophy": [
+  "作者認為心理學的特徵在研究方法，不在研究主題。系統性的經驗觀察、可公開檢驗的結果、願意被推翻，才讓它和常識、偽科學分得開。",
+  "他也主張知識靠許多有缺點的研究彼此補強而累積，單一實驗很少能一錘定音，因此讀者應看整體證據，對戲劇性的突破保持戒心。"
+ ],
+ "keyPoints": [
+  {
+   "title": "要能被推翻",
+   "text": "一個理論如果無論發生什麼都解釋得通，就沒有告訴我們任何事。好理論會先說出哪些結果不應該出現。"
+  },
+  {
+   "title": "先定義再爭論",
+   "text": "科學用可操作、可測量的方式界定概念，不必先回答事物的終極本質，定義會隨研究修正。"
+  },
+  {
+   "title": "見證不算數",
+   "text": "安慰劑效應與鮮明的個人經驗能支持幾乎任何療法，只靠見證無法分辨療效是否真實。"
+  },
+  {
+   "title": "相關不等於因果",
+   "text": "兩件事一起出現，可能方向相反，可能由第三個因素造成，也可能因為取樣本身帶有選擇偏差。"
+  },
+  {
+   "title": "看聚合證據",
+   "text": "不同方法、不同弱點的研究指向同一結論時，才值得相信；新理論也要能解釋舊資料。"
+  },
+  {
+   "title": "結論是機率性的",
+   "text": "心理學的規律多半描述群體傾向，一個反例推翻不了，也不能保證某一個人會如何。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "可否證性",
+   "text": "理論必須做出有可能被觀察結果證明錯誤的預測。"
+  },
+  {
+   "term": "操作型定義",
+   "text": "用具體的測量或操作步驟界定一個概念。"
+  },
+  {
+   "term": "第三變項",
+   "text": "同時影響兩個變項、使它們看似有直接關係的其他因素。"
+  },
+  {
+   "term": "隨機分派",
+   "text": "以機遇決定受試者進入哪一組，讓各組在操弄之前平均而言相當。"
+  },
+  {
+   "term": "賭徒謬誤",
+   "text": "以為獨立的隨機事件會互相補償，例如連出幾次正面後認為下次該出反面。"
+  }
+ ],
+ "structureNote": "依英文第 11 版的十二章；中譯本依據的版本較早或不同時，章節內容與例子會有出入。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "心理學活得很好，在科學中表現不差",
+   "originalTitle": "Psychology Is Alive and Well (and Doing Fine Among the Sciences)",
+   "outline": "處理大眾把心理學等同於佛洛伊德的印象，說明現代心理學涵蓋廣泛，靠共同的科學方法而非單一理論維繫。也比較心理學與常識的差別。",
+   "points": [
+    "方法才是心理學的共通點"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "可否證性：怎樣擋下腦中的小綠人",
+   "originalTitle": "Falsifiability: How to Foil Little Green Men in the Head",
+   "outline": "用虛構的腦中小綠人理論示範不可否證的說法如何閃避一切反證，再說明科學理論要冒被推翻的風險，錯誤被發現才能修正。",
+   "points": [
+    "解釋一切的理論等於沒解釋"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "操作主義與本質主義",
+   "originalTitle": "Operationism and Essentialism: 'But, Doctor, What Does It Really Mean?'",
+   "outline": "說明科學不追問詞語背後的終極本質，而是用可測量的操作定義概念，並以此讓研究者能檢驗彼此的主張。智力等概念的爭論常卡在這一點上。",
+   "points": [
+    "定義要能落實為測量"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "見證與個案研究的限制",
+   "originalTitle": "Testimonials and Case Study Evidence: Placebo Effects and the Amazing Randi",
+   "outline": "討論安慰劑效應、鮮明性偏誤與偽科學的推銷手法，引用魔術師蘭迪揭穿超自然宣稱的作為。鮮明的故事往往比統計資料更打動人。",
+   "points": [
+    "個案可啟發假設，難以驗證假設"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "相關與因果：用烤麵包機避孕",
+   "originalTitle": "Correlation and Causation: Birth Control by the Toaster Method",
+   "outline": "以家電數量和避孕方法使用率相關這類例子，說明第三變項、方向性與選擇偏差的問題。也說明為何相關研究仍有價值。",
+   "points": [
+    "先想有沒有其他解釋"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "讓事情受控：聰明漢斯的案例",
+   "originalTitle": "Getting Things Under Control: The Case of Clever Hans",
+   "outline": "從看似會算術的馬談起，它其實在讀人的細微反應。由此說明控制組、隨機分派與操弄變項如何排除替代解釋。實驗的力量來自主動操弄與排除干擾。",
+   "points": [
+    "控制組用來排除替代解釋"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "「那又不是真實生活」",
+   "originalTitle": "'But It's Not Real Life!': The 'Artificiality' Criticism and Psychology",
+   "outline": "回應實驗室研究太人工的批評：檢驗理論時刻意製造特殊條件是優點，能否推廣要看研究目的。隨機抽樣和隨機分派的用途也在此區分。",
+   "points": [
+    "理論檢驗與直接應用目的不同"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "避開愛因斯坦症候群：聚合性證據的重要",
+   "originalTitle": "Avoiding the Einstein Syndrome: The Importance of Converging Evidence",
+   "outline": "反駁科學靠天才一次突破的想像，說明證據如何由多種方法逐步匯聚，也介紹整合分析的想法。矛盾的結果常在累積更多研究後才看得清。",
+   "points": [
+    "看整體證據而非單一研究"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "誤尋萬靈丹：多重原因",
+   "originalTitle": "The Misguided Search for the 'Magic Bullet': The Issue of Multiple Causation",
+   "outline": "說明行為通常由多個因素共同造成，因素之間還會交互作用，找到一個原因不代表排除其他原因。因果關係可能視其他條件而定。",
+   "points": [
+    "多數行為有多個成因"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "人類認知的阿基里斯腱：機率推理",
+   "originalTitle": "The Achilles' Heel of Human Cognition: Probabilistic Reasoning",
+   "outline": "整理人們處理機率資訊時常見的錯誤，例如忽略基本比率、輕視樣本大小、賭徒謬誤，以及用個例否定統計趨勢。",
+   "points": [
+    "一個反例推翻不了機率性規律"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "心理學中機遇的角色",
+   "originalTitle": "The Role of Chance in Psychology",
+   "outline": "談人容易在隨機資料裡看出型態，討論控制的錯覺，以及臨床判斷和統計預測的比較。承認機遇，反而能減少過度解釋。",
+   "points": [
+    "接受誤差可讓整體預測更準"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "科學界的受氣包",
+   "originalTitle": "The Rodney Dangerfield of the Sciences",
+   "outline": "分析心理學為何常不受尊重，包括通俗心理學、媒體呈現與學科內部不重視證據的作法，呼籲守住科學標準。作者認為心理學界自己也有責任。",
+   "points": [
+    "形象問題部分出於自身"
+   ]
+  }
+ ],
+ "forWhom": "適合心理系大一新生、想轉讀心理學的人，以及任何常看心理學文章和自助書的讀者。不需要統計或研究方法基礎。",
+ "howToRead": "依序讀最順，趕時間可先看第 2、4、5、8、10 章。讀完可接《科學謊言》了解研究本身如何出錯，想深入設計方法再看《實驗與準實驗設計》。",
+ "critique": "作者對精神分析與臨床實務中的非實證作法批評直接，有人認為過於簡化；可否證性作為科學判準在科學哲學界也有爭議，實際研究比單純否證複雜。全書較少處理質性研究的價值。較早版本成書於再現危機之前，對已發表研究的可靠度著墨不足，引用個別研究時宜查後續結果。",
+ "related": [
+  "science-fictions",
+  "shadish-cook-campbell",
+  "myers-psychology",
+  "how-to-lie-with-statistics",
+  "thinking-fast-slow"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://www.pearson.com/en-nz/subject-catalog/p/how-to-think-straight-about-psychology/P200000003081/9780137505623"
+ }
+}

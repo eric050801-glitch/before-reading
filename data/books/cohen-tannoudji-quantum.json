@@ -1,0 +1,319 @@
+{
+ "id": "cohen-tannoudji-quantum",
+ "title": "量子力學（柯恩－塔諾季）",
+ "originalTitle": "Mécanique quantique",
+ "author": "克勞德．柯恩－塔諾季、伯納．迪烏、弗蘭克．拉洛埃",
+ "authorOriginal": "Claude Cohen-Tannoudji, Bernard Diu, Franck Laloë",
+ "year": 1973,
+ "language": "法文",
+ "languageCode": "fr",
+ "category": "quantum",
+ "classNo": "330",
+ "tags": [
+  "量子力學",
+  "教科書",
+  "原子物理",
+  "光與物質",
+  "二次量子化"
+ ],
+ "difficulty": 3,
+ "oneLiner": "主章講主幹、補充材料展開應用的百科型量子力學教科書。",
+ "guide": [
+  "這套書由法國高等教育的課程發展而來，回答的問題是：從公設出發，一個學生要如何把量子力學一路用到原子、分子與光？前兩冊涵蓋一般研究所入門的全部內容，2017 年出版的第三冊延伸到全同粒子的場算符形式與量子輻射。",
+  "它的安排很特別。每章正文只講主線，後面接一串以字母編號的補充材料，有的補數學，有的做完整例題，有的通往固態、化學或量子光學的應用。正文通常很短，篇幅多半在補充材料。",
+  "讀的時候先問：這一節是理論骨架，還是某個應用？分清楚之後，就能按需要挑讀，不必從第一頁啃到最後一頁。",
+  "對研究生而言，它常扮演兩種角色：修課時的主教材，以及做研究時回頭查某個計算的工具書。氫原子修正、角動量合成、原子與輻射的作用等題目，在這裡多半能找到逐步寫出的版本，省去自己補中間步驟的時間。"
+ ],
+ "philosophy": [
+  "作者的取捨是寧可多寫也不跳步。公設在第三章一次列清楚，之後用自旋二分之一、雙能階系統與諧振子反覆練習，讓抽象規則落在可算的系統上。",
+  "補充材料讓教師與讀者自行決定深度。代價是全書龐大，同一主題散在正文與多個附屬段落，需要靠章首的閱讀指引找路。教師可以依課程目標自由組合內容。"
+ ],
+ "keyPoints": [
+  {
+   "title": "公設先行",
+   "text": "波函數之後很快改用狄拉克記號，測量、演化與量子化規則集中陳述，後續各章都回到這套公設。讀者可把它當成檢查每一步推導的依據。"
+  },
+  {
+   "title": "雙能階是原型",
+   "text": "自旋二分之一與一般雙能階系統提供共振、混合角與振盪的共同模型。磁共振與分子中的兩態問題都能套用。"
+  },
+  {
+   "title": "角動量用代數解",
+   "text": "本徵值由對易關係推出，軌道、自旋與合成角動量使用同一套工具。同一套結果也用來分類原子能階與譜線。"
+  },
+  {
+   "title": "近似法配實例",
+   "text": "定態微擾立刻用來算氫原子的精細與超精細結構，含時方法接到原子與電磁波的作用。讀者能看到近似的階數如何對應實測的分裂。"
+  },
+  {
+   "title": "光的量子化",
+   "text": "第三冊把輻射場量子化，處理吸收、放射、散射，並回頭討論糾纏與貝爾不等式。這部分可視為通往量子光學的入口。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "公設",
+   "text": "關於狀態、可觀測量、測量結果機率與時間演化的基本規則，是全書推導的起點。"
+  },
+  {
+   "term": "補充材料",
+   "text": "附在各章之後的獨立小節，可依興趣選讀，難度與重要性不一。"
+  },
+  {
+   "term": "演化算符",
+   "text": "把某時刻的狀態映到另一時刻的么正算符，哈密頓量不含時時為指數形式。"
+  },
+  {
+   "term": "場算符",
+   "text": "在空間某點產生或消滅粒子的算符，使全同粒子問題不必手動對稱化波函數。"
+  },
+  {
+   "term": "超精細結構",
+   "text": "電子與原子核磁矩等作用造成的能階細分，比精細結構更小。"
+  }
+ ],
+ "structureNote": "依第二版英文版（2019–2020）三冊本：第一冊第 1–7 章，第二冊第 8–14 章，第三冊第 15–21 章；各章後另有補充材料。章名為中譯。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "波與粒子：量子力學觀念導引",
+   "originalTitle": "Waves and particles. Introduction to the ideas of quantum mechanics",
+   "part": "第一冊",
+   "outline": "由光的雙狹縫與物質波實驗引出波函數、機率解釋與薛丁格方程式，並以波包和簡單方形位能說明不確定性與穿隧。",
+   "points": [
+    "波粒二象性引出機率幅",
+    "波包寬度受不確定關係限制"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "量子力學的數學工具",
+   "originalTitle": "Mathematical tools of quantum mechanics",
+   "part": "第一冊",
+   "outline": "建立波函數空間與一般狀態空間，介紹狄拉克記號、線性算符、表象變換、本徵值問題與張量積，是全書使用的語言。重點在熟練投影算符與完備關係，之後的推導處處用到。",
+   "points": [
+    "可觀測量的本徵態構成完備基底",
+    "複合系統用張量積描述"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "量子力學公設",
+   "originalTitle": "The postulates of quantum mechanics",
+   "part": "第一冊",
+   "outline": "陳述狀態、測量、機率與演化的公設及正則量子化，討論期望值、均方根偏差、守恆量與疊加原理的物理後果。也說明如何把古典物理量寫成厄米算符。",
+   "points": [
+    "測量後狀態投影到本徵子空間",
+    "疊加不同於統計混合"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "公設的簡單應用：自旋 1/2 與雙能階系統",
+   "originalTitle": "Applications of the postulates: spin-1/2 and two-level systems",
+   "part": "第一冊",
+   "outline": "以斯特恩－革拉赫實驗和磁場中的自旋示範公設，再一般化到任意雙能階系統的能階排斥與躍遷振盪。補充材料另以氨分子、苯等系統說明共振。",
+   "points": [
+    "耦合使能階分開",
+    "兩態之間出現拉比型振盪"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "一維諧振子",
+   "originalTitle": "The one-dimensional harmonic oscillator",
+   "part": "第一冊",
+   "outline": "用產生與消滅算符求能譜和定態，討論波函數與平均值。補充材料延伸到熱平衡、相干態與耦合振子。也比較能量本徵態與隨時間振盪的疊加態。",
+   "points": [
+    "能階等間距且有零點能",
+    "相干態最接近古典運動"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "角動量的一般性質",
+   "originalTitle": "General properties of angular momentum in quantum mechanics",
+   "part": "第一冊",
+   "outline": "由對易關係推出角動量的本徵值與矩陣表示，再套到軌道角動量得到球諧函數，並連結到旋轉。這些結果不依賴特定的位能形式。",
+   "points": [
+    "量子數可為整數或半整數",
+    "軌道角動量只取整數"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "中心位能中的粒子：氫原子",
+   "originalTitle": "Particle in a central potential: the hydrogen atom",
+   "part": "第一冊",
+   "outline": "分離徑向與角度變數，把兩體問題化為相對運動，解出氫原子能階與波函數，補充材料討論類氫系統與磁場效應。也說明能量量子數如何組成電子殼層的基本圖像。",
+   "points": [
+    "球對稱讓能階對磁量子數簡併",
+    "庫侖位能另有額外簡併"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "位能散射的初等理論",
+   "originalTitle": "An elementary approach to the quantum theory of scattering by a potential",
+   "part": "第二冊",
+   "outline": "定義散射截面與定態散射波，以積分方程和玻恩近似處理弱位能，中心位能則改用部分波與相移。另討論共振散射時截面出現的峰值。",
+   "points": [
+    "相移包含位能的散射資訊",
+    "低能時只需少數部分波"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "電子自旋",
+   "originalTitle": "Electron spin",
+   "part": "第二冊",
+   "outline": "說明精細結構與塞曼效應為何需要自旋，引入包立的兩分量旋量描述，把軌道與自旋空間作張量積。也引入電子的旋磁比與自旋磁矩。",
+   "points": [
+    "自旋是內稟自由度",
+    "狀態由兩分量波函數表示"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "角動量的合成",
+   "originalTitle": "Addition of angular momenta",
+   "part": "第二冊",
+   "outline": "處理兩個角動量的總和，建立耦合基底與克萊布希－戈登係數，補充材料涉及張量算符與維格納－埃卡特定理。並用它整理選擇定則與矩陣元之間的關係。",
+   "points": [
+    "總角動量取值受三角條件限制"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "定態微擾理論",
+   "originalTitle": "Stationary perturbation theory",
+   "part": "第二冊",
+   "outline": "將能量和狀態按小參數展開，分非簡併與簡併兩種情形，並在此章脈絡中介紹變分法與多種物理例子。補充材料包含凡得瓦力與固體能帶的例子。",
+   "points": [
+    "簡併時先在子空間對角化",
+    "變分法給基態能量上界"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "氫原子的精細與超精細結構",
+   "originalTitle": "An application of perturbation theory: fine and hyperfine structure of hydrogen",
+   "part": "第二冊",
+   "outline": "由相對論修正項、自旋軌道耦合與核磁矩作用算出氫能階的分裂，再討論外加磁場下的塞曼圖樣。外場由弱到強時，分裂圖樣會連續改變。",
+   "points": [
+    "精細結構相對主能階為 α 平方量級"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "含時問題的近似方法",
+   "originalTitle": "Approximation methods for time-dependent problems",
+   "part": "第二冊",
+   "outline": "建立含時微擾公式，分析正弦擾動的共振與連續末態的費米黃金定則，並用於原子與電磁波的交互作用。也討論有限壽命造成的能階寬度。",
+   "points": [
+    "共振時躍遷顯著",
+    "連續譜給出固定躍遷率"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "全同粒子系統",
+   "originalTitle": "Systems of identical particles",
+   "part": "第二冊",
+   "outline": "指出交換簡併的困難，提出對稱化公設，區分玻色子與費米子，再討論多電子原子等應用。並以自由電子氣說明交換效應。",
+   "points": [
+    "物理態須全對稱或全反對稱",
+    "反對稱導致包立原理"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "全同粒子的產生與消滅算符",
+   "originalTitle": "Creation and annihilation operators for identical particles",
+   "part": "第三冊",
+   "outline": "以占據數表示和福克空間重寫多體系統，用產生、消滅算符表示單體與兩體算符。這是通往多體理論與場論的入口。",
+   "points": [
+    "對易與反對易關係自動處理統計性"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "場算符",
+   "originalTitle": "Field operator",
+   "part": "第三冊",
+   "outline": "定義隨位置變化的場算符，以它寫出密度、關聯函數與哈密頓量，討論理想與交互作用氣體。正規排序與期望值的算法也在此建立。",
+   "points": [
+    "關聯函數呈現交換效應"
+   ]
+  },
+  {
+   "no": "第 17 章",
+   "title": "全同粒子的成對態",
+   "originalTitle": "Paired states of identical particles",
+   "part": "第三冊",
+   "outline": "用成對的試探態與平均場方法處理費米子的超導配對和玻色子的凝聚及其激發。重點放在粒子數不固定的試探態如何使計算變簡單。",
+   "points": [
+    "同一形式涵蓋 BCS 與博戈留波夫理論"
+   ]
+  },
+  {
+   "no": "第 18 章",
+   "title": "古典電動力學回顧",
+   "originalTitle": "Review of classical electrodynamics",
+   "part": "第三冊",
+   "outline": "把電磁場分成橫向與縱向部分，整理向量位與規範選擇，寫成適合量子化的正則變數與模式。也寫出電荷與場系統的拉格朗日量與哈密頓量。",
+   "points": [
+    "橫向場才是獨立的輻射自由度"
+   ]
+  },
+  {
+   "no": "第 19 章",
+   "title": "電磁輻射的量子化",
+   "originalTitle": "Quantization of electromagnetic radiation",
+   "part": "第三冊",
+   "outline": "把每個輻射模式當作諧振子，引入光子算符、真空漲落與相干態，寫出場與原子的交互作用。長波長近似下得到熟悉的電偶極耦合。",
+   "points": [
+    "相干態對應古典光場"
+   ]
+  },
+  {
+   "no": "第 20 章",
+   "title": "原子對光子的吸收、放射與散射",
+   "originalTitle": "Absorption, emission and scattering of photons by atoms",
+   "part": "第三冊",
+   "outline": "計算吸收、受激與自發放射的速率，處理光子散射與多光子過程，並連到冷原子中的光力。角動量與動量守恆在此決定了選擇定則與反衝效應。",
+   "points": [
+    "自發放射源於與量子化輻射場耦合"
+   ]
+  },
+  {
+   "no": "第 21 章",
+   "title": "量子糾纏、測量與貝爾不等式",
+   "originalTitle": "Quantum entanglement, measurements, Bell's inequalities",
+   "part": "第三冊",
+   "outline": "分析糾纏態與約化密度算符，討論量子測量過程，並說明貝爾不等式如何區分量子預測與定域隱變量理論。也討論退相干如何讓宏觀疊加難以觀察。",
+   "points": [
+    "子系統一般無法用純態描述"
+   ]
+  }
+ ],
+ "forWhom": "物理、化學研究生與高年級大學生。需熟悉微積分、線性代數、傅立葉分析與古典力學，第三冊另需電動力學。",
+ "howToRead": "主章依序讀第 1 至 7 章，補充材料依章首指引挑選。和格里菲斯相比，這套書公設更完整、細節多得多；和櫻井相比，它較少從對稱性切入，但原子物理與光學應用豐富。適合讀完格里菲斯或同等課程後當主教材或查閱書，之後接量子光學或多體理論。",
+ "critique": "常見抱怨是篇幅龐大、重複多，主線容易被補充材料打散。前兩冊幾乎不談路徑積分，也沒有系統的相對論量子力學；量子資訊著墨有限。舊版缺少幾何相位等較新的主題，選書時應確認版本。",
+ "related": [
+  "griffiths-quantum-mechanics",
+  "sakurai-advanced-quantum-mechanics",
+  "shankar-quantum-mechanics",
+  "messiah-quantum",
+  "scully-zubairy-quantum-optics"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://en.wikipedia.org/wiki/Quantum_Mechanics_(book)"
+ }
+}

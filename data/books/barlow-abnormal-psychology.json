@@ -1,0 +1,262 @@
+{
+  "id": "barlow-abnormal-psychology",
+  "title": "變態心理學",
+  "altTitles": [
+    "異常心理學"
+  ],
+  "originalTitle": "Abnormal Psychology: An Integrative Approach",
+  "author": "大衛．巴洛、馬克．杜蘭德",
+  "authorOriginal": "David H. Barlow, V. Mark Durand",
+  "year": 1995,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "psychsci",
+  "classNo": "170",
+  "tags": [
+    "臨床心理",
+    "教科書",
+    "心理疾患",
+    "心理治療"
+  ],
+  "difficulty": 2,
+  "oneLiner": "用生物、心理、社會的整合觀點說明各類心理疾患與治療。",
+  "guide": [
+    "什麼樣的痛苦和行為算是心理疾患，它們怎麼形成，哪些治療有研究支持？本書按疾患類別回答，每一類大致交代臨床樣貌、診斷準則、盛行情形、成因與治療。",
+    "前四章是共用工具：疾患觀念的歷史、整合模型、臨床衡鑑與診斷、研究方法。之後依序是焦慮與創傷、身體症狀與解離、情緒、飲食與睡眠、身心健康、性、物質與衝動控制、人格、思覺失調、神經發展與神經認知疾患，最後是法律與倫理。",
+    "書中常用個案開場。讀的時候要記得，診斷準則是專業社群整理出的分類工具，會隨版本修訂；看到某個成因時，問它是相關、風險因子，還是已有因果證據。"
+  ],
+  "philosophy": [
+    "作者主張單一原因的解釋幾乎都不夠。基因、腦、情緒、認知、行為、社會與發展歷程彼此影響，同一種症狀可能由不同路徑形成。",
+    "他們也重視治療的實證基礎，認知行為治療及藥物研究占很大篇幅。教科書的取捨是以美國精神醫學會的診斷系統為骨架，清楚易查，也承接了該系統的限制。"
+  ],
+  "keyPoints": [
+    {
+      "title": "整合模型",
+      "text": "生物脆弱性、心理脆弱性和生活壓力交互作用，解釋為何相似遭遇的人反應不同。"
+    },
+    {
+      "title": "診斷看多項條件",
+      "text": "痛苦、功能受損和偏離文化常態需一併考量，單一怪異行為不足以構成疾患。"
+    },
+    {
+      "title": "焦慮與逃避循環",
+      "text": "迴避可怕的事物短期減輕不適，長期讓恐懼無法被修正；暴露治療針對的就是這點。"
+    },
+    {
+      "title": "分類與向度",
+      "text": "許多症狀在人群中是程度問題，硬切類別會遇到共病和界線模糊。"
+    },
+    {
+      "title": "治療有多種途徑",
+      "text": "心理治療和藥物各有適用範圍，改變腦功能的途徑不只藥物。"
+    },
+    {
+      "title": "權利與保護",
+      "text": "強制治療、刑事責任能力與保密義務，牽涉病人自由和他人安全的權衡。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "素質壓力模型",
+      "text": "個體帶有某種易感性，遇到足夠壓力時才發展出疾患。"
+    },
+    {
+      "term": "殊途同歸",
+      "text": "不同的成因路徑可以導向相同的疾患表現。"
+    },
+    {
+      "term": "共病",
+      "text": "同一人同時或先後符合兩種以上疾患的診斷。"
+    },
+    {
+      "term": "DSM",
+      "text": "美國精神醫學會出版的心理疾患診斷與統計手冊，以症狀準則界定各疾患。"
+    },
+    {
+      "term": "暴露與反應預防",
+      "text": "讓患者接觸引發焦慮的情境，同時不做用來中和焦慮的行為，是強迫症的主要心理治療。"
+    }
+  ],
+  "structureNote": "依第 8 版，共 16 章，霍夫曼（Stefan G. Hofmann）自該版加入作者群。舊版的章名依當時的診斷手冊而有不同。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "異常行為的歷史脈絡",
+      "originalTitle": "Abnormal Behavior in Historical Context",
+      "outline": "什麼算心理疾患，超自然、生物與心理三條解釋傳統的演變，以及科學取向如何形成。理解這段歷史，有助看清今天的分類從何而來。",
+      "points": [
+        "異常的判準",
+        "三種解釋傳統"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "心理病理的整合取向",
+      "originalTitle": "An Integrative Approach to Psychopathology",
+      "outline": "遺傳、神經科學、行為與認知、情緒、文化社會和發展因素如何交織成多向度模型。並用恐懼反應的例子示範各層次如何連動。",
+      "points": [
+        "基因與環境互動",
+        "心理經驗也改變大腦"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "臨床衡鑑與診斷",
+      "originalTitle": "Clinical Assessment and Diagnosis",
+      "outline": "晤談、行為觀察、心理測驗與神經生理評量，信度和效度，以及診斷分類系統的作用與爭議。也介紹衡鑑結果如何用於規畫治療。",
+      "points": [
+        "衡鑑的信效度",
+        "分類的利弊"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "研究方法",
+      "originalTitle": "Research Methods",
+      "outline": "個案研究、相關研究、實驗與單一受試設計，家族、雙生子和收養等遺傳研究方法，跨時間研究與倫理。重點是每種設計能支持多強的因果推論。",
+      "points": [
+        "對照組與安慰劑",
+        "研究倫理"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "焦慮、創傷與強迫相關疾患",
+      "originalTitle": "Anxiety, Trauma, and Stressor-Related and Obsessive-Compulsive and Related Disorders",
+      "outline": "焦慮、恐懼與恐慌的區別，廣泛性焦慮、恐慌症、特定與社交恐懼、創傷後壓力症和強迫症的成因與治療。也討論共病為何常見。",
+      "points": [
+        "恐慌的錯誤解讀",
+        "暴露治療"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "身體症狀與解離疾患",
+      "originalTitle": "Somatic Symptom and Related Disorders and Dissociative Disorders",
+      "outline": "以身體症狀或健康憂慮為主的疾患、轉化症，以及解離性失憶與解離性身分疾患的爭議。並討論這些診斷的界定困難。",
+      "points": [
+        "詐病與轉化的區辨",
+        "暗示與假記憶疑慮"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "情緒疾患與自殺",
+      "originalTitle": "Mood Disorders and Suicide",
+      "outline": "憂鬱症與雙相情緒障礙的類型，生物、認知與社會成因，藥物、心理治療與電痙攣治療，以及自殺風險與預防。也說明復發的預防。",
+      "points": [
+        "生活壓力與認知風格",
+        "自殺危險因子"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "飲食與睡醒疾患",
+      "originalTitle": "Eating and Sleep-Wake Disorders",
+      "outline": "厭食、暴食與嗜食症的特徵與成因，肥胖，以及失眠等睡眠疾患的評估和治療。並比較藥物與心理治療的效果。也談共同的風險因子。",
+      "points": [
+        "體重理想的文化壓力",
+        "失眠的認知行為治療"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "身體疾病與健康心理學",
+      "originalTitle": "Physical Disorders and Health Psychology",
+      "outline": "壓力反應如何影響免疫、心血管與慢性疼痛，以及改變健康行為的心理介入。也討論慢性病患者的心理調適。也談愛滋病與癌症的心理面向。",
+      "points": [
+        "控制感與壓力",
+        "行為醫學"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "性功能、性偏好與性別不安",
+      "originalTitle": "Sexual Dysfunctions, Paraphilic Disorders, and Gender Dysphoria",
+      "outline": "性功能障礙的評估與治療、性偏好疾患的界定，以及性別不安；也談何時構成疾患。治療部分同時檢討現有證據的強弱。",
+      "points": [
+        "痛苦與傷害是判準",
+        "性別不安與性取向不同"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "物質相關、成癮與衝動控制疾患",
+      "originalTitle": "Substance-Related, Addictive, and Impulse-Control Disorders",
+      "outline": "酒精、鎮靜劑、興奮劑、鴉片類與迷幻物質的作用，賭博等成癮，多重成因模型、治療與預防。也比較各類治療的復發情形。",
+      "points": [
+        "耐受與戒斷",
+        "減害與戒絕"
+      ]
+    },
+    {
+      "no": "第 12 章",
+      "title": "人格疾患",
+      "originalTitle": "Personality Disorders",
+      "outline": "三個群集的人格疾患，診斷重疊與性別偏誤問題，反社會與邊緣型人格的研究和治療。並說明為何這類診斷的信度受到質疑。",
+      "points": [
+        "類別或向度",
+        "辯證行為治療"
+      ]
+    },
+    {
+      "no": "第 13 章",
+      "title": "思覺失調類群與其他精神病性疾患",
+      "originalTitle": "Schizophrenia Spectrum and Other Psychotic Disorders",
+      "outline": "正性、負性與混亂症狀，遺傳、神經傳導、腦結構與產前因素，家庭情緒表露，藥物與心理社會治療。也談發病前的徵兆與病程差異。",
+      "points": [
+        "多基因風險",
+        "復發與服藥"
+      ]
+    },
+    {
+      "no": "第 14 章",
+      "title": "神經發展疾患",
+      "originalTitle": "Neurodevelopmental Disorders",
+      "outline": "注意力不足過動症、特定學習障礙、自閉症類群與智能發展障礙的表現、成因和介入。並說明家庭與學校支持的作用。",
+      "points": [
+        "早期介入",
+        "以支持提升功能"
+      ]
+    },
+    {
+      "no": "第 15 章",
+      "title": "神經認知疾患",
+      "originalTitle": "Neurocognitive Disorders",
+      "outline": "譫妄與重度、輕度神經認知障礙，阿茲海默症和血管性等成因，藥物、照護與預防。也介紹延緩功能退化的作法。",
+      "points": [
+        "譫妄可能可逆",
+        "照顧者負擔"
+      ]
+    },
+    {
+      "no": "第 16 章",
+      "title": "心理衛生服務的法律與倫理議題",
+      "originalTitle": "Mental Health Services: Legal and Ethical Issues",
+      "outline": "強制住院、危險性預測、刑事責任能力、病人權利、治療準則與專業責任，內容以美國法制為主。並討論研究與治療中的知情同意。",
+      "points": [
+        "自由與保護的權衡",
+        "保密的界限"
+      ]
+    }
+  ],
+  "forWhom": "修過普通心理學、想認識臨床領域的學生。內容包含自殺、創傷、性與成癮；讀到像自己的描述時不要自行診斷，需要協助請找專業人員。",
+  "howToRead": "先讀第 1 到第 4 章，之後各疾患章可獨立讀。在台灣應用時，法律部分改查精神衛生法，診斷以現行手冊修訂版為準。",
+  "critique": "以 DSM 類別為骨架，信度、共病、界線任意性與過度醫療化的批評同樣適用。幾個經典說法需要更新：單一候選基因與壓力交互預測憂鬱的著名結果，大型合併分析未能支持；憂鬱症源於血清素不足的簡化說法缺乏一致證據，這點不等於抗憂鬱藥無效。羅森漢「假病人」研究的資料真實性受到嚴重質疑，不宜當證據引用。解離性身分疾患與恢復記憶有長期爭論，暗示性技術可能製造假記憶。心理治療研究常受研究者立場與發表偏誤影響，對照組選擇會放大或縮小效果。",
+  "related": [
+    "myers-psychology",
+    "body-keeps-the-score",
+    "man-who-mistook-his-wife",
+    "science-fictions",
+    "shadish-cook-campbell"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://www.cengage.co.in/book-list/print/abnormal-psychology-an-integrative-approach-8e-mf"
+  }
+}

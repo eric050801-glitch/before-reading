@@ -369,18 +369,68 @@ await test('沙盒情境：localStorage、剪貼簿、history、service worker �
   assert.match(await page.textContent('#online'), /擋下/);
 });
 
-await test('分類列：只列有書的分類，窄螢幕捲得到最後一類', { viewport: { width: 360, height: 740 } }, async (page) => {
+await test('分類列：分組、類型、窄螢幕捲得到最後一組', { viewport: { width: 360, height: 740 } }, async (page) => {
   await go(page, '', '.spine');
-  assert.equal(await page.locator('.chips [data-cat]').count(), stocked.length + 1);
+  const groups = [...new Set(stocked.map((c) => c.group))];
+  assert.ok(stocked.every((c) => c.group), '每一類都要有 group');
+  assert.equal(await page.locator('.chips:not(.sub) [data-cat]').count(), groups.length + 1);
+  assert.equal(await page.locator('.chips.sub:visible').count(), 0);
   assert.equal(await page.locator('.shelf').count(), stocked.length);
+  // 每一組：上排點下去才出現那一組的類型
+  for (const g of groups) {
+    const members = stocked.filter((c) => c.group === g);
+    await page.click(`.chips:not(.sub) [data-cat="${g}"]`);
+    assert.equal(await page.locator('.shelf').count(), members.length);
+    assert.equal(await page.locator('.chips.sub:visible [data-cat]').count(), members.length + 1);
+  }
   const last = stocked.at(-1);
-  await page.click(`.chips [data-cat="${last.id}"]`);
+  await page.click(`.chips.sub [data-cat="${last.id}"]`);
   assert.equal(await page.locator('.shelf').count(), 1);
+  assert.equal(await page.getAttribute(`.chips:not(.sub) [data-cat="${last.group}"]`, 'aria-pressed'), 'true');
   await page.click('[data-view=list]');
   assert.equal(await page.locator('.row').count(), books.filter((b) => b.category === last.id).length);
   assert.deepEqual(await layout(page), clean);
+  await page.click('.chips:not(.sub) [data-cat=""]');
+  assert.equal(await page.locator('.chips.sub:visible').count(), 0);
   await go(page, '#find', '#q');
-  assert.equal(await page.locator('#f-cat option').count(), stocked.length + 1);
+  assert.equal(await page.locator('#f-cat option').count(), stocked.length + groups.length + 1);
+  await page.selectOption('#f-cat', 'fiction');
+  const novels = books.filter((b) => stocked.some((c) => c.group === 'fiction' && c.id === b.category));
+  assert.equal(await page.locator('#results .row').count(), novels.length);
+});
+
+const crossref = (status, items = []) => async (context) => {
+  await context.route(/api\.crossref\.org/, (r) => r.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ message: { items } }) }));
+};
+const article = (title, day) => ({ title: [title], DOI: '10.1000/x<y>', published: { 'date-parts': [[2026, 12, day]] }, volume: '660', issue: '8146' });
+
+await test('期刊：總覽、領域篩選、最新文章、導讀', { viewport: { width: 360, height: 740 }, routes: crossref(200, [article('A <i>new</i> <script>window.__xss=1</script> result', 3), article('Author Correction: something', 2)]) }, async (page) => {
+  const journals = json('data/journals.json');
+  const digests = json('data/digests.json');
+  await go(page, '', '.spine');
+  await page.click('a[href="#journals"]');
+  await page.waitForSelector('#journals .list-link');
+  assert.equal(await page.locator('#journals .list-link').count(), journals.length);
+  await page.click('[data-field=tw]');
+  assert.equal(await page.locator('#journals .list-link').count(), journals.filter((j) => j.place === 'tw').length);
+  assert.deepEqual(await layout(page), clean);
+  await go(page, '#journal-nature', '#latest .row');
+  assert.equal(await page.locator('#latest .row').count(), 1);
+  assert.equal(await page.evaluate(() => window.__xss), undefined);
+  assert.match(await page.getAttribute('#latest a', 'href'), /^https:\/\/doi\.org\//);
+  assert.deepEqual(await layout(page), clean);
+  for (const d of digests) {
+    await go(page, `#digest-${d.id}`, '.papers li');
+    assert.equal(await page.locator('.papers li').count(), d.items.length);
+    assert.deepEqual(await layout(page), clean, d.id);
+  }
+  await page.click('[data-act=back]');
+  await go(page, '#journal-not-here', '.view-journal .btn');
+});
+
+await test('期刊：查不到最新文章時說明原因', { routes: crossref(429), allow: [/crossref/] }, async (page) => {
+  await go(page, '#journal-nature', '#latest .warn');
+  assert.match(await page.textContent('#latest'), /太頻繁/);
 });
 
 const fixture = [
@@ -398,7 +448,7 @@ const withLists = { routes: (c) => c.route('**/data/lists.json', (r) => r.fulfil
 
 await test('榜單：首頁入口、列表、單一榜單、逸出特殊字元', withLists, async (page) => {
   await go(page, '', '.to-lists');
-  await page.click('.to-lists');
+  await page.click('a[href="#lists"]');
   await page.waitForSelector('.list-link');
   assert.equal(await page.locator('.list-link').count(), 2);
   assert.match(await page.textContent('.list-link >> nth=0'), /2011.*1本在書架上/s);

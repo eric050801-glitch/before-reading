@@ -163,6 +163,9 @@ select {
 .today-line { font-family: var(--kai); font-size: 1.05rem; line-height: 1.6; margin-top: 8px; max-width: 26em; text-wrap: pretty; }
 
 .to-lists { display: flex; align-items: center; gap: 12px; min-height: 56px; margin-top: 30px; padding: 6px 14px 6px 16px; border-radius: var(--r); background: var(--surface); color: var(--ink); text-decoration: none; line-height: 1.4; }
+.doors { display: grid; gap: 10px; margin-top: 30px; }
+.doors .to-lists { margin-top: 0; }
+@media (min-width: 700px) { .doors { grid-template-columns: 1fr 1fr; } }
 .to-lists span { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
 .to-lists b { font-size: 1.05rem; }
 .to-lists small { color: var(--ink2); font-size: max(13px, .82rem); }
@@ -172,6 +175,9 @@ select {
 .chips button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: none; color: var(--ink2); font-size: max(14px, .92rem); white-space: nowrap; }
 @media (hover: hover) { .chips button:hover { color: var(--ink); background: var(--pill); } }
 .chips button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 600; }
+/* 小說類型：第二層，比上排輕一階 */
+.chips.sub { padding-top: 4px; }
+.chips.sub button[aria-pressed="true"] { background: var(--surface); color: var(--ink); }
 
 #books { max-width: 1100px; margin-inline: auto; padding-bottom: 36px; }
 .shelf { margin-top: 26px; }
@@ -312,6 +318,14 @@ dd { margin: 2px 0 0; }
 .page-back + .page { padding-top: 6px; }
 .list-link { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .list-link .meta.count { flex: none; text-align: right; }
+.papers { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.papers li { background: var(--surface); border-radius: var(--r); padding: 16px 18px 18px; }
+.papers h2 { margin: 0 0 4px; font-size: 1.12rem; line-height: 1.45; text-wrap: pretty; }
+.papers p { margin: 10px 0; }
+.papers .meta { margin: 2px 0; overflow-wrap: anywhere; }
+.view-journals .meta > span, .view-journal .meta > span, .view-digest .meta > span { display: inline-block; margin-right: .8em; }
+.papers .why { color: var(--ink2); font-size: max(14px, .92rem); }
+.view-journals .chips { margin-inline: -4px; }
 .count b { display: block; color: var(--accent); font: 700 1.15rem/1.2 var(--sans); font-variant-numeric: tabular-nums; }
 .entry { display: flex; gap: 10px; padding: 14px 0; border-top: 1px solid var(--line); }
 .entry-no { flex: none; width: 2.8em; font: 600 max(13px, .85rem)/1.6 var(--sans); font-variant-numeric: tabular-nums; color: var(--ink2); }

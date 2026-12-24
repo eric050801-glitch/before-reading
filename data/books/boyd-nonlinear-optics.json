@@ -1,0 +1,241 @@
+{
+ "id": "boyd-nonlinear-optics",
+ "title": "非線性光學",
+ "originalTitle": "Nonlinear Optics",
+ "author": "羅伯特．博伊德",
+ "authorOriginal": "Robert W. Boyd",
+ "year": 1992,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "optics",
+ "classNo": "330",
+ "tags": [
+  "非線性光學",
+  "雷射應用",
+  "光學材料",
+  "超快光學",
+  "研究所教科書"
+ ],
+ "difficulty": 3,
+ "oneLiner": "強光會改變材料的光學性質；這本書教你描述並利用它。",
+ "guide": [
+  "當光夠強，材料的極化不再與電場成正比，光可以變色、自己聚焦、彼此交換能量。這本書回答兩類問題：這些效應從何而來，以及在實驗裡怎麼計算和控制它們。",
+  "論證從非線性極化率出發。先用古典非諧振子建立直覺，再用耦合波方程式描述混頻過程，接著以量子力學推導極化率。之後依效應展開：折射率隨光強改變、各種散射、電光與光折變、材料損傷，最後是超短強場與電漿子系統。",
+  "閱讀時可以追著兩條線走：一是對稱性決定哪些效應可能發生，二是相位匹配和損耗決定實際能轉換多少。遇到公式時留意使用的單位制。各章篇幅相對獨立，熟悉前兩章之後，可以直接跳到自己研究需要的效應。章末的習題能檢查是否真的會用這些公式。"
+ ],
+ "philosophy": [
+  "作者的取徑是讓巨觀現象和微觀來源對得起來。耦合波方程式告訴你光怎麼變化，極化率的理論告訴你材料為什麼如此反應，兩者都要會。",
+  "教學上重視從基本假設一步步推導，並附習題。涵蓋面很廣，各專題的深度有限，裝置設計與材料資料仍需查閱專書和手冊。遇到同一個效應時，常並列古典與量子兩種描述，方便讀者比較。"
+ ],
+ "keyPoints": [
+  {
+   "title": "極化率展開",
+   "text": "把材料極化寫成電場的冪級數，二階、三階項分別對應不同種類的非線性現象。"
+  },
+  {
+   "title": "對稱性的限制",
+   "text": "具有反演對稱性的介質，在電偶極近似下沒有二階非線性；晶體對稱性也大幅減少獨立張量元素。"
+  },
+  {
+   "title": "相位匹配",
+   "text": "各個光波的相位要能長距離同步，轉換效率才會累積；可用雙折射或準相位匹配達成。"
+  },
+  {
+   "title": "光強改變折射率",
+   "text": "三階效應使折射率隨光強變化，帶來自聚焦、自相位調變、光固子與光學雙穩態。"
+  },
+  {
+   "title": "共振增強",
+   "text": "光頻接近材料能階時非線性響應大增，但吸收與飽和也隨之出現，需要二能階模型處理。"
+  },
+  {
+   "title": "散射可被放大",
+   "text": "布里淵與拉曼散射在強光下由自發轉為受激，能量有效轉移到新的頻率。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "二倍頻",
+   "text": "兩個同頻率光子在非線性介質中合成一個頻率加倍的光子。"
+  },
+  {
+   "term": "曼利–羅關係",
+   "text": "無損耗參量過程中，各頻率光波的光子通量變化彼此成固定比例。"
+  },
+  {
+   "term": "克爾效應",
+   "text": "折射率隨電場平方或光強改變的三階非線性現象。"
+  },
+  {
+   "term": "受激布里淵散射",
+   "text": "入射光與材料中的聲波耦合，產生頻率略為下移的反向散射光並持續增強。"
+  },
+  {
+   "term": "高次諧波產生",
+   "text": "極強雷射驅動原子中的電子，放出頻率為入射光許多倍的輻射。"
+  }
+ ],
+ "structureNote": "依第四版（2020 年），共 14 章加附錄。第四版增加電漿子系統一章；舊版章數較少。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "非線性光學極化率",
+   "originalTitle": "The Nonlinear Optical Susceptibility",
+   "outline": "介紹各種非線性過程，正式定義極化率，用非諧振子模型估算其大小，整理對稱性、時域描述與克拉馬–克若尼關係。",
+   "points": [
+    "非諧振子",
+    "置換與空間對稱"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "非線性交互作用的波動方程式描述",
+   "originalTitle": "Wave-Equation Description of Nonlinear Optical Interactions",
+   "outline": "由波動方程式推出耦合振幅方程式，分析和頻、倍頻、差頻、參量振盪，以及聚焦高斯光束的情形。這一章是頻率轉換實驗的主要計算工具。",
+   "points": [
+    "相位匹配與準相位匹配",
+    "曼利–羅關係"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "非線性極化率的量子力學理論",
+   "originalTitle": "Quantum-Mechanical Theory of the Nonlinear Optical Susceptibility",
+   "outline": "用微擾理論與密度矩陣推導線性和非線性極化率，討論共振增強與局部場修正。結果能解釋極化率為何隨頻率劇烈變化。",
+   "points": [
+    "薛丁格方程式微擾",
+    "密度矩陣"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "隨光強改變的折射率",
+   "originalTitle": "The Intensity-Dependent Refractive Index",
+   "outline": "定義非線性折射率，整理它的張量性質和不同物理來源，包括電子響應、分子取向與熱效應。各機制的強度與反應時間差距很大，選材料時要分清楚。",
+   "points": [
+    "非線性折射率",
+    "各機制的反應時間"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "非線性響應的分子起源",
+   "originalTitle": "Molecular Origin of the Nonlinear Optical Response",
+   "outline": "從分子與化學鍵的角度估計非共振極化率，介紹鍵電荷模型、共軛系統等思路。目的是理解什麼樣的分子結構會有較大的非線性。",
+   "points": [
+    "鍵電荷模型",
+    "共軛分子"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "二能階近似下的非線性光學",
+   "originalTitle": "Nonlinear Optics in the Two-Level Approximation",
+   "outline": "以光學布洛赫方程式處理近共振的強場，討論飽和、拉比振盪、綴飾態與多波混合。強場下微擾展開失效，需要這種非微擾處理。",
+   "points": [
+    "功率加寬",
+    "綴飾原子態"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "折射率隨光強改變造成的過程",
+   "originalTitle": "Processes Resulting from the Intensity-Dependent Refractive Index",
+   "outline": "分析自聚焦、光學相位共軛、雙穩態與雙光束耦合，以及脈衝傳播中的自相位調變和光固子。這些現象都可追溯到同一個三階效應。",
+   "points": [
+    "自聚焦",
+    "相位共軛",
+    "光固子"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "自發光散射與聲光效應",
+   "originalTitle": "Spontaneous Light Scattering and Acoustooptics",
+   "outline": "用熱擾動解釋各種自發散射的頻譜，接著分析聲波造成的光繞射。這一章是理解下一章受激過程的基礎。也整理各類散射的頻移。",
+   "points": [
+    "瑞利、布里淵、拉曼散射",
+    "布拉格條件"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "受激布里淵與受激瑞利散射",
+   "originalTitle": "Stimulated Brillouin and Stimulated Rayleigh Scattering",
+   "outline": "推導光與聲波、密度起伏耦合的增益，討論受激散射的建立與相位共軛應用。也說明聲子壽命對增益的影響。也比較兩者的差異。",
+   "points": [
+    "電致伸縮",
+    "散射閾值"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "受激拉曼與受激瑞利翼散射",
+   "originalTitle": "Stimulated Raman Scattering and Stimulated Rayleigh-Wing Scattering",
+   "outline": "比較自發與受激拉曼散射，分析斯托克斯和反斯托克斯波的耦合，以及相干反斯托克斯拉曼光譜。也說明這類散射在光譜分析中的用途。",
+   "points": [
+    "拉曼增益",
+    "CARS"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "電光與光折變效應",
+   "originalTitle": "The Electrooptic and Photorefractive Effects",
+   "outline": "介紹線性電光效應與調變器，再以載子遷移模型解釋光折變材料中的雙光束和四波混合。光折變效應在弱光下就很明顯，但反應較慢。",
+   "points": [
+    "庫赫塔列夫方程式",
+    "光折變耦合"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "光學致傷與多光子吸收",
+   "originalTitle": "Optically Induced Damage and Multiphoton Absorption",
+   "outline": "討論強光破壞材料的機制、雪崩崩潰與脈衝寬度的影響，以及多光子吸收和游離。這些知識關係到高功率實驗中元件的安全。",
+   "points": [
+    "雪崩崩潰",
+    "多光子游離"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "超快與強場非線性光學",
+   "originalTitle": "Ultrafast and Intense-Field Nonlinear Optics",
+   "outline": "處理超短脈衝傳播方程式、強雷射場中電子的運動、高次諧波、穿隧游離與非線性量子電動力學。這個領域是阿秒脈衝研究的理論背景。",
+   "points": [
+    "高次諧波",
+    "凱爾迪什模型"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "電漿子系統的非線性光學",
+   "originalTitle": "Nonlinear Optics of Plasmonic Systems",
+   "outline": "由電漿頻率與德魯德模型出發，討論金屬光學性質、表面電漿極化子和局部場增強。場增強讓很小的體積內也能出現可觀的非線性。",
+   "points": [
+    "金屬的介電函數",
+    "場增強"
+   ]
+  }
+ ],
+ "forWhom": "光電、物理研究生與做雷射實驗的研究者。需要電磁學、基礎量子力學，熟悉線性光學和向量、張量運算更好。",
+ "howToRead": "第 1、2、4 章是核心。做頻率轉換讀透第 1、2 章；要理解極化率來源再讀第 3、6 章；其他章節依研究題目挑。抄公式前先確認單位制與電場振幅的定義，附錄有換算。",
+ "critique": "公認的標準教科書。新版正文改用 SI 制，舊版使用高斯制，不同版本與文獻之間的公式常差因子，容易出錯。分子起源與材料部分較簡略，積體光子平台、光纖非線性等近年重點需另讀專書。",
+ "related": [
+  "saleh-teich-photonics",
+  "siegman-lasers",
+  "fox-quantum-optics",
+  "born-wolf-principles-of-optics",
+  "novotny-nano-optics"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://urn.ub.unibe.ch/urn:ch:slsp:9780323850575:ihv:pdf"
+ }
+}

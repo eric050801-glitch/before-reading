@@ -1,0 +1,237 @@
+{
+ "id": "mcintyre-quantum",
+ "title": "量子力學：典範取徑",
+ "originalTitle": "Quantum Mechanics: A Paradigms Approach",
+ "author": "大衛．麥金泰爾",
+ "authorOriginal": "David H. McIntyre",
+ "year": 2012,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "quantum",
+ "classNo": "330",
+ "tags": [
+  "量子力學",
+  "大學教科書",
+  "自旋優先",
+  "測量",
+  "物理教育"
+ ],
+ "difficulty": 3,
+ "oneLiner": "從斯特恩－革拉赫實驗與自旋開始教量子力學的大學教材。",
+ "guide": [
+  "這本書出自奧勒岡州立大學的物理課程改革，回答一個教學問題：能不能讓學生在碰到微分方程之前，先掌握量子力學真正奇怪的地方？答案是從自旋二分之一開始。",
+  "前四章用斯特恩－革拉赫實驗建立狀態向量、算符、測量與時間演化，接著談糾纏與貝爾不等式。第五章起才轉到波函數，依序處理位能阱、角動量、氫原子與諧振子。",
+  "後半是微擾、超精細結構、全同粒子、含時現象、週期系統與現代應用。讀的時候可不斷對照：同一套公設在有限維與無限維空間中各以什麼面貌出現。",
+  "每章附有習題與許多圖示，數值實例多取自可實際進行的實驗。對研究生來說，它的難度不高，用處在於快速檢查自己對測量、相位與糾纏的基本理解是否牢靠。"
+ ],
+ "philosophy": [
+  "作者相信學生從實驗結果出發，比從歷史敘事或波動方程出發更容易接受量子規則。二維狀態空間計算簡單，能讓人專心理解機率幅與測量。",
+  "章節依「典範系統」組織，一個系統學透再往前走，並搭配互動模擬與課堂活動的想法，重視學生動手推算。實驗圖像也讓抽象公設有了具體依靠。"
+ ],
+ "keyPoints": [
+  {
+   "title": "自旋先行",
+   "text": "以兩個結果的量測建立公設，需要的數學只是二乘二矩陣。不必先解任何微分方程就能討論測量與不相容性。"
+  },
+  {
+   "title": "三套記號互換",
+   "text": "同一問題用狄拉克記號、矩陣與波函數表達，訓練轉換能力。學生藉此看清它們是同一套結構的不同寫法。"
+  },
+  {
+   "title": "疊加不是混合",
+   "text": "比較干涉實驗結果，可看出相干疊加和統計混合的差別。差別來自分量之間確定的相對相位。"
+  },
+  {
+   "title": "演化靠能量本徵態",
+   "text": "先解哈密頓量的本徵問題，再為各分量附上相位。磁共振與微中子振盪都能用這個步驟處理。"
+  },
+  {
+   "title": "糾纏提早登場",
+   "text": "EPR 與貝爾不等式在前四章就出現，不留到書末。讀者很早就能理解量子理論與古典直覺衝突在哪裡。"
+  }
+ ],
+ "concepts": [
+  {
+   "term": "狀態向量",
+   "text": "描述系統製備狀態的向量，與各測量結果的內積給出機率幅。"
+  },
+  {
+   "term": "投影公設",
+   "text": "得到某結果後，系統狀態變為對應本徵子空間中的歸一化投影。"
+  },
+  {
+   "term": "拉比振盪",
+   "text": "週期驅動下兩能階的布居數來回振盪。"
+  },
+  {
+   "term": "布洛赫定理",
+   "text": "週期位能的能量本徵態可寫成平面波乘以週期函數。"
+  }
+ ],
+ "structureNote": "依 2012 年 Pearson 版（2022 年劍橋大學出版社重印版章次相同），共十六章；作者與 Corinne Manogue、Janet Tate 合作完成。章名為中譯。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {
+   "no": "第 1 章",
+   "title": "斯特恩－革拉赫實驗",
+   "originalTitle": "Stern-Gerlach Experiments",
+   "outline": "用一連串銀原子束分裂實驗說明量子化與隨機性，引入狀態向量、狄拉克記號、機率公設與矩陣表示。章末並討論一般量子系統如何沿用同一套公設。",
+   "points": [
+    "連續量測不同分量會抹除先前資訊"
+   ]
+  },
+  {
+   "no": "第 2 章",
+   "title": "算符與測量",
+   "originalTitle": "Operators and Measurement",
+   "outline": "把可觀測量寫成厄米算符，討論本徵值方程、投影算符、期望值、對易關係與不確定原理。並說明量測之後狀態如何改變。",
+   "points": [
+    "不對易的量沒有共同的完整本徵基底"
+   ]
+  },
+  {
+   "no": "第 3 章",
+   "title": "薛丁格時間演化",
+   "originalTitle": "Schrödinger Time Evolution",
+   "outline": "由薛丁格方程得到能量本徵態的相位演化，應用到磁場中的自旋進動、微中子振盪與磁共振。也求解兩能階系統中的拉比振盪公式。",
+   "points": [
+    "只有相對相位影響量測結果"
+   ]
+  },
+  {
+   "no": "第 4 章",
+   "title": "量子的詭異性",
+   "originalTitle": "Quantum Spookiness",
+   "outline": "介紹 EPR 論證、糾纏態與貝爾不等式，說明實驗為何排除定域隱變量，並談薛丁格的貓。內容同時指出局域性假設在論證中的位置。",
+   "points": [
+    "糾纏系統的關聯超出古典限制"
+   ]
+  },
+  {
+   "no": "第 5 章",
+   "title": "量子化能量：盒中粒子",
+   "originalTitle": "Quantized Energies: Particle in a Box",
+   "outline": "轉入位置表象與波函數，解無限深與有限深位能阱，說明邊界條件如何帶來離散能階。波函數與狄拉克記號的對應在此逐項建立。",
+   "points": [
+    "疊加態的機率分布會隨時間擺動"
+   ]
+  },
+  {
+   "no": "第 6 章",
+   "title": "非束縛態",
+   "originalTitle": "Unbound States",
+   "outline": "討論自由粒子、動量本徵態與波包，計算位能階與位壘的反射和穿透，以及不確定關係。也以能量高於位能阱的入射波說明共振透射。",
+   "points": [
+    "能量低於位壘仍有穿透機率"
+   ]
+  },
+  {
+   "no": "第 7 章",
+   "title": "角動量",
+   "originalTitle": "Angular Momentum",
+   "outline": "以氫原子為目標分離質心與相對運動，先解圓環和球面上的粒子，得到球諧函數。圓環問題先呈現單一分量的量子化條件。",
+   "points": [
+    "角動量的大小與一個分量同時量子化"
+   ]
+  },
+  {
+   "no": "第 8 章",
+   "title": "氫原子",
+   "originalTitle": "Hydrogen Atom",
+   "outline": "解徑向方程得到能階與波函數，整理三個量子數、軌域形狀與疊加態的時間變化。與實驗光譜的對照顯示模型的成功與不足。",
+   "points": [
+    "主量子數決定未受擾動的能量"
+   ]
+  },
+  {
+   "no": "第 9 章",
+   "title": "一維諧振子",
+   "originalTitle": "One-Dimensional Harmonic Oscillator",
+   "outline": "用升降算符的代數方法求能譜和波函數，討論零點能、相干疊加與分子振動。章末比較量子能階高處的行為與古典振子。",
+   "points": [
+    "能階等距，間隔為 ħω"
+   ]
+  },
+  {
+   "no": "第 10 章",
+   "title": "不含時微擾理論",
+   "originalTitle": "Time-Independent Perturbation Theory",
+   "outline": "先以自旋系統示範，再推導非簡併與簡併微擾公式，並用斯塔克效應等例子練習。方法的適用條件也以能階間距作判斷。",
+   "points": [
+    "簡併時要先找合適的基底"
+   ]
+  },
+  {
+   "no": "第 11 章",
+   "title": "超精細結構與角動量合成",
+   "originalTitle": "Hyperfine Structure and the Addition of Angular Momentum",
+   "outline": "以氫原子中電子與質子的自旋耦合為例，建立總角動量基底，解釋二十一公分譜線。結果連到天文學對中性氫的觀測。",
+   "points": [
+    "耦合基底讓交互作用對角化"
+   ]
+  },
+  {
+   "no": "第 12 章",
+   "title": "氫原子的微擾",
+   "originalTitle": "Perturbation of Hydrogen",
+   "outline": "計算相對論與自旋軌道造成的精細結構，再加入磁場分析塞曼效應的弱場與強場極限。章中也說明兩種修正的量級相近，需一併考慮。",
+   "points": [
+    "外場強弱決定適用的基底"
+   ]
+  },
+  {
+   "no": "第 13 章",
+   "title": "全同粒子",
+   "originalTitle": "Identical Particles",
+   "outline": "建立交換對稱與反對稱狀態，說明包立原理，應用到雙粒子位能阱與氦原子。氦原子的能階分裂用交換能解釋。並比較自旋單態與三重態。",
+   "points": [
+    "自旋與空間部分的對稱性須搭配"
+   ]
+  },
+  {
+   "no": "第 14 章",
+   "title": "含時微擾理論",
+   "originalTitle": "Time-Dependent Perturbation Theory",
+   "outline": "求外加時變場下的躍遷機率，討論共振、電偶極選擇定則與光的吸收和放射。也簡要說明自發放射為何需要量子化的場。",
+   "points": [
+    "接近共振頻率時躍遷最有效"
+   ]
+  },
+  {
+   "no": "第 15 章",
+   "title": "週期系統",
+   "originalTitle": "Periodic Potentials",
+   "outline": "由耦合位能阱排成的長鏈出發，用布洛赫定理得到能帶與能隙，連到固體的導電性。能隙大小與週期位能的強度有關。",
+   "points": [
+    "能階聚成能帶"
+   ]
+  },
+  {
+   "no": "第 16 章",
+   "title": "量子力學的現代應用",
+   "originalTitle": "Modern Applications of Quantum Mechanics",
+   "outline": "介紹光對原子的力與冷卻、捕獲，以及量子位元、邏輯閘與量子資訊處理。例子多取自原子物理的實驗進展。重在原理說明。",
+   "points": [
+    "基礎公設直接支撐當代實驗技術"
+   ]
+  }
+ ],
+ "forWhom": "物理系二、三年級學生，或想重建直覺的研究生。需熟悉線性代數基礎、複數、微積分與常微分方程。",
+ "howToRead": "順序讀第 1 至 4 章打底。和格里菲斯最大的差別是先自旋後波函數；和櫻井的起點相同，但程度是大學部，推導與例題細得多。研究生若覺得櫻井第一章太快，可先讀這本前四章，之後接櫻井或湯森德。",
+ "critique": "對研究所課程來說深度不足：路徑積分、密度矩陣、散射理論與相對論量子力學或缺或只點到。前半的有限維訓練很扎實，波函數部分則和傳統教材差異不大。章節搭配原校的模組課程，單學期授課需要取捨。",
+ "related": [
+  "griffiths-quantum-mechanics",
+  "townsend-quantum-mechanics",
+  "sakurai-advanced-quantum-mechanics",
+  "zwiebach-quantum-mechanics",
+  "quantum-theoretical-minimum"
+ ],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {
+  "status": "verified",
+  "source": "https://sites.science.oregonstate.edu/portfolioswiki/texts_quantumbook_start.html"
+ }
+}

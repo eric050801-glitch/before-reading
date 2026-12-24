@@ -1,0 +1,60 @@
+{
+ "id": "kurose-ross-networking",
+ "title": "電腦網路：由上而下的方法",
+ "originalTitle": "Computer Networking: A Top-Down Approach",
+ "author": "詹姆斯．庫羅斯、基思．羅斯",
+ "authorOriginal": "James F. Kurose、Keith W. Ross",
+ "year": 2000,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "cs",
+ "classNo": "310",
+ "tags": ["電腦網路", "網際網路", "通訊協定", "TCP/IP", "網路安全"],
+ "difficulty": 2,
+ "oneLiner": "從你天天用的應用程式往下拆，一層層理解網際網路怎麼運作。",
+ "guide": [
+  "打開一個網頁，資料怎麼找到對方、途中走哪條路、掉了怎麼辦、又怎麼避免大家一起塞車？這本書用網際網路的分層架構回答這些問題。",
+  "它的順序與許多傳統教材相反：先講網頁、電子郵件、DNS、影音串流等應用，讓讀者知道網路要提供什麼，再往下講傳輸層、網路層、鏈結層，之後補上無線與行動網路和安全。網路層拆成資料平面與控制平面兩章，反映軟體定義網路帶來的觀念整理。",
+  "讀的時候可以追著一個問題走：某項功能放在哪一層、由端點還是路由器負責、為什麼。可靠傳輸、壅塞控制、路由、多重存取都能這樣分析。配合封包分析工具實際觀察流量，抽象的欄位與時序會清楚很多。"
+ ],
+ "philosophy": [
+  "作者相信動機先於機制：學生先接觸熟悉的應用，才有興趣追問底下的服務如何提供。全書以網際網路協定為主軸講原理，舊式網路技術只在有助理解時出現。",
+  "取向偏重概念與協定行為，數學分析適度即可，實體層的訊號與通訊理論幾乎不展開。教材附動畫、實驗與訪談，鼓勵邊看邊做。"
+ ],
+ "keyPoints": [
+  {"title": "分層與服務", "text": "每一層利用下層的服務，向上層提供自己的服務。分層讓協定可以各自演進，代價是偶有重複功能與跨層困難。"},
+  {"title": "分封交換", "text": "資料切成封包，各自經路由器儲存轉送。延遲由處理、排隊、傳輸與傳播組成，排隊過長就會掉包。"},
+  {"title": "可靠建立在不可靠上", "text": "靠序號、確認、重送與計時器，可以在會遺失與亂序的通道上做出可靠傳輸，TCP 就是代表。"},
+  {"title": "壅塞要靠節制", "text": "傳送端依遺失或延遲等訊號調整速率。加法增加、乘法減少讓多條連線大致能分享瓶頸頻寬。"},
+  {"title": "轉送與路由", "text": "轉送是路由器依表把封包送往出口，屬資料平面；路由是算出那些表，屬控制平面，可分散執行或集中控制。"},
+  {"title": "安全需要多道機制", "text": "機密性、完整性與身分認證靠不同密碼工具組合，並在電子郵件、傳輸層、網路層等處落實。"}
+ ],
+ "concepts": [
+  {"term": "DNS", "text": "把主機名稱對應到 IP 位址等紀錄的分散式階層資料庫。"},
+  {"term": "TCP 與 UDP", "text": "TCP 提供可靠、按序的位元組串流與流量、壅塞控制；UDP 只做盡力傳送與基本錯誤偵測。"},
+  {"term": "最長前綴比對", "text": "路由器在多個符合的位址前綴中，選最長的那一筆決定輸出介面。"},
+  {"term": "NAT", "text": "讓多台使用私有位址的裝置共用公開位址上網，藉改寫位址與埠號完成。"},
+  {"term": "CSMA/CD", "text": "傳送前先聽通道，傳送中偵測到碰撞就停止並隨機等待，是傳統乙太網路的存取方式。"}
+ ],
+ "structureNote": "依第八版，共八章：總覽、應用層、傳輸層、網路層資料平面與控制平面、鏈結層與區域網路、無線與行動網路、安全。舊版的多媒體網路專章自此版移出紙本。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {"no": "第 1 章", "title": "電腦網路與網際網路", "originalTitle": "Computer Networks and the Internet", "outline": "介紹網際網路的組成、存取網路與實體媒介、分封交換與電路交換、延遲遺失與吞吐量、協定分層、常見攻擊與歷史。", "points": ["四種節點延遲", "端對端吞吐量受瓶頸鏈路限制"]},
+  {"no": "第 2 章", "title": "應用層", "originalTitle": "Application Layer", "outline": "說明主從與對等架構，介紹 HTTP、電子郵件協定、DNS、檔案分享、影音串流與內容傳遞網路，最後用 socket 寫簡單程式。", "points": ["HTTP 本身無狀態，靠 cookie 記憶", "CDN 把內容放近使用者"]},
+  {"no": "第 3 章", "title": "傳輸層", "originalTitle": "Transport Layer", "outline": "講多工與解多工、UDP，逐步推導可靠傳輸協定，再說明 TCP 的連線管理、流量控制與壅塞控制，並談傳輸功能的新發展。", "points": ["回退 N 與選擇性重傳的差別", "慢啟動與壅塞避免"]},
+  {"no": "第 4 章", "title": "網路層：資料平面", "originalTitle": "The Network Layer: Data Plane", "outline": "打開路由器看輸入埠、交換結構、輸出埠與排隊排程，接著講 IPv4 定址、DHCP、NAT、IPv6，以及以比對加動作概括的廣義轉送。", "points": ["緩衝與排程影響封包命運", "中介設備改變了單純的分層"]},
+  {"no": "第 5 章", "title": "網路層：控制平面", "originalTitle": "The Network Layer: Control Plane", "outline": "介紹鏈路狀態與距離向量兩類路由演算法、自治系統內的 OSPF 與自治系統間的 BGP、軟體定義網路控制器、ICMP 與網路管理。", "points": ["BGP 路由受商業政策左右", "距離向量可能出現數到無限"]},
+  {"no": "第 6 章", "title": "鏈結層與區域網路", "originalTitle": "The Link Layer and LANs", "outline": "涵蓋錯誤偵測與更正、多重存取協定、MAC 位址與 ARP、乙太網路、交換器、VLAN、資料中心網路，末尾串起一次網頁請求的完整過程。", "points": ["CRC 用於偵錯", "交換器靠自我學習建表"]},
+  {"no": "第 7 章", "title": "無線與行動網路", "originalTitle": "Wireless and Mobile Networks", "outline": "說明無線鏈路的特性、Wi-Fi 與藍牙、蜂巢式網路，以及裝置在不同基地台或網路之間移動時如何維持位址與連線。", "points": ["隱藏終端問題", "Wi-Fi 採碰撞避免而非偵測"]},
+  {"no": "第 8 章", "title": "電腦網路安全", "originalTitle": "Security in Computer Networks", "outline": "介紹對稱與公開金鑰密碼、訊息完整性與數位簽章、端點認證、安全電子郵件、TLS、IPsec、無線網路安全、防火牆與入侵偵測。", "points": ["憑證用來綁定身分與公鑰", "nonce 可抵禦重放攻擊"]}
+ ],
+ "forWhom": "適合資工、資管、電機相關科系的大學生，以及想系統認識網路的開發者。有基本程式能力與一點機率概念就能讀。",
+ "howToRead": "第 1–5 章建議依序讀完，是理解網際網路的主幹；第 7、8 章可依興趣調整。作者網站提供 Wireshark 實驗、互動練習與授課影片，很適合搭配。",
+ "critique": "偏重觀念，想做實際網路設定或高效能網路程式的人會覺得不夠深入，需另找實作資料。以網際網路協定為中心，電信與實體層著墨少。QUIC、新一代行動網路、資料中心等領域變化快，書中內容需用規格文件補充。各版章節重組過，引用時要對版次。",
+ "related": ["csapp", "modern-operating-systems", "designing-data-intensive-applications", "code-petzold"],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {"status": "verified", "source": "https://urn.ub.unibe.ch/urn:ch:slsp:zbz:9781292405469:ihv:pdf"}
+}

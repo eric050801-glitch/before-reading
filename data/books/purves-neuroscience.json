@@ -1,0 +1,60 @@
+{
+ "id": "purves-neuroscience",
+ "title": "神經科學",
+ "originalTitle": "Neuroscience",
+ "author": "戴爾．普維斯等",
+ "authorOriginal": "Dale Purves et al.",
+ "year": 1997,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "neuro",
+ "classNo": "390",
+ "tags": ["教科書", "神經訊號", "感覺與運動", "神經發育", "認知神經科學"],
+ "difficulty": 3,
+ "oneLiner": "份量適中、偏醫學與系統觀點的神經科學教科書。",
+ "guide": [
+  "神經系統如何傳訊、感覺世界、控制身體、長成並改變自己，又如何支持注意、記憶與語言？本書以五個單元回答，順序是神經訊號、感覺、運動、變化中的腦，最後是複雜的腦功能。",
+  "寫法緊湊，每章圍繞清楚的機制與迴路圖，常用臨床病症說明某個構造壞掉會發生什麼。深度介於大學入門書和肯德爾的大部頭之間，許多醫學院與大學部課程用它當主教材。單元編排讓教師容易依課程需要挑選，例如只教訊號與系統部分。",
+  "讀的時候建議把每個系統整理成同一張表：受器或起點、上行或下行路徑、中繼核、皮質區、典型損傷表現。各章之間就容易互相比較。到了後兩個單元，問題轉向迴路怎麼形成、為何會隨經驗改變，以及高階功能有哪些證據支持，可以回頭對照前面的訊號機制。"
+ ],
+ "philosophy": [
+  "編者群重視動物研究、人類研究與臨床觀察並陳，讓讀者由細胞訊號一路理解到認知功能，不偏重單一研究層次。",
+  "教學上偏好精簡扼要與圖解，挑定論較穩固的內容組成骨架；研究史和推測性理論著墨較少。好處是查找快、重點明確，代價是讀者不容易看出某個結論當初經歷過哪些爭論。"
+ ],
+ "keyPoints": [
+  {"title": "訊號是基礎", "text": "離子通道與幫浦決定神經元的電性，突觸與細胞內訊號路徑決定訊息如何被傳遞和調節。"},
+  {"title": "感覺路徑", "text": "各種感覺由特化受器轉導，多經視丘到皮質，並保留部位、頻率等排列關係。"},
+  {"title": "上下運動神經元", "text": "下運動神經元直接支配肌肉，上運動神經元下達指令，兩者受損的臨床表現不同。"},
+  {"title": "調控迴路", "text": "基底核與小腦不直接驅動下運動神經元，而是透過影響上運動神經元來調節動作。"},
+  {"title": "發育與修復", "text": "細胞命運、軸突導引與經驗共同建立迴路；成熟中樞神經系統的再生能力有限。"},
+  {"title": "聯合皮質", "text": "注意、決策、語言等功能仰賴聯合皮質與其他腦區組成的網路。"}
+ ],
+ "concepts": [
+  {"term": "離子轉運體", "text": "消耗能量或利用其他離子梯度搬運離子、建立濃度差的膜蛋白。"},
+  {"term": "內臟運動系統", "text": "即自律神經系統，控制平滑肌、心肌與腺體。"},
+  {"term": "突觸可塑性", "text": "突觸傳遞效率隨活動歷史改變，持續時間從毫秒到很長期都有。"},
+  {"term": "關鍵期", "text": "發育中某段特別依賴經驗的時間，錯過後難以完全補回。"}
+ ],
+ "structureNote": "依五單元、33 章的版本整理（附人體中樞神經圖譜附錄），這裡合併為 9 段。不同版次的章數與章名有差異。",
+ "chapterUnit": "章",
+ "grouped": true,
+ "chapters": [
+  {"no": "第 1 章", "title": "研究神經系統", "originalTitle": "Studying the Nervous System", "outline": "全書導論：神經元與膠細胞、迴路與系統的基本組成，中樞神經系統的解剖用語，以及從基因分析、電生理到腦影像的研究方法。", "points": ["由細胞到系統的分析層次", "先熟悉解剖方位與名稱"]},
+  {"no": "第 2–4 章", "title": "膜上的電訊號", "originalTitle": "Electrical Signals of Nerve Cells; Voltage-Dependent Membrane Permeability; Ion Channels and Transporters", "part": "第一單元 神經訊號", "outline": "從離子梯度與選擇性通透解釋靜止電位和動作電位，用電壓箝制實驗看鈉、鉀電流如何隨電壓改變，再認識各類離子通道與轉運體的構造和功能。", "points": ["電壓箝制分離出離子電流", "通道突變可造成疾病"]},
+  {"no": "第 5–8 章", "title": "突觸、訊號傳導與可塑性", "originalTitle": "Synaptic Transmission; Neurotransmitters and Their Receptors; Molecular Signaling within Neurons; Synaptic Plasticity", "part": "第一單元 神經訊號", "outline": "化學與電突觸、傳導物質的量子化釋放，主要傳導物質及其受體，受體下游的第二訊息與磷酸化路徑，以及短期到長期的突觸強度變化。", "points": ["囊泡是釋放的基本單位", "長期變化涉及基因表現"]},
+  {"no": "第 9–15 章", "title": "感覺系統", "originalTitle": "The Somatosensory System; Pain; Vision: The Eye; Central Visual Pathways; The Auditory System; The Vestibular System; The Chemical Senses", "part": "第二單元 感覺與感覺處理", "outline": "依序說明觸覺與本體感覺、痛覺、眼睛與視網膜、中樞視覺路徑、聽覺、前庭，以及嗅覺、味覺等化學感覺，著重受器轉導與中樞路徑的組織。", "points": ["各系統有專屬的轉導機制", "皮質地圖反映受器分布密度"]},
+  {"no": "第 16–21 章", "title": "運動及其中樞控制", "originalTitle": "Lower Motor Neuron Circuits and Motor Control; Upper Motor Neuron Control of the Brainstem and Spinal Cord; Modulation of Movement by the Basal Ganglia; Modulation of Movement by the Cerebellum; Eye Movements and Sensorimotor Integration; The Visceral Motor System", "part": "第三單元 運動", "outline": "脊髓下運動神經元迴路、腦幹與皮質的上運動神經元、基底核與小腦的調節、眼球運動作為感覺運動整合的例子，以及自律神經對內臟的控制。", "points": ["兩類運動神經元損傷可臨床區分", "基底核與小腦分工不同"]},
+  {"no": "第 22–24 章", "title": "早期發育與迴路建構", "originalTitle": "Early Brain Development; Construction of Neural Circuits; Circuit Development: Intrinsic Factors and Sex Differences", "part": "第四單元 變化中的腦", "outline": "神經管形成、神經元生成與遷移，軸突生長、標的辨認與突觸形成，再討論內在因素、遺傳與荷爾蒙對迴路發育及性別差異的影響。", "points": ["分子梯度提供位置與導引訊息", "細胞間競爭影響存活"]},
+  {"no": "第 25–26 章", "title": "經驗依賴的可塑性與修復", "originalTitle": "Experience-Dependent Plasticity in the Developing Brain; Repair and Regeneration in the Nervous System", "part": "第四單元 變化中的腦", "outline": "以視覺系統剝奪實驗說明關鍵期與活動競爭，接著比較周邊與中樞神經受傷後的反應，成體神經新生，以及阻礙中樞再生的原因。", "points": ["關鍵期由抑制迴路等調控", "周邊神經較能再生"]},
+  {"no": "第 27–29 章", "title": "聯合皮質、腦部狀態與注意力", "originalTitle": "Cognitive Functions and the Organization of the Cerebral Cortex; Cortical States; Attention", "part": "第五單元 複雜腦功能與認知神經科學", "outline": "大腦皮質的分層與聯合區功能，由損傷病人與電生理得到的證據；清醒和睡眠等皮質狀態的機制，以及注意力的行為現象與神經基礎。", "points": ["頂葉受損可能造成忽略症", "皮質狀態受腦幹與視丘調控"]},
+  {"no": "第 30–33 章", "title": "記憶、情緒、決策與語言", "originalTitle": "Memory; Emotion; Thinking, Planning, and Deciding; Speech and Language", "part": "第五單元 複雜腦功能與認知神經科學", "outline": "記憶的類型與相關腦區、遺忘與失憶，情緒的生理表現與杏仁核等迴路，前額葉與思考、規劃、決策，最後是語言的皮質分工與發展。", "points": ["不同記憶系統可分別受損", "情緒參與決策"]}
+ ],
+ "forWhom": "大學高年級、研究生與醫學生；需要普通生物學與基礎化學，對解剖名詞要有耐心。",
+ "howToRead": "第一單元先讀穩，後面各單元大致獨立。準備國考或臨床者可特別留意各章的病例與損傷表現；想要更平易的敘述可搭配貝爾等人的教科書。",
+ "critique": "敘述精簡是優點，也使初學者覺得密度高、缺少故事線。爭議議題常只給單一架構，運算與理論觀點有限。多位作者合寫，各單元風格略有差異。版本更新時章節會重編，跨版本引用頁碼與章次要核對。",
+ "related": ["bear-neuroscience", "kandel-principles-of-neural-science", "gazzaniga-cognitive-neuroscience", "dayan-abbott-theoretical-neuroscience"],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {"status": "verified", "source": "https://obalkyknih.cz/file/toc/481641/pdf"}
+}

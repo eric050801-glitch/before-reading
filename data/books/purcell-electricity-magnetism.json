@@ -1,0 +1,197 @@
+{
+  "id": "purcell-electricity-magnetism",
+  "title": "電磁學（柏塞爾）",
+  "originalTitle": "Electricity and Magnetism",
+  "author": "愛德華．柏塞爾",
+  "authorOriginal": "Edward M. Purcell",
+  "year": 1965,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "classical",
+  "classNo": "330",
+  "tags": [
+    "電磁學",
+    "大一榮譽課程",
+    "相對論",
+    "向量分析",
+    "物理直覺"
+  ],
+  "difficulty": 3,
+  "oneLiner": "用相對論與物理直覺解釋磁力從何而來的大一電磁學經典。",
+  "guide": [
+    "這本書原是 Berkeley 物理課程的第二冊，第三版由 David Morin 增訂。它要回答的問題是：電場和磁場究竟是什麼關係？為什麼運動的電荷之間會多出一種力？",
+    "前四章處理靜電、電位、導體與電流，一邊講物理一邊把散度、旋度等向量分析教起來。第五章是全書招牌：從電荷不變性與狹義相對論出發，推得載流導線對運動電荷的作用力，磁場由此登場。之後依序是磁場、感應、交流電路、馬克士威方程式與電磁波，最後兩章討論物質中的電場與磁場。",
+    "讀的時候可以一直問：這個場的源頭在哪裡？換一個慣性系看，力的名稱會不會改變，可觀測的結果又是否一致？和一般普通物理課本相比，它要求讀者多想幾步；和 Griffiths 相比，它更早、也更偏重物理圖像。"
+  ],
+  "philosophy": [
+    "柏塞爾希望學生看見場的圖像，知道方程式在描述什麼，因此花很多力氣在定性論證、圖示與物質的微觀模型上。",
+    "取捨是它較少訓練邊界值問題的系統解法。位置上適合放在普通物理力學之後、Griffiths 之前，學生最好已接觸過狹義相對論的基本結果。"
+  ],
+  "keyPoints": [
+    {
+      "title": "磁是相對論效應",
+      "text": "在一個參考系中中性的導線，換到隨電荷運動的參考系後出現淨電荷密度，電力即對應原系的磁力。"
+    },
+    {
+      "title": "電荷不變性",
+      "text": "一個系統的總電荷量與運動狀態無關，這是推導運動電荷之場的實驗基礎。"
+    },
+    {
+      "title": "局域的場方程式",
+      "text": "積分形式的通量與環流定律可縮成每一點上的散度與旋度關係。"
+    },
+    {
+      "title": "導體的靜電性質",
+      "text": "靜電平衡時導體內部電場為零、表面為等位面，唯一性定理由此很有用。"
+    },
+    {
+      "title": "位移電流",
+      "text": "變化的電場也產生磁場，補上後方程組才與電荷守恆相容，並預言電磁波。"
+    },
+    {
+      "title": "物質中的場",
+      "text": "以電偶極與磁偶極的微觀分布理解極化與磁化，磁性的根源需要量子力學。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "通量與散度",
+      "text": "通量是場穿過一個面的量，散度是單位體積向外的淨通量。"
+    },
+    {
+      "term": "唯一性定理",
+      "text": "給定邊界條件與源分布後，靜電位勢的解只有一個。"
+    },
+    {
+      "term": "自感",
+      "text": "電路自身電流變化造成的感應電動勢與電流變化率的比例。"
+    },
+    {
+      "term": "極化強度",
+      "text": "單位體積內的電偶極矩。"
+    }
+  ],
+  "structureNote": "依第三版（Cambridge，2013，Purcell 與 Morin 合著），共 11 章並附多個附錄。第三版改用 SI 制，新增大量附解答的題目；舊版使用高斯制。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "靜電學：電荷與場",
+      "originalTitle": "Electrostatics: charges and fields",
+      "outline": "從電荷的量子化與守恆、庫侖定律講起，定義電場與靜電能，推出高斯定律並用於對稱分布。同時計算電荷組態的能量，說明能量可看成儲存在電場裡。",
+      "points": [
+        "疊加原理是基礎",
+        "高斯定律需對稱性才好用"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "電位",
+      "originalTitle": "The electric potential",
+      "outline": "由電場線積分定義電位，引入梯度、散度、拉普拉斯算符與旋度，建立帕松方程式。每個向量算符都配合幾何圖像與例子，讓讀者看出它在量什麼。",
+      "points": [
+        "靜電場無旋",
+        "位勢比向量場好算"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "導體周圍的電場",
+      "originalTitle": "Electric fields around conductors",
+      "outline": "討論導體的靜電平衡、唯一性定理、鏡像法、電容與電場能量。重點是導體上的電荷會自行重新分布，直到內部不再受力。",
+      "points": [
+        "導體表面電場垂直於表面"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "電流",
+      "originalTitle": "Electric currents",
+      "outline": "定義電流密度與連續方程式，從微觀碰撞圖像解釋歐姆定律，分析直流電路與電容放電。也討論電動勢的來源，以及電路網路的基本定理。",
+      "points": [
+        "導電率來自載子密度與散射"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "運動電荷的場",
+      "originalTitle": "The fields of moving charges",
+      "outline": "由電荷不變性與勞侖茲變換求等速電荷的電場，再推出運動電荷與電流之間的力。這是全書論證的轉折點，之後的磁學都建立在這個結果上。",
+      "points": [
+        "磁力可由電力與相對論導出"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "磁場",
+      "originalTitle": "The magnetic field",
+      "outline": "整理安培定律、向量位勢、必歐－沙伐定律，討論場在參考系之間的變換與霍爾效應。由此看出電場與磁場的區分和觀察者的運動狀態有關。",
+      "points": [
+        "磁場的散度恆為零"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "電磁感應",
+      "originalTitle": "Electromagnetic induction",
+      "outline": "由運動導線與變化磁場說明法拉第定律，引入互感、自感與磁場能量。以能量與楞次定律檢查感應電流的方向。互感的對稱性也在此證明。",
+      "points": [
+        "感應電場不是保守場"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "交流電路",
+      "originalTitle": "Alternating-current circuits",
+      "outline": "分析含電阻、電感、電容電路的暫態與穩態，以複數阻抗處理交流功率。最後連到功率因數等基本應用。並指出電路近似成立的條件。",
+      "points": [
+        "共振發生在感抗與容抗抵消時"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "馬克士威方程式與電磁波",
+      "originalTitle": "Maxwell's equations and electromagnetic waves",
+      "outline": "補上位移電流，得到完整方程組，討論平面波、能量傳遞與不同參考系中的波。也說明場帶有能量，並以坡印廷向量描述能量流動。",
+      "points": [
+        "真空中電磁波以光速前進"
+      ]
+    },
+    {
+      "no": "第 10 章",
+      "title": "物質中的電場",
+      "originalTitle": "Electric fields in matter",
+      "outline": "用電偶極矩描述介電質，討論原子與分子的極化、束縛電荷與介電常數。並討論時變場中的極化電流與介質中的電磁波。",
+      "points": [
+        "宏觀場是微觀場的平均"
+      ]
+    },
+    {
+      "no": "第 11 章",
+      "title": "物質中的磁場",
+      "originalTitle": "Magnetic fields in matter",
+      "outline": "比較抗磁、順磁與鐵磁性，說明磁化電流與電子軌道、自旋的角色。也解釋為何只靠古典物理無法完整說明物質的磁性。",
+      "points": [
+        "鐵磁性有磁滯現象"
+      ]
+    }
+  ],
+  "forWhom": "適合想在大一、大二把電磁學想透的人。需要多變數微積分的基礎（向量算符書中會教），力學與相對論入門有幫助。",
+  "howToRead": "第 1–7、9 章是主線，交流電路可視課程略過。第 5 章先複習勞侖茲變換與長度收縮。接在 Kleppner 或普通物理之後，之後接 Griffiths，再接 Jackson 或 Zangwill。",
+  "critique": "用相對論引入磁力很漂亮，但常被誤讀成磁場可完全由庫侖定律加相對論推出；實際上還需要額外假設，電場與磁場是同一場張量的分量。早期版本的高斯制與缺少解答受批評；波動與輻射的篇幅偏少。",
+  "related": [
+    "griffiths-electrodynamics",
+    "kleppner-kolenkow",
+    "feynman-lectures",
+    "cheng-field-wave-em",
+    "zangwill-electrodynamics"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://en.wikipedia.org/wiki/Electricity_and_Magnetism_(book)"
+  }
+}

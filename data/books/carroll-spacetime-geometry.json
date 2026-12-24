@@ -1,0 +1,176 @@
+{
+  "id": "carroll-spacetime-geometry",
+  "title": "時空與幾何",
+  "originalTitle": "Spacetime and Geometry: An Introduction to General Relativity",
+  "author": "尚．卡羅",
+  "authorOriginal": "Sean M. Carroll",
+  "year": 2003,
+  "language": "英文",
+  "languageCode": "en",
+  "category": "classical",
+  "classNo": "330",
+  "tags": [
+    "廣義相對論",
+    "微分幾何",
+    "黑洞",
+    "宇宙學",
+    "研究所教科書"
+  ],
+  "difficulty": 3,
+  "oneLiner": "研究所入門廣相的清楚路線：先把流形與曲率講好，再做物理。",
+  "guide": [
+    "這本書由作者流傳很廣的廣義相對論講義擴充而成。它回答的問題是：愛因斯坦方程式在說什麼，又能推出哪些可研究的結果？目標讀者是第一次修研究所廣相的人。",
+    "前半部依序處理平直時空、流形、曲率與重力，從等效原理走到場方程式與作用量。後半部是應用：史瓦西解、更一般的黑洞、微擾理論與重力波、宇宙學，最後介紹彎曲時空中的量子場論與 Hawking 輻射。較數學的主題放在附錄。",
+    "讀的時候可以一直問：這一步用了度規，還是只用了流形結構？哪些量是座標的假象？某個對稱性對應哪一個 Killing 向量與守恆量？在同類書裡，它常被當作研究所課程的主教材：比 Hartle 數學完整，比 Wald 好入口，篇幅又遠小於 MTW。"
+  ],
+  "philosophy": [
+    "卡羅的取徑是先給足幾何工具，但只講到物理需要的嚴謹度，語氣親切，重視把觀念講通。",
+    "和 MTW 相比篇幅精簡、主線清楚；和 Wald 相比較少定理證明；和 Hartle 的「物理優先」相反，它先建數學再解場方程式，因此更適合想往理論研究走的學生。"
+  ],
+  "keyPoints": [
+    {
+      "title": "流形與張量",
+      "text": "時空是局部像平直空間的流形，物理定律以張量式表達，與座標選擇無關。"
+    },
+    {
+      "title": "聯絡與曲率",
+      "text": "協變導數需要聯絡；取與度規相容且無撓的聯絡後，曲率完全由度規決定。"
+    },
+    {
+      "title": "最小耦合",
+      "text": "把平直時空定律中的偏導數換成協變導數，是得到彎曲時空定律的常用原則。"
+    },
+    {
+      "title": "作用量原理",
+      "text": "Einstein–Hilbert 作用量對度規變分，可得場方程式。"
+    },
+    {
+      "title": "黑洞的因果結構",
+      "text": "以 Kruskal 座標與共形圖看清視界，座標奇異與曲率奇異得以區分。"
+    },
+    {
+      "title": "線性化理論",
+      "text": "度規的小擾動分解為不同部分，只有橫向無跡部分是可傳播的重力波。"
+    }
+  ],
+  "concepts": [
+    {
+      "term": "Killing 向量",
+      "text": "使度規不變的方向場，沿測地線給出守恆量。"
+    },
+    {
+      "term": "Christoffel 符號",
+      "text": "由度規一階導數組成的聯絡係數，本身不是張量。"
+    },
+    {
+      "term": "共形圖",
+      "text": "保留光錐結構、把無限遠壓到有限範圍的時空圖。"
+    },
+    {
+      "term": "Hawking 輻射",
+      "text": "黑洞視界附近的量子效應，使遠方觀察者看到熱輻射。"
+    }
+  ],
+  "structureNote": "依 2019 年 Cambridge 重新發行版（原由 Addison-Wesley 出版），共 9 章另附多個附錄。",
+  "chapterUnit": "章",
+  "grouped": false,
+  "chapters": [
+    {
+      "no": "第 1 章",
+      "title": "狹義相對論與平直時空",
+      "originalTitle": "Special Relativity and Flat Spacetime",
+      "outline": "以幾何觀點重整狹義相對論，引入向量、對偶向量、張量、電磁場與能量動量張量，並簡介古典場論。也是熟悉符號與張量運算的地方。",
+      "points": [
+        "指標記法在此練熟"
+      ]
+    },
+    {
+      "no": "第 2 章",
+      "title": "流形",
+      "originalTitle": "Manifolds",
+      "outline": "由等效原理說明為何需要流形，定義圖冊、切空間、張量場、度規、張量密度與微分形式。並說明積分需要什麼樣的體積元素。",
+      "points": [
+        "切向量可視為方向導數"
+      ]
+    },
+    {
+      "no": "第 3 章",
+      "title": "曲率",
+      "originalTitle": "Curvature",
+      "outline": "建立協變導數、平行移動、測地線、黎曼張量、Killing 向量與測地線偏離。最大對稱空間在此登場，供宇宙學使用。",
+      "points": [
+        "曲率量度平行移動的路徑相依性"
+      ]
+    },
+    {
+      "no": "第 4 章",
+      "title": "重力",
+      "originalTitle": "Gravitation",
+      "outline": "從弱場極限與等效原理得到愛因斯坦方程式，再用作用量推導，討論能量條件、宇宙常數與其他理論。也比較平直時空與彎曲時空中能量守恆的差別。",
+      "points": [
+        "重力是時空幾何的表現"
+      ]
+    },
+    {
+      "no": "第 5 章",
+      "title": "史瓦西解",
+      "originalTitle": "The Schwarzschild Solution",
+      "outline": "求球對稱真空解，分析測地線與太陽系檢驗，研究視界、最大延拓、恆星與塌縮。水星近日點與光線偏折在此計算。",
+      "points": [
+        "球對稱真空解必為史瓦西解"
+      ]
+    },
+    {
+      "no": "第 6 章",
+      "title": "更一般的黑洞",
+      "originalTitle": "More General Black Holes",
+      "outline": "介紹共形圖、視界與 Killing 視界、黑洞唯一性，分析帶電與旋轉解及能量提取。Penrose 過程是能量提取的例子。",
+      "points": [
+        "黑洞面積有不減定律"
+      ]
+    },
+    {
+      "no": "第 7 章",
+      "title": "微擾理論與重力輻射",
+      "originalTitle": "Perturbation Theory and Gravitational Radiation",
+      "outline": "線性化場方程式，討論規範自由度、重力波解、源的四極輻射、能量損失與偵測。干涉儀是主要的偵測構想。另談重力透鏡。",
+      "points": [
+        "規範選擇決定哪些分量是物理的"
+      ]
+    },
+    {
+      "no": "第 8 章",
+      "title": "宇宙學",
+      "originalTitle": "Cosmology",
+      "outline": "由最大對稱性建立 Robertson–Walker 度規與 Friedmann 方程式，談紅移、距離、宇宙組成與暴脹。",
+      "points": [
+        "尺度因子演化由物質內容決定"
+      ]
+    },
+    {
+      "no": "第 9 章",
+      "title": "彎曲時空中的量子場論",
+      "originalTitle": "Quantum Field Theory in Curved Spacetime",
+      "outline": "從諧振子與平直時空量子化講起，說明粒子概念依觀察者而定，推導 Unruh 效應與 Hawking 輻射。",
+      "points": [
+        "真空不是唯一的概念"
+      ]
+    }
+  ],
+  "forWhom": "適合物理研究所或高年級大學部學生。需要電磁學、分析力學、線性代數與多變數微積分，量子力學只在第 9 章用得多。",
+  "howToRead": "第 1–5 章是必讀主線，第 6–9 章依興趣挑。附錄在需要 Lie 導數、超曲面積分時查。建議接在 Hartle 或 Schutz 之後，之後接 Wald 或 MTW。作者早年的講義可在 arXiv 免費取得，但內容較簡。",
+  "critique": "計算細節與習題解答不多，自學時需另找練習。成書後重力波偵測與黑洞成像改變了觀測面貌，相關段落與宇宙學參數需以新資料補充；量子場論一章只是引子。",
+  "related": [
+    "hartle-gravity",
+    "mtw-gravitation",
+    "schutz-general-relativity",
+    "landau-classical-fields"
+  ],
+  "publicDomain": false,
+  "fullText": [],
+  "spoiler": false,
+  "toc": {
+    "status": "verified",
+    "source": "https://api.crossref.org/works?filter=isbn:9781108488396&rows=60"
+  }
+}

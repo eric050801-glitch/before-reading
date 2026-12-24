@@ -1,0 +1,1015 @@
+[
+ {
+  "id": "nature-2026-12",
+  "title": "Nature 2026 年 12 月",
+  "month": "2026-12",
+  "journals": [
+   "nature"
+  ],
+  "about": "挑 12 月線上出版的 10 篇研究與 2 篇評論，涵蓋光學、凝態、神經科學、AI、生醫、天文與地球科學。依題材多樣與摘要能否說清楚證據來挑，不代表重要性排名。",
+  "asOf": "2026-12-24",
+  "items": [
+   {
+    "title": "阿秒尺度追蹤液體裡的電子回撞",
+    "original": "Attosecond interferometry of electron recollision in solutions",
+    "where": "Nature",
+    "date": "2026-12-09",
+    "url": "https://doi.org/10.1038/s41586-026-11387-6",
+    "field": "光學",
+    "summary": "液體的高次諧波能反映超快電子動態，但細節一直難解析。團隊用相位可控的雙色雷射，量測電子波包回撞母離子的時間差；在乙醇與水中得到隨光子能量線性變化的結果，水的數值與第一原理模擬相符。鹽水溶液中還看到溶質與溶劑訊號的破壞性干涉。",
+    "why": "把高次諧波光譜推進到水溶液，接近化學與生物反應的真實環境；量測誤差仍不小。"
+   },
+   {
+    "title": "鑭鈧氫化物在高壓下約 270 K 出現超導跡象",
+    "original": "Evidence for superconductivity onset at about 270 K in pressurized ternary La–Sc–H",
+    "where": "Nature",
+    "date": "2026-12-16",
+    "url": "https://doi.org/10.1038/s41586-026-11437-z",
+    "field": "凝態物理",
+    "summary": "常溫超導是長年目標。團隊在 187 至 272 GPa 的高壓下研究鑭鈧氫系統，觀察到超導起始溫度超過 270 K，零電阻溫度最高約 236 K；外加磁場會壓低轉變溫度，把氫換成氘也出現明顯的同位素效應。",
+    "why": "需要兩百萬大氣壓等級的高壓，化學組成比例尚未確定；起始溫度和零電阻溫度要分開看。"
+   },
+   {
+    "title": "III–V 材料與氮化矽整合成量子光子晶圓平台",
+    "original": "Wafer-scale III–V-on-silicon nitride quantum photonic platform",
+    "where": "Nature",
+    "date": "2026-12-02",
+    "url": "https://doi.org/10.1038/s41586-026-11355-0",
+    "field": "光學",
+    "summary": "光子晶片需要低損耗，又需要強非線性與增益，單一材料難以兼顧。團隊在晶圓尺度把 III–V 層疊到代工廠製作的氮化矽光路上，層間耦合損耗低於 25 mdB，糾纏光源亮度提高 5 至 10 倍，並整合雷射與光偵測器。",
+    "why": "量子光源、被動光路與偵測器有機會做在同一平台，是走向量產的工程進展。"
+   },
+   {
+    "title": "小鼠靠島葉皮質察覺來自內臟的訊號",
+    "original": "A cortical basis for perception of internal gut sensations",
+    "where": "Nature",
+    "date": "2026-12-02",
+    "url": "https://doi.org/10.1038/s41586-026-11340-7",
+    "field": "神經科學",
+    "summary": "身體內部感覺如何變成可回報的知覺仍不清楚。研究者以非侵入式光遺傳刺激小鼠的迷走神經機械感覺神經元，訓練牠回報是否感覺到。島葉皮質在各任務中都有刺激表徵，但只有在較困難的心理物理任務中才編碼知覺回報，不確定時的角色更吃重。",
+    "why": "為內感受建立可量化的實驗方法；這是小鼠研究，不能直接套到人的主觀感受。"
+   },
+   {
+    "title": "多巴胺脈衝會調整下一次何時行動",
+    "original": "Dopamine reward transients calibrate movement timing via next-trial updates",
+    "where": "Nature",
+    "date": "2026-12-02",
+    "url": "https://doi.org/10.1038/s41586-026-11286-w",
+    "field": "神經科學",
+    "summary": "多巴胺同時牽涉強化、動機與運動，三者關係未明。團隊讓小鼠自己抓時間做動作，發現單次獎賞相關的紋狀體多巴胺脈衝，就會改變 10 至 60 秒後下一次試驗的時間：脈衝越大動作越早，越小則越晚，並非單純強化某個固定時間點。",
+    "why": "有助理解帕金森氏症等疾病中行動活力下降的問題；目前證據來自小鼠實驗。"
+   },
+   {
+    "title": "自駕二十年：安全與規模化仍在拉鋸",
+    "original": "The safety and scalability trade-off over 20 years of autonomous driving",
+    "where": "Nature",
+    "date": "2026-12-09",
+    "url": "https://doi.org/10.1038/s41586-026-11374-x",
+    "field": "人工智慧",
+    "summary": "這篇觀點文章回顧 2004 年 DARPA 挑戰賽以來的自駕發展。Waymo、Tesla、百度等已在限定區域推出低監督服務，但可靠度、罕見情境泛化與社會制度整合仍是難題。作者整理哪些嘗試成功、哪些一再失敗，並延伸到一般實體 AI 代理。",
+    "why": "屬於觀點回顧而非新實驗，適合用來建立自駕與實體 AI 的整體脈絡。"
+   },
+   {
+    "title": "生成式模型預測蛋白質的多種構形",
+    "original": "Conformational ensemble prediction for multidomain proteins and complexes",
+    "where": "Nature",
+    "date": "2026-12-16",
+    "url": "https://doi.org/10.1038/s41586-026-11440-4",
+    "field": "人工智慧",
+    "summary": "蛋白質常在多種形狀間變動，特別是沒有固定結構的區段。團隊提出 IDPFold2，在流匹配框架中用多個專家網路分別處理不同區域，預測摺疊區、無序區與多結構域蛋白的構形集合，在貼合實驗觀測上勝過現有方法，並可延伸到蛋白複合體。",
+    "why": "結構預測從單一靜態結構走向動態分布；仍是計算預測，個別個案需實驗驗證。"
+   },
+   {
+    "title": "基因治療改善自閉症模型狨猴的表現",
+    "original": "Gene therapy improves phenotypes in a SHANK3 marmoset model of autism",
+    "where": "Nature",
+    "date": "2026-12-09",
+    "url": "https://doi.org/10.1038/s41586-026-11397-4",
+    "field": "生醫",
+    "summary": "SHANK3 突變是嚴重自閉症伴隨智能障礙的單基因成因。團隊設計縮小版基因，以 AAV 病毒全身給藥。小鼠的行為異常與突觸傳遞改善；單次給藥的狨猴在社交、對新刺激的反應、部分認知作業與功能性腦連結上，也比未治療組接近對照組。",
+    "why": "這是探索性的動物研究，作者表示仍需獨立重複，離人體療效還很遠。"
+   },
+   {
+    "title": "超級氣泡塑造了銀河系的氣體結構",
+    "original": "Superbubble breakout shapes the Milky Way and the Radcliffe Wave",
+    "where": "Nature",
+    "date": "2026-12-09",
+    "url": "https://doi.org/10.1038/s41586-026-11364-z",
+    "field": "天文",
+    "summary": "大質量恆星注入的能量能否在千秒差距尺度塑造星際介質，仍有爭議。團隊用高精度三維塵埃消光地圖清點出 30 個衝出銀盤的超級氣泡，認為盤面已被切成空洞與殼層；著名的雷德克里夫波也可解釋為多個氣泡投影疊加，而非整體振盪。",
+    "why": "挑戰雷德克里夫波是銀河尺度波動的看法，後續需用恆星運動資料檢驗。"
+   },
+   {
+    "title": "大西洋環流減弱多半不會讓歐洲比工業化前冷",
+    "original": "AMOC weakening unlikely to cool large parts of Europe in a warming climate",
+    "where": "Nature",
+    "date": "2026-12-09",
+    "url": "https://doi.org/10.1038/s41586-026-11361-2",
+    "field": "地球科學",
+    "summary": "大西洋經向翻轉環流減弱常被認為會使歐洲降溫。團隊用 72 組地球系統模擬，同時考慮淡水注入與人為暖化，推估本世紀末多數歐洲地區不太會冷過工業化前；但愛爾蘭與英國在環流中度減弱（35 至 50%）時就可能出現淨降溫。",
+    "why": "主要模擬來自單一模式，多模式僅作延伸；不代表環流減弱沒有其他嚴重影響。"
+   },
+   {
+    "title": "評論：兩起兒童基因編輯死亡暴露倫理治理缺口",
+    "original": "Tragic gene-editing deaths in children expose weaknesses in China’s ethics governance",
+    "where": "Nature",
+    "date": "2026-12-21",
+    "url": "https://doi.org/10.1038/d41586-026-04135-3",
+    "field": "研究倫理",
+    "summary": "文章談中國兩名兒童在 2025 年不同的罕病基因治療臨床試驗中死亡。其中一案涉事的數名科學家已受主管機關處分，調查報告要求業界遵守既有規範。作者認為，即使 2018 年賀建奎事件後法規已收緊，仍需要做得更多。",
+    "why": "新聞評論而非研究論文，僅讀公開前段；可作研究倫理課的討論材料。"
+   },
+   {
+    "title": "社論：AI 實驗室解數學難題也要守科學規範",
+    "original": "‘Mathocalypse’ 2026: frontier AI labs must follow the norms of science",
+    "where": "Nature",
+    "date": "2026-12-22",
+    "url": "https://doi.org/10.1038/d41586-026-03980-6",
+    "field": "人工智慧",
+    "summary": "今年 AI 模型在數學、數學物理與電腦科學接連取得突破。文章指出，不少成果在公司網站公布而非經同儕審查，功勞分配也引發疑慮；主張前沿實驗室應公開方法與目標，並與他人分享應得的功勞，讓研究能被延續。",
+    "why": "是立場性文章而非研究結果，僅讀公開前段；重點在學術發表與署名的規則。"
+   }
+  ]
+ },
+ {
+  "id": "science-2026-12",
+  "title": "Science 2026 年 12 月",
+  "month": "2026-12",
+  "journals": [
+   "science"
+  ],
+  "about": "挑 12 月 3 日至 17 日出版的 8 篇研究論文，涵蓋光學、量子運算、類比運算硬體、神經科學、癌症、火山與月球。以能讀到摘要、題材互不重複為原則。",
+  "asOf": "2026-12-24",
+  "items": [
+   {
+    "title": "在光學頻率觀察到時間反射",
+    "original": "About time: Observation of time reflection at optical frequencies",
+    "where": "Science",
+    "date": "2026-12-03",
+    "url": "https://doi.org/10.1126/science.aek6411",
+    "field": "光學",
+    "summary": "當介質性質突然大幅改變，波會分成繼續前進與反向傳播的兩部分，後者稱為時間反射。要在光頻實現特別困難。團隊在不到一個光週期內造成量級為一的折射率變化，觀察到光的時間反射並研究其基本性質。",
+    "why": "為研究光子時間晶體，以及時變介質中的光與物質交互作用打開實驗途徑。"
+   },
+   {
+    "title": "超導量子處理器做出表面碼邏輯運算",
+    "original": "Surface-code logical operations on a superconducting quantum processor",
+    "where": "Science",
+    "date": "2026-12-03",
+    "url": "https://doi.org/10.1126/science.aek2102",
+    "field": "量子資訊",
+    "summary": "容錯量子運算要在保護資訊的同時操作它。團隊在 107 個量子位元的超導晶片上實作邏輯區塊的合併、分割、擴張與形變，組合出邏輯態傳送以及受控反閘、Hadamard 閘與相位閘，使用距離 3 的表面碼，不做事後篩選。",
+    "why": "從保存邏輯資訊走到操作它；距離 3 的規模仍小，離實用容錯還很遠。"
+   },
+   {
+    "title": "憶阻器晶片用電路自身動態解組合最佳化",
+    "original": "Compute-in-physics with a memristor dynamic system for combinatorial optimization",
+    "where": "Science",
+    "date": "2026-12-03",
+    "url": "https://doi.org/10.1126/science.aec3435",
+    "field": "運算硬體",
+    "summary": "NP-hard 最佳化問題讓傳統電腦吃力。團隊把問題嵌入憶阻器電路的連續物理動態，讓整個求解迴圈在類比硬體內完成，省去反覆更新與資料轉換。96 自旋、全連接的整合晶片能自主求解 Max-Cut，並以分層架構擴展到超過陣列容量的規模。",
+    "why": "提供邊緣端低能耗求解的路線；目前規模小，不代表已勝過數位或量子方案。"
+   },
+   {
+    "title": "大鼠腦中負責更新信念的皮質紋狀體迴路",
+    "original": "A corticostriatal circuit updates subjective beliefs about latent task states",
+    "where": "Science",
+    "date": "2026-12-03",
+    "url": "https://doi.org/10.1126/science.aeh1762",
+    "field": "神經科學",
+    "summary": "對看不見的環境狀態抱持什麼信念，會影響決策與學習。團隊在大鼠隱藏獎賞狀態的任務中，記錄並干擾眼眶額葉皮質投射到紋狀體的神經元，發現它們在不同時間點代表當下信念與更新用的證據；更新時刻受干擾，後續試驗的行為與表徵都被打亂。",
+    "why": "用干擾實驗支持這條迴路的因果角色，但對象是大鼠，任務條件也很特定。"
+   },
+   {
+    "title": "獼猴前額葉反映組合推理的計算",
+    "original": "Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex",
+    "where": "Science",
+    "date": "2026-12-10",
+    "url": "https://doi.org/10.1126/science.aeh5125",
+    "field": "神經科學",
+    "summary": "在限制條件下組合並評估多個解法，是複雜經濟決策的核心。研究者讓獼猴做組合最佳化作業，發現牠們會估計目前看過選項中可達到的最佳結果；背外側前額葉的單一神經元活動反映這項計算，第一次遇到的題目也一樣。",
+    "why": "屬於神經活動與行為的相關性證據，尚未證明這些神經元是推理所必需。"
+   },
+   {
+    "title": "特定基因缺陷的腫瘤連上腦幹助長自身",
+    "original": "A tumor-to-brainstem circuit drives sympathetic outflow and myelopoiesis in BAP1-deficient cancers",
+    "where": "Science",
+    "date": "2026-12-10",
+    "url": "https://doi.org/10.1126/science.aed1271",
+    "field": "生醫",
+    "summary": "腫瘤會擾亂全身的神經與內分泌恆定。團隊以多突觸追蹤與組織透明化發現，BAP1 突變腫瘤經周邊傳入路徑活化腦幹藍斑核，再透過交感神經輸出與腎上腺髓質提高正腎上腺素，造成心血管異常並使造血偏向骨髓系；切斷迴路可抑制腫瘤生長。",
+    "why": "提出腫瘤與神經系統之間的迴路機制；屬臨床前研究，還不是可用的治療方法。"
+   },
+   {
+    "title": "多峇火山下方有可噴發的岩漿床",
+    "original": "Petroseismic evidence for eruptible magma underneath Toba",
+    "where": "Science",
+    "date": "2026-12-10",
+    "url": "https://doi.org/10.1126/science.aeg9760",
+    "field": "地球科學",
+    "summary": "多峇火山口下的岩漿系統具有引發全球級災害噴發的潛力。團隊把岩石學與地震資料放進同一個機率反演，推估北緣下方深 13 至 16 公里的岩床儲有約 180 立方公里岩漿，目前處於可噴發狀態，另有約 50 立方公里的岩漿庫分隔在旁。",
+    "why": "可噴發不等於即將噴發，研究沒有預測噴發時間；岩漿體積是模型推估值。"
+   },
+   {
+    "title": "月球著陸器找到可能來自月函的橄欖石",
+    "original": "Lander observations of a rock with centimeter-sized olivine clasts sourced from the lunar mantle",
+    "where": "Science",
+    "date": "2026-12-17",
+    "url": "https://doi.org/10.1126/science.ads9600",
+    "field": "天文",
+    "summary": "目前沒有已知直接來自月函的樣本。團隊分析日本 SLIM 著陸器在 Shioli 撞擊坑附近拍到的一塊岩石，依礦物組成、碎屑大小與鎂值判斷其橄欖石源自月函；再結合 Kaguya 軌道資料估算淺部月函成分，符合月函翻轉模型。",
+    "why": "結論來自原位與軌道光譜的推論，沒有取回樣本做實驗室分析，仍待驗證。"
+   }
+  ]
+ },
+ {
+  "id": "physics-2026-12",
+  "title": "物理與光學期刊 2026 年 12 月",
+  "month": "2026-12",
+  "journals": [
+   "prl",
+   "nature-physics",
+   "nature-photonics",
+   "light-science-applications"
+  ],
+  "about": "從 Physical Review Letters、Nature Physics、Nature Photonics 與 Light: Science & Applications 挑 8 篇，光學占多數，另收暗物質與太陽微中子。",
+  "asOf": "2026-12-24",
+  "items": [
+   {
+    "title": "用里德堡原子腔做出更大的光學貓態",
+    "original": "Optical Schrödinger Cat States Generated Using Cavity Rydberg Quantum Photonics",
+    "where": "Physical Review Letters",
+    "date": "2026-12-23",
+    "url": "https://doi.org/10.1103/69qs-w7vn",
+    "field": "量子光學",
+    "summary": "薛丁格貓態是兩個相干光態的疊加，做得越大越容易退相干。團隊結合光學腔與里德堡原子，產生貓態與另一路光子偏振糾纏的混合態，以量子態層析檢驗；降低退相干後，尺寸達 α² = 2.4，高於先前同類混合糾纏態。",
+    "why": "可望用於量子資訊處理；所稱的尺寸紀錄只針對這一類混合糾纏光態。"
+   },
+   {
+    "title": "鈣與鍶多離子光鐘首次直接比對",
+    "original": "Direct Comparison of Multi-Ion Optical Clocks Based on ⁴⁰Ca⁺ and ⁸⁸Sr⁺",
+    "where": "Physical Review Letters",
+    "date": "2026-12-08",
+    "url": "https://doi.org/10.1103/kny3-9tsz",
+    "field": "光學",
+    "summary": "單一離子的光鐘穩定度受限於訊號太弱。團隊用最多 9 個鈣離子與 6 個鍶離子的線性鏈，確認參與離子越多穩定度越好，量得兩鐘頻率比的相對不確定度為 2×10⁻¹⁷，比既有間接量測好約一個數量級，也修正了鈣躍遷的絕對頻率。",
+    "why": "對基本物理檢驗、大地測量與精密計量有用；系統誤差主要來自室溫黑體輻射。"
+   },
+   {
+    "title": "LZ 在高能區看到一個難解的暗物質候選事件",
+    "original": "Search for Dark Matter Particle Interactions in an Extended Nuclear Recoil Energy Window with the LUX-ZEPLIN (LZ) Experiment",
+    "where": "Physical Review Letters",
+    "date": "2026-12-22",
+    "url": "https://doi.org/10.1103/zh6b-1771",
+    "field": "粒子物理",
+    "summary": "LZ 液氙偵測器用 2.84 噸年的曝光量，把搜尋的原子核反衝能量窗口延伸到約 270 keV。在預期背景很低的區域看到一個約 248 keV 的類核反衝事件；考慮多重搜尋效應後，與純背景假設的偏離為 2.6σ，局部最高 3.4σ。",
+    "why": "只有一個事件，遠未達 5σ 的發現門檻，不能說找到了暗物質。"
+   },
+   {
+    "title": "PandaX 首度看到極低能太陽微中子的跡象",
+    "original": "First Indication of Low-Energy Solar Neutrino-Electron Scattering with PandaX-4T Run 2 Data",
+    "where": "Physical Review Letters",
+    "date": "2026-12-21",
+    "url": "https://doi.org/10.1103/smcg-h16w",
+    "field": "粒子物理",
+    "summary": "PandaX-4T 用升級後的液氙偵測器分析 1.9 噸年資料，尋找質子質子鏈產生的太陽微中子與電子散射。合併先前資料得到的通量與標準太陽模型一致，顯著性 2.2σ，是在 Borexino 的 165 keV 分析門檻以下首次出現的正向跡象。",
+    "why": "2.2σ 只能算初步跡象；這也顯示暗物質偵測器可以兼做太陽微中子觀測。"
+   },
+   {
+    "title": "電子顯微鏡裡證實自由電子與光子糾纏",
+    "original": "Experimental demonstration of electron–photon entanglement",
+    "where": "Nature Physics",
+    "date": "2026-12-09",
+    "url": "https://doi.org/10.1038/s41567-026-03506-x",
+    "field": "量子光學",
+    "summary": "糾纏在光子系統很常見，在自由電子光學中卻一直缺少實證。團隊在裝有陰極發光系統的穿透式電子顯微鏡中，量測躍遷輻射產生的電子光子對，用符合成像取得橫向位置與動量的關聯，違反古典界限的顯著性超過 24 個標準差。",
+    "why": "同期另有團隊以量子態層析得到類似結論；糾纏成像應用仍屬展望。"
+   },
+   {
+    "title": "部署光纖上的相干量子金鑰網路超越無中繼極限",
+    "original": "Long-distance coherent quantum communication network surpassing the repeaterless network capacity bound",
+    "where": "Nature Photonics",
+    "date": "2026-12-10",
+    "url": "https://doi.org/10.1038/s41566-026-02060-5",
+    "field": "量子通訊",
+    "summary": "量子網路要擴大節點與距離，通道穩定很困難。團隊讓每個節點各有本地頻率標準，搭配事後配對符合計數，在實際鋪設的光纖上做出全連接的量子金鑰分發網路，任兩使用者連線延伸到 442 公里，超過無中繼的網路容量上限。",
+    "why": "在現有電信光纖上驗證可擴充性；量子金鑰分發不等於完整的量子網際網路。"
+   },
+   {
+    "title": "雷射打固體靶做出奈米大小的伽瑪閃光",
+    "original": "Demonstration of a laser-driven nano-size Gamma Flash",
+    "where": "Nature Photonics",
+    "date": "2026-12-21",
+    "url": "https://doi.org/10.1038/s41566-026-02057-0",
+    "field": "光學",
+    "summary": "強而亮的伽瑪射線源很難做。團隊在極高雷射強度下找到新作用區間，以逆康普頓散射產生的伽瑪閃光隨雷射功率快速增加，光子數為制動輻射的數倍。模擬顯示光源僅奈米大小、持續在阿秒尺度、功率達兆瓦級（TW）。",
+    "why": "奈米尺寸、阿秒脈衝與亮度等特性主要來自模擬推論，各種應用仍屬預期。"
+   },
+   {
+    "title": "鈮酸鋰波導做出超寬頻可見光雙光梳光譜儀",
+    "original": "Visible dual-comb spectroscopy across more than 100 THz with lithium niobate nanophotonic waveguides",
+    "where": "Light: Science & Applications",
+    "date": "2026-12-04",
+    "url": "https://doi.org/10.1038/s41377-026-02517-w",
+    "field": "光學",
+    "summary": "可見光雙光梳光譜常得在頻寬、裝置複雜度與速度間取捨。團隊用薄膜鈮酸鋰奈米波導，把近紅外摻鉺光纖光梳轉到可見光，搭配即時訊號處理，一次涵蓋近 120 THz、解析度 100 MHz，並量測碘、二氧化氮、銣與鈉的吸收光譜。",
+    "why": "讓高解析、寬頻的光譜儀有機會做得精簡，未來可能走出研究實驗室使用。"
+   }
+  ]
+ },
+ {
+  "id": "ai-2026-12",
+  "title": "AI 研究 2026 年 12 月",
+  "month": "2026-12",
+  "journals": [
+   "neurips",
+   "nature",
+   "nature-machine-intelligence",
+   "arxiv"
+  ],
+  "about": "收 4 篇 NeurIPS 2026 最佳論文、3 篇 Nature 系列期刊論文與 1 篇 arXiv 預印本。兼顧理論、方法與科學應用，依摘要整理。",
+  "asOf": "2026-12-24",
+  "items": [
+   {
+    "title": "推理模型：分領域串接做強化學習",
+    "original": "Nemotron-Cascade: Scaling Cascaded Reinforcement Learning for General-Purpose Reasoning Models",
+    "where": "NeurIPS 2026 最佳論文",
+    "date": "2026-12-08",
+    "url": "https://arxiv.org/abs/2512.13607",
+    "field": "推理",
+    "summary": "通用推理模型混合各領域題目做強化學習時，回答長度與驗證時間差異大，訓練既慢又難調。作者改成一個領域接一個領域依序訓練，140 億參數模型在多項程式評測超越其監督微調所用的老師模型。",
+    "why": "訓練配方與資料公開；分數多為基準測試，連結是 arXiv 版本，日期為得獎公布日。"
+   },
+   {
+    "title": "比較神經網路表徵要看內在幾何",
+    "original": "Geometry-Aware Similarity Metrics for Neural Representations on Riemannian and Statistical Manifolds",
+    "where": "NeurIPS 2026 最佳論文",
+    "date": "2026-12-08",
+    "url": "https://arxiv.org/abs/2603.28764",
+    "field": "可解釋性",
+    "summary": "常用的 CKA 等指標比較表徵在狀態空間中的外在形狀，可能漏掉計算上的重要差異。作者用黎曼幾何提出度量相似性分析，比較流形的內在幾何，用於區分深度網路的學習模式、循環網路動態與擴散模型。",
+    "why": "和神經科學比較腦與模型的問題直接相關；方法以流形假說為前提。"
+   },
+   {
+    "title": "學得會的最佳尺度：補上理論缺口",
+    "original": "Scale-Sensitive Shattering: Learnability and Evaluability at Optimal Scale",
+    "where": "NeurIPS 2026 最佳論文",
+    "date": "2026-12-08",
+    "url": "https://arxiv.org/abs/2605.13684",
+    "field": "學習理論",
+    "summary": "實值函數類別在多細的精度下可學習，長期有常數倍的落差。作者證明尺度 γ 的均勻收斂、γ/2 的不可知學習，與所有大於 γ 尺度的 fat-shattering 維度有限三者等價，推翻必然存在兩倍落差的猜想。",
+    "why": "純理論結果，解決教科書留下的開放問題；不直接提供新的訓練方法。"
+   },
+   {
+    "title": "讓專家把審查力氣花在刀口上",
+    "original": "Targeted Review for AI-Assisted Biodiversity Surveys: Active Continuous-Score Occupancy Modeling",
+    "where": "NeurIPS 2026 最佳論文",
+    "date": "2026-12-08",
+    "url": "https://arxiv.org/abs/2609.25657",
+    "field": "科學應用",
+    "summary": "用模型標註相機陷阱與聲音資料時，錯誤可能讓生態結論偏掉。ACORN 方法把模型的連續分數納入佔域模型，依對下游分析的預期資訊量挑樣本給專家看，用少得多的人工審查得到接近全人工標註的結論。",
+    "why": "提醒我們要最佳化最後的科學推論，而不只是分類準確率；驗證限於兩類資料。"
+   },
+   {
+    "title": "生成模型預測蛋白質的多種構形",
+    "original": "Conformational ensemble prediction for multidomain proteins and complexes",
+    "where": "Nature",
+    "date": "2026-12-16",
+    "url": "https://doi.org/10.1038/s41586-026-11440-4",
+    "field": "科學應用",
+    "summary": "蛋白質常在多種形狀間變動，尤其是無固定結構的區域。IDPFold2 在流匹配框架中加入專家混合架構，把不同性質的胺基酸分給不同專家，能預測折疊區、無序區與多結構域蛋白的構形集合，表現優於現有方法。",
+    "why": "從單一結構走向構形分布；預測仍需實驗確認，比較結果限於作者採用的資料。"
+   },
+   {
+    "title": "讓 AI 代理累積可重複使用的技能",
+    "original": "Cumulative agentic skill creation through autonomous development and evolution",
+    "where": "Nature Machine Intelligence",
+    "date": "2026-12-16",
+    "url": "https://doi.org/10.1038/s42256-026-01350-5",
+    "field": "AI 代理",
+    "summary": "CASCADE 讓代理透過上網查資料、擷取程式碼與自我反省，把外部工具的用法整理成技能。在 116 題材料與化學任務上，以 GPT-5 為底層且不用記憶時成功率 94.5%，Codex 為 85.3%。",
+    "why": "技能可跨模型沿用是亮點；基準由特定領域組成，數字不代表一般任務表現。"
+   },
+   {
+    "title": "拿語言模型當受試者，該怎麼做才嚴謹",
+    "original": "Methodological guidelines for reproducible empirical research with large language models as research subjects",
+    "where": "Nature Machine Intelligence",
+    "date": "2026-12-16",
+    "url": "https://doi.org/10.1038/s42256-026-01355-0",
+    "field": "研究方法",
+    "summary": "只挑最好結果、反覆改提示直到如願，會讓關於模型能力的研究難以重現。作者借用行為科學與統計方法提出指引：模型與提示視為設計選擇、統計推論以獨立提示為單位、預先登錄整組條件。另外建議完整報告分析流程。",
+    "why": "寫相關專題很實用；屬方法主張與指引，不是實證發現。做相關研究前值得一讀。"
+   },
+   {
+    "title": "循環式模型多想幾輪，自評較準",
+    "original": "Looping Can Improve LLM Self-Assessment",
+    "where": "arXiv 預印本",
+    "date": "2026-12-22",
+    "url": "https://arxiv.org/abs/2612.36998",
+    "field": "語言模型",
+    "summary": "語言模型常過度自信。作者在六個測驗上比較「增加模型內部循環深度」和「寫更長的推理」。前者提高正確率，且主要降低答錯時的信心；後者常讓對錯兩種回答的信心一起上升。模型整體仍偏過度自信。",
+    "why": "預印本，未經同儕審查，作者註明仍在進行中；結論限於測試的循環式模型。"
+   }
+  ]
+ },
+ {
+  "id": "mind-2026-12",
+  "title": "腦科學與心理學 2026 年 12 月",
+  "month": "2026-12",
+  "journals": [
+   "nature-neuroscience",
+   "neuron",
+   "nature-human-behaviour",
+   "psychological-science",
+   "journal-of-neuroscience"
+  ],
+  "about": "截至 12 月 24 日線上發表的 8 篇，兼顧人類與動物、實驗與模型，也收一篇重現研究。依摘要整理，非全文評讀。",
+  "asOf": "2026-12-24",
+  "items": [
+   {
+    "title": "用語言模型生成假說再回頭驗證大腦",
+    "original": "Generative causal testing bridges data-driven models and scientific theories in language neuroscience",
+    "where": "Nature Neuroscience",
+    "date": "2026-12-16",
+    "url": "https://doi.org/10.1038/s41593-026-02526-3",
+    "field": "語言神經科學",
+    "summary": "大型語言模型能準確預測聽讀語言時的腦部訊號，卻看不出腦區在意什麼。作者把預測模型轉成簡短的文字解釋，再用語言模型生成刺激做後續 fMRI 實驗驗證，成功說明單一體素與腦區的選擇性。",
+    "why": "示範黑盒模型可轉成可檢驗的假說；解釋準確度受限於底層模型的預測力與穩定度。"
+   },
+   {
+    "title": "幼鼠一夜之間學會照顧幼崽",
+    "original": "Overnight circuit remodeling enables the onset of caregiving in juveniles",
+    "where": "Nature Neuroscience",
+    "date": "2026-12-10",
+    "url": "https://doi.org/10.1038/s41593-026-02522-7",
+    "field": "社會行為",
+    "summary": "研究發現幼年小鼠在出生後第 14 到 15 天之間出現照顧幼鼠的能力，不需先接觸過。下視丘前視區的甘丙肽神經元同時開始對幼鼠反應，突觸輸入快速改造；清除微膠細胞後，改造與行為都不出現。",
+    "why": "指出特定發育時點的迴路重塑；這是小鼠研究，不能直接推論到人類兒童。"
+   },
+   {
+    "title": "為什麼喝水能立刻解渴：關鍵在吞嚥",
+    "original": "A pharynx-to-forebrain circuit transforms swallowing into rapid thirst satiation",
+    "where": "Neuron",
+    "date": "2026-12-17",
+    "url": "https://doi.org/10.1016/j.neuron.2026.10.025",
+    "field": "恆定與內感受",
+    "summary": "水還沒被吸收，口渴就先緩解。研究者發現吞嚥時咽部的機械感覺經 PIEZO2 傳入，沿腦幹到前腦，抑制穹窿下器的口渴神經元；只有像喝水那樣快速連續吞嚥時，抑制才明顯。計算模型也支持這個速率過濾的機制。",
+    "why": "回答了長期的生理學問題；屬動物實驗（新聞報導指出是小鼠），人類是否相同仍未知。"
+   },
+   {
+    "title": "預測編碼能長出網格細胞",
+    "original": "Grid cells emerge from predictive coding with local synaptic plasticity",
+    "where": "Neuron",
+    "date": "2026-12-22",
+    "url": "https://doi.org/10.1016/j.neuron.2026.11.021",
+    "field": "計算神經科學",
+    "summary": "過去模型讓網路學預測位置會出現網格狀編碼，但學習規則不像生物。作者用預測編碼網路，只靠赫布式的局部更新學路徑積分，就發展出網格樣表徵，並重現發育與場地變形時的一些現象。顯示大腦可能有度量距離的系統。",
+    "why": "提供生物上較合理的學習機制；這是電腦模擬，需要實驗檢驗其預測。"
+   },
+   {
+    "title": "人的信心反映了知覺的不確定性",
+    "original": "Task-optimized models of sensory uncertainty reproduce human confidence judgements",
+    "where": "Nature Human Behaviour",
+    "date": "2026-12-21",
+    "url": "https://doi.org/10.1038/s41562-026-02624-z",
+    "field": "知覺與後設認知",
+    "summary": "作者訓練模型對聲音定位與音高輸出機率分布，藉此量化每個刺激有多模稜兩可，再和人的信心評分比較。估計越不穩定的刺激，人的信心越低，且跨條件與模型的信心走勢一致。研究認為人的不確定性表徵大致準確。",
+    "why": "用可直接處理刺激的模型檢驗不確定性表徵；目前只測聽覺的兩類任務。"
+   },
+   {
+    "title": "蘇丹隨機實驗：非暴力訓練減少國家暴力",
+    "original": "Training activists in nonviolent action reduced state violence in Sudan",
+    "where": "Nature Human Behaviour",
+    "date": "2026-12-10",
+    "url": "https://doi.org/10.1038/s41562-026-02633-y",
+    "field": "社會行為科學",
+    "summary": "研究在蘇丹 13 個州進行隨機對照試驗，訓練 2400 名行動者與公民領袖。訓練提升了非暴力行動的知識、技能與信心，受訓地區的國家暴力減少；對暴力態度與效能感的結果好壞參半，政府讓步與非國家暴力無顯著影響。",
+    "why": "少見的實地因果證據；結果限於特定脈絡與時期，不能推論到所有衝突社會。"
+   },
+   {
+    "title": "被模仿會讓人更慷慨？直接重做沒重現",
+    "original": "Mimicry and Prosocial behavior: A direct replication and extension of van Baaren, Holland, Kawakami, and van Knippenberg (2004)",
+    "where": "Psychological Science",
+    "date": "2026-12-18",
+    "url": "https://doi.org/10.1177/09567976261504331",
+    "field": "社會心理學",
+    "summary": "2004 年的知名研究指出，被實驗者模仿的人捐更多錢。作者以 317 名學生做高檢定力的直接重做與概念延伸。模仿操弄確實成功，但捐款金額與社會價值取向都沒有增加。作者也討論了沒有重現的可能原因。",
+    "why": "廣被引用的效應值得重新評估；單一學生樣本的虛無結果不代表模仿永遠無社會影響。"
+   },
+   {
+    "title": "貼上「已查核」也擋不住確認偏誤",
+    "original": "Confirmation Bias in the Face of Debunked Information",
+    "where": "The Journal of Neuroscience",
+    "date": "2026-12-21",
+    "url": "https://doi.org/10.1523/jneurosci.0750-26.2026",
+    "field": "判斷與決策",
+    "summary": "兩個研究（47 與 57 人）讓參與者做雙臂拉霸作業，並標示回饋是「已證實」或「已破解」。被破解的回饋學得較少，但仍有影響；兩種標籤下都一樣偏向吸收支持自己選擇的訊息。代表揭穿假訊息未必能抵消先入為主。",
+    "why": "對事實查核有啟示；這是金錢輸贏的實驗室作業，與真實假訊息情境有距離。"
+   }
+  ]
+ },
+ {
+  "id": "tw-2026-12",
+  "title": "台灣科普雜誌 2026 年 12 月",
+  "month": "2026-12",
+  "journals": [
+   "sciam-tw",
+   "scimonth"
+  ],
+  "about": "收《科學人》第 298 期（封面故事「數位排毒」）與《科學月刊》第 684 期（2026 諾貝爾獎特別報導）。依公開目錄、簡介與官網前段整理，沒有讀付費全文。",
+  "asOf": "2026-12-24",
+  "items": [
+   {
+    "title": "封面故事：戒手機不能只靠意志力",
+    "original": "心理學：數位排毒，這次就能成功！",
+    "where": "《科學人》第 298 期（2026 年 12 月號）",
+    "date": "2026-12-01",
+    "url": "https://readmoo.com/book/220514965000101",
+    "field": "心理學",
+    "summary": "本期封面簡介指出，生活空檔順手滑手機，回神常已過半小時。這種失控常被怪到意志力，但社群媒體的設計正是抓住「下一則可能有趣」的期待，讓人無限滑動。封面故事關心如何戒除手機成癮、重新掌控日常生活。",
+    "why": "僅依公開簡介，未讀內文；文章提出哪些方法、證據多強，需看原刊確認。"
+   },
+   {
+    "title": "間諜衛星的技術轉成宇宙之眼",
+    "original": "天文學：間諜衛星轉生宇宙之眼：羅曼太空望遠鏡",
+    "where": "《科學人》第 298 期（2026 年 12 月號）",
+    "date": "2026-12-01",
+    "url": "https://readmoo.com/book/220514965000101",
+    "field": "天文",
+    "summary": "目錄標題顯示本文介紹羅曼太空望遠鏡與偵察衛星的淵源。背景（非本文內容）：這座 NASA 紅外線望遠鏡沿用美國國家偵察局捐出的鏡面，2026 年 8 月 30 日升空，12 月公布首批影像，視野遠大於哈伯，目標包括暗能量與系外行星。",
+    "why": "僅依公開簡介（目錄標題），未讀內文；背景資訊另依據公開新聞。"
+   },
+   {
+    "title": "特別企劃：暗物質會不會永遠找不到",
+    "original": "物理學：地底的困局：永遠找不到暗物質？",
+    "where": "《科學人》第 298 期（2026 年 12 月號）",
+    "date": "2026-12-01",
+    "url": "https://readmoo.com/book/220514965000101",
+    "field": "物理",
+    "summary": "本期特別企劃是「這一題沒人知道答案——科學未解之謎」，本文標題指向地底偵測實驗長年搜尋暗物質的困境。可搭配本月物理導讀裡的 LZ 結果一起看：高能區出現一個候選事件，但遠未達到發現門檻。",
+    "why": "僅依公開簡介（目錄標題），未讀內文；與 LZ 的連結是本導讀的延伸，非原文說法。"
+   },
+   {
+    "title": "有感覺就算有意識嗎",
+    "original": "心智：「有感覺」就是有意識？心智科學最大謎團",
+    "where": "《科學人》第 298 期（2026 年 12 月號）",
+    "date": "2026-12-01",
+    "url": "https://readmoo.com/book/220514965000101",
+    "field": "神經科學",
+    "summary": "從標題看，本文討論主觀感受與意識的關係，也就是心智科學中最棘手的問題之一：為什麼大腦的活動會伴隨「感覺起來像什麼」。目錄公開的資訊只有標題，文章採取哪一派理論、舉了哪些實驗，目前無法確認。",
+    "why": "僅依公開簡介（目錄標題），未讀內文；文章的實際論點與證據要看原刊。"
+   },
+   {
+    "title": "諾貝爾生醫獎：用光操控神經元",
+    "original": "諾貝爾生理學或醫學獎 用光解開大腦的祕密",
+    "where": "《科學月刊》第 684 期（2026 年 12 月號）",
+    "date": "2026-12-01",
+    "url": "https://www.scimonth.com.tw/archives/14896",
+    "field": "神經科學",
+    "summary": "姚皓傑介紹光遺傳學：讓特定神經細胞表現來自綠藻的感光蛋白，再用特定波長的光以毫秒精準度啟動或抑制，藉此探討神經迴路與行為的因果關係。文章從黑格曼、納格爾研究衣藻趨光性，寫到 2005 年迪塞羅斯團隊的突破。",
+    "why": "僅依公開簡介與官網前段；光遺傳學在臨床治療上的應用仍在探索。"
+   },
+   {
+    "title": "諾貝爾物理獎：南極冰層裡的微中子天文學",
+    "original": "諾貝爾物理獎 在地球最邊緣，探索宇宙最邊緣",
+    "where": "《科學月刊》第 684 期（2026 年 12 月號）",
+    "date": "2026-12-01",
+    "url": "https://www.scimonth.com.tw/archives/14897",
+    "field": "物理",
+    "summary": "陳丕燊說明郝爾岑與冰立方觀測站：利用南極純淨冰層做成一立方公里的探測器，2013 年發現高能天文微中子的重要證據。文章也談臺大團隊參與建造天壇陣列，用無線電波探測極高能微中子，多座天線站埋在冰下持續運作。",
+    "why": "僅依公開簡介與官網前段；可了解台灣團隊在微中子天文學的角色。"
+   },
+   {
+    "title": "諾貝爾化學獎：生命為何只用一隻手",
+    "original": "諾貝爾化學獎 鏡子裡的另一隻手 諾貝爾化學獎與生命同手性之謎",
+    "where": "《科學月刊》第 684 期（2026 年 12 月號）",
+    "date": "2026-12-01",
+    "url": "https://www.scimonth.com.tw/archives/14898",
+    "field": "化學",
+    "summary": "陳榮傑介紹卡根與硤合憲三的貢獻。卡根發現催化劑與產物的鏡像純度可呈非線性關係；硤合憲三做出產物能催化自身的反應，只加約 0.00005% 鏡像純度的種子，就能把極小偏差放大到接近單一手性。",
+    "why": "僅依公開簡介與官網前段；提供生命同手性起源的可能解釋，並非定論。"
+   },
+   {
+    "title": "諾貝爾經濟獎：穩定政策的個體基礎",
+    "original": "諾貝爾經濟獎 從家庭消費到貨幣政策 霍爾與伍德福德 如何改變穩定政策的分析",
+    "where": "《科學月刊》第 684 期（2026 年 12 月號）",
+    "date": "2026-12-01",
+    "url": "https://www.scimonth.com.tw/archives/14899",
+    "field": "經濟學",
+    "summary": "蔡宜展說明兩位得主如何從家庭與企業的決策理解景氣政策。霍爾指出，若家庭已充分利用資訊規劃支出，消費變化應難以用現有資料預測；伍德福德則串起政策影響儲蓄支出、企業因價格調整不及而改變產量與人力的連鎖。",
+    "why": "僅依公開簡介與官網前段；理論依賴假設，例如現實中有借款限制。"
+   }
+  ]
+ },
+ {
+  "id": "ai-landmarks",
+  "title": "AI 里程碑論文",
+  "month": null,
+  "journals": [
+   "nature",
+   "neurips",
+   "iclr",
+   "arxiv"
+  ],
+  "about": "從感知器到推理模型的 24 篇代表作，依年代排列。以對後續研究與產品的實際影響為挑選標準，並非完整清單，連結指向 DOI 或 arXiv。",
+  "asOf": "2026-12-24",
+  "items": [
+   {
+    "title": "感知器：會從資料學權重的神經元模型",
+    "original": "The perceptron: A probabilistic model for information storage and organization in the brain",
+    "where": "Psychological Review",
+    "date": "1958",
+    "url": "https://doi.org/10.1037/h0042519",
+    "field": "神經網路基礎",
+    "summary": "Rosenblatt 想回答大腦如何儲存資訊、又如何影響辨認與行為。他提出感知器這個機率模型：感覺單元經由連結接到反應單元，系統依經驗調整連結強度，讓同類刺激逐漸引發相同反應。這是「從資料中學習」的早期代表。",
+    "why": "單層感知器無法處理異或這類線性不可分問題，當年的宣傳也遠超過實際能力。"
+   },
+   {
+    "title": "反向傳播讓多層網路學出內部表徵",
+    "original": "Learning representations by back-propagating errors",
+    "where": "Nature",
+    "date": "1986",
+    "url": "https://doi.org/10.1038/323533a0",
+    "field": "神經網路基礎",
+    "summary": "多層網路的隱藏單元沒有標準答案，不知道該怎麼改。作者用連鎖律把輸出誤差逐層往回傳，算出每個權重的梯度再更新，結果隱藏單元自行學出能代表任務重要特徵的表示，解決了單層感知器做不到的問題。",
+    "why": "現今深度學習訓練的骨幹。類似的微分方法更早就有人提出，本文的貢獻在於讓它廣為接受。"
+   },
+   {
+    "title": "LSTM：讓循環網路記得住很久以前的事",
+    "original": "Long Short-Term Memory",
+    "where": "Neural Computation",
+    "date": "1997",
+    "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+    "field": "序列模型",
+    "summary": "一般循環網路往回傳的誤差會快速消失或爆增，很難學到相隔很久的關聯。作者設計帶有固定誤差迴路的記憶單元，再用乘法閘門控制寫入與讀出，使模型能跨越超過一千個時間步的間隔學習。這讓序列模型第一次能穩定處理長距離依賴。",
+    "why": "在 Transformer 出現前長期是語音與翻譯的主力；常見的遺忘閘是後續研究才加入的。"
+   },
+   {
+    "title": "LeNet：卷積網路讀懂手寫數字",
+    "original": "Gradient-based learning applied to document recognition",
+    "where": "Proceedings of the IEEE",
+    "date": "1998",
+    "url": "https://doi.org/10.1109/5.726791",
+    "field": "電腦視覺",
+    "summary": "論文比較多種手寫字元辨識方法，顯示卷積神經網路利用局部感受野、權重共享與下取樣，能直接從像素學習，表現勝過仰賴人工特徵的做法。作者並提出可整體訓練多模組系統的框架，應用於支票讀取。",
+    "why": "奠定卷積網路的基本架構；當時受限於資料量與算力，十多年後才全面普及。"
+   },
+   {
+    "title": "AlexNet：深度學習在影像辨識大勝",
+    "original": "ImageNet classification with deep convolutional neural networks",
+    "where": "NeurIPS 2012（Communications of the ACM 2017 重刊）",
+    "date": "2012",
+    "url": "https://doi.org/10.1145/3065386",
+    "field": "電腦視覺",
+    "summary": "作者用兩張 GPU 訓練大型卷積網路分類 ImageNet 影像，搭配 ReLU 激活函數、資料擴增與 dropout 抑制過擬合。在 2012 年 ILSVRC 競賽中，前五名錯誤率為 15.3%，第二名是 26.2%。",
+    "why": "常被視為這波深度學習熱潮的起點，顯示大資料加上 GPU 算力的威力。"
+   },
+   {
+    "title": "word2vec：用向量表示詞義",
+    "original": "Efficient Estimation of Word Representations in Vector Space",
+    "where": "ICLR 2013 研討會論文",
+    "date": "2013",
+    "url": "https://arxiv.org/abs/1301.3781",
+    "field": "自然語言處理",
+    "summary": "過去的神經語言模型訓練成本高。作者提出 CBOW 與 Skip-gram 兩種簡化架構，從大量文字中學習詞向量，不到一天就能處理十六億詞的資料，且向量之間的加減能反映部分語法與語意的類比關係。",
+    "why": "詞嵌入從此成為標準元件；但向量也會學到訓練語料中的性別等偏見。"
+   },
+   {
+    "title": "GAN：讓兩個網路互相對抗來生成資料",
+    "original": "Generative Adversarial Nets",
+    "where": "NeurIPS 2014",
+    "date": "2014",
+    "url": "https://arxiv.org/abs/1406.2661",
+    "field": "生成模型",
+    "summary": "作者同時訓練一個生成器和一個判別器：判別器要分辨真資料與假資料，生成器則設法騙過它。理論上最佳解是生成器重現真實資料分布，整個系統只靠反向傳播就能訓練，不需要馬可夫鏈。生成的樣本在當時相當有競爭力。",
+    "why": "開啟高畫質影像生成的浪潮；訓練不穩定與模式崩潰是長期難題。至今仍是理解對抗訓練的必讀起點。"
+   },
+   {
+    "title": "Adam：最常用的自適應最佳化器",
+    "original": "Adam: A Method for Stochastic Optimization",
+    "where": "ICLR 2015",
+    "date": "2014",
+    "url": "https://arxiv.org/abs/1412.6980",
+    "field": "最佳化",
+    "summary": "訓練大型模型時梯度雜訊大、各參數尺度不一。Adam 持續估計梯度的一階與二階動差，並做偏差修正，為每個參數自動調整步幅。它實作簡單、記憶體需求低，在多種模型上表現穩健。之後成為深度學習的常用預設。",
+    "why": "原論文的收斂證明後來被指出有漏洞；泛化表現也不一定勝過調好的隨機梯度下降。"
+   },
+   {
+    "title": "注意力機制：翻譯時回頭看原文",
+    "original": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "where": "ICLR 2015",
+    "date": "2014",
+    "url": "https://arxiv.org/abs/1409.0473",
+    "field": "自然語言處理",
+    "summary": "早期的神經翻譯把整句原文壓成一個固定長度向量，長句容易遺失資訊。作者讓解碼器在產生每個詞時，自動對原文各位置分配權重、挑出相關部分，在英翻法任務上達到接近當時片語式系統的表現。權重也可畫出詞與詞的對齊。",
+    "why": "注意力概念的關鍵起點，三年後 Transformer 把它變成整個架構的核心。"
+   },
+   {
+    "title": "DQN：看著畫面自己學會玩 Atari",
+    "original": "Human-level control through deep reinforcement learning",
+    "where": "Nature",
+    "date": "2015",
+    "url": "https://doi.org/10.1038/nature14236",
+    "field": "強化學習",
+    "summary": "作者把深度網路與 Q 學習結合，只輸入螢幕像素與分數，用經驗回放和目標網路穩定訓練。同一套架構與超參數在 49 款 Atari 遊戲上超越先前演算法，整體表現相當於專業人類測試員。",
+    "why": "深度強化學習的代表作；需要的互動量遠多於人類，長期規劃型遊戲仍很弱。"
+   },
+   {
+    "title": "ResNet：殘差連接讓網路可以很深",
+    "original": "Deep Residual Learning for Image Recognition",
+    "where": "CVPR 2016",
+    "date": "2015",
+    "url": "https://arxiv.org/abs/1512.03385",
+    "field": "電腦視覺",
+    "summary": "網路加深後，訓練誤差反而上升。作者讓每個區塊只學「與輸入的差」，再透過捷徑把輸入直接加回去，使超過百層的網路容易最佳化。152 層模型的集成在 ImageNet 達到 3.57% 前五名錯誤率，拿下 2015 年冠軍。",
+    "why": "殘差連接如今幾乎是所有深層模型的標配，包括 Transformer。"
+   },
+   {
+    "title": "AlphaGo：電腦擊敗職業圍棋棋士",
+    "original": "Mastering the game of Go with deep neural networks and tree search",
+    "where": "Nature",
+    "date": "2016",
+    "url": "https://doi.org/10.1038/nature16961",
+    "field": "強化學習",
+    "summary": "圍棋搜尋空間極大。作者用人類棋譜與自我對弈訓練策略網路選點、價值網路評估局面，再和蒙地卡羅樹搜尋結合。系統以 5 比 0 擊敗歐洲冠軍樊麾，是首次在完整棋盤上不讓子勝過職業棋士。這比許多人預期的早了約十年。",
+    "why": "展示學習與搜尋結合的力量；成果限於規則明確、可大量模擬的環境。"
+   },
+   {
+    "title": "Transformer：只靠注意力就夠了",
+    "original": "Attention Is All You Need",
+    "where": "NeurIPS 2017",
+    "date": "2017",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "field": "模型架構",
+    "summary": "循環網路必須逐步計算，難以平行化。作者完全拿掉循環與卷積，改用多頭自注意力加上位置編碼，在英德、英法翻譯上取得當時最好的成績，訓練成本也大幅降低。同一架構也能套用到英文句法分析，顯示有不錯的泛化能力。",
+    "why": "今日大型語言模型的共同基礎；注意力的計算量隨序列長度平方成長。"
+   },
+   {
+    "title": "BERT：先雙向預訓練，再微調",
+    "original": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "where": "NAACL 2019",
+    "date": "2018",
+    "url": "https://arxiv.org/abs/1810.04805",
+    "field": "語言模型",
+    "summary": "作者遮住句子中的部分詞讓 Transformer 依左右文猜回來，並學習判斷兩句是否相連，藉此在無標註文字上預訓練。之後只需少量微調，就在多項語言理解任務上大幅刷新紀錄。涵蓋問答與句子分類等。",
+    "why": "確立「預訓練加微調」的做法；後續研究指出原始訓練設定仍有不小的改進空間。"
+   },
+   {
+    "title": "縮放定律：模型越大，損失可預測地下降",
+    "original": "Scaling Laws for Neural Language Models",
+    "where": "arXiv 預印本",
+    "date": "2020",
+    "url": "https://arxiv.org/abs/2001.08361",
+    "field": "語言模型",
+    "summary": "作者系統性改變模型大小、資料量與運算量，發現語言模型的交叉熵損失和三者大致呈冪律關係，跨越多個數量級，因而能事先估算某個運算預算下的最佳配置，結論是應優先把模型做大。相較之下，架構細節影響較小。",
+    "why": "影響各大實驗室的投資方向；未經同儕審查，資料配比的建議後來被 Chinchilla 修正。"
+   },
+   {
+    "title": "GPT-3：給幾個例子就能做新任務",
+    "original": "Language Models are Few-Shot Learners",
+    "where": "NeurIPS 2020",
+    "date": "2020",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "field": "語言模型",
+    "summary": "作者訓練 1750 億參數的自迴歸語言模型，測試它不更新權重、只看提示中的任務說明與少數範例時的表現。模型在翻譯、問答、簡單算術等任務上隨規模明顯進步，生成的短文有時難與人寫的區分。",
+    "why": "讓提示工程成為主流；論文也討論了偏見、誤用與能源成本。也引發算力門檻的討論。"
+   },
+   {
+    "title": "擴散模型：從雜訊一步步還原影像",
+    "original": "Denoising Diffusion Probabilistic Models",
+    "where": "NeurIPS 2020",
+    "date": "2020",
+    "url": "https://arxiv.org/abs/2006.11239",
+    "field": "生成模型",
+    "summary": "先對影像逐步加入雜訊直到面目全非，再訓練網路學會反向的每一小步去雜訊。作者提出簡化的訓練目標，在 CIFAR-10 上得到 3.17 的 FID，影像品質可與當時的 GAN 競爭，訓練也較穩定。",
+    "why": "現今影像生成工具的重要基礎；原始版本取樣需要很多步，速度慢。"
+   },
+   {
+    "title": "CLIP：用文字監督學影像",
+    "original": "Learning Transferable Visual Models From Natural Language Supervision",
+    "where": "ICML 2021",
+    "date": "2021",
+    "url": "https://arxiv.org/abs/2103.00020",
+    "field": "多模態",
+    "summary": "作者用網路上蒐集的四億組圖文配對，訓練影像與文字編碼器讓相符的配對彼此靠近。模型不需看任務的訓練樣本，只用類別名稱就能分類，在 ImageNet 上追平監督式訓練的 ResNet-50。",
+    "why": "多模態與文字生圖系統的關鍵元件；計數與細粒度辨識較弱，也帶有資料偏見。"
+   },
+   {
+    "title": "AlphaFold：從序列預測蛋白質結構",
+    "original": "Highly accurate protein structure prediction with AlphaFold",
+    "where": "Nature",
+    "date": "2021",
+    "url": "https://doi.org/10.1038/s41586-021-03819-2",
+    "field": "科學應用",
+    "summary": "蛋白質摺疊成什麼形狀，是五十年的難題。作者設計結合多序列比對與殘基配對資訊的網路，內建幾何限制並反覆修正。在 CASP14 盲測中，多數目標的準確度可與實驗結構競爭，遠勝其他方法。",
+    "why": "大幅改變結構生物學；對無序區域、多種構形與突變效應仍有限制。"
+   },
+   {
+    "title": "LoRA：只訓練少量低秩參數來微調",
+    "original": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "where": "ICLR 2022",
+    "date": "2021",
+    "url": "https://arxiv.org/abs/2106.09685",
+    "field": "高效訓練",
+    "summary": "完整微調大模型很耗記憶體。作者凍結原權重，只為部分矩陣加上兩個小矩陣相乘的低秩更新。以 GPT-3 175B 為例，可訓練參數減少約一萬倍，效果與全部微調相近或更好，推論時可合併回原權重。",
+    "why": "讓個人和小實驗室也能客製化大型模型，是最普及的微調方法之一。"
+   },
+   {
+    "title": "思維鏈：讓模型先寫步驟再回答",
+    "original": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "where": "NeurIPS 2022",
+    "date": "2022",
+    "url": "https://arxiv.org/abs/2201.11903",
+    "field": "推理",
+    "summary": "作者在提示的範例中示範逐步推導，再讓模型回答新題目。在算術、常識與符號推理任務上，大型模型的正確率明顯提升，例如小學數學題庫 GSM8K；小型模型則幾乎沒有好處。這個做法不需要重新訓練模型。",
+    "why": "推理型模型的前身；寫出來的步驟不一定是模型實際的計算過程。讀結果時要分清兩者。"
+   },
+   {
+    "title": "InstructGPT：用人類回饋教模型聽指令",
+    "original": "Training language models to follow instructions with human feedback",
+    "where": "NeurIPS 2022",
+    "date": "2022",
+    "url": "https://arxiv.org/abs/2203.02155",
+    "field": "對齊",
+    "summary": "更大的語言模型不一定更符合使用者意圖。作者先用示範資料微調，再請標註者排序回答、訓練獎勵模型，最後以強化學習最佳化。13 億參數的 InstructGPT 比 1750 億的 GPT-3 更受標註者偏好。",
+    "why": "ChatGPT 類產品的核心技術；偏好來自特定標註者群體，仍會犯明顯錯誤。"
+   },
+   {
+    "title": "Chinchilla：資料要跟著模型一起變多",
+    "original": "Training Compute-Optimal Large Language Models",
+    "where": "NeurIPS 2022",
+    "date": "2022",
+    "url": "https://arxiv.org/abs/2203.15556",
+    "field": "語言模型",
+    "summary": "作者訓練四百多個語言模型，研究固定運算量下模型大小與資料量該如何分配，發現兩者應大致同比例增加。依此訓練的 700 億參數 Chinchilla，在多項評測勝過大它四倍的 Gopher。",
+    "why": "修正了先前偏重放大模型的做法；實務上為了降低推論成本，常再多餵資料。"
+   },
+   {
+    "title": "DeepSeek-R1：用強化學習練出推理",
+    "original": "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning",
+    "where": "Nature",
+    "date": "2025",
+    "url": "https://doi.org/10.1038/s41586-025-09422-z",
+    "field": "推理",
+    "summary": "作者研究能否不依賴大量人工寫的解題過程，以答案對錯等規則作為獎勵做強化學習。模型在訓練中自行發展出較長的推導、自我檢查與換方法的行為，推理表現大幅提升，並公開模型權重。並另以監督資料改善可讀性。",
+    "why": "讓開放權重推理模型受到廣泛注意；長推理耗運算，自我反思不保證正確。"
+   }
+  ]
+ },
+ {
+  "id": "brain-landmarks",
+  "title": "腦科學與心理學經典",
+  "month": null,
+  "journals": [
+   "journal-of-physiology",
+   "science",
+   "nature",
+   "psychological-review"
+  ],
+  "about": "14 篇奠基研究，橫跨細胞、感覺、記憶、決策與研究方法。依年代排列，並標明樣本限制、常見誤讀與重現性爭議，方便讀原文前先抓重點。",
+  "asOf": "2026-12-24",
+  "items": [
+   {
+    "title": "神經衝動的數學模型",
+    "original": "A quantitative description of membrane current and its application to conduction and excitation in nerve",
+    "where": "The Journal of Physiology",
+    "date": "1952",
+    "url": "https://doi.org/10.1113/jphysiol.1952.sp004764",
+    "field": "細胞神經科學",
+    "summary": "Hodgkin 與 Huxley 用電壓箝制法量測烏賊巨大軸突的膜電流，分出鈉、鉀與漏電流，再用一組微分方程式描述通道導度如何隨電壓與時間改變。模型能重現動作電位的形狀與傳導速度。",
+    "why": "計算神經科學的基石；建立在烏賊軸突上，當時還不知道離子通道的分子結構。"
+   },
+   {
+    "title": "短期記憶的「神奇數字七」",
+    "original": "The magical number seven, plus or minus two: Some limits on our capacity for processing information",
+    "where": "Psychological Review",
+    "date": "1956",
+    "url": "https://doi.org/10.1037/h0043158",
+    "field": "認知心理學",
+    "summary": "Miller 整理絕對判斷與記憶廣度實驗，指出人能處理的資訊量有限，大約是七項上下；但把零散項目組成有意義的「組塊」，就能容納更多內容。他也指出把訊息重新編碼，是突破限制的重要方式，這個觀點影響了後來的工作記憶研究。",
+    "why": "「七加減二」常被過度引用；後來研究多認為控制複述與組塊後，容量約為四個。"
+   },
+   {
+    "title": "H.M.：切除海馬迴後記不住新事情",
+    "original": "Loss of recent memory after bilateral hippocampal lesions",
+    "where": "Journal of Neurology, Neurosurgery & Psychiatry",
+    "date": "1957",
+    "url": "https://doi.org/10.1136/jnnp.20.1.11",
+    "field": "記憶",
+    "summary": "Scoville 與 Milner 追蹤接受內側顳葉切除手術的病人。其中的 H.M. 為治療癲癇而手術，之後智力大致保留，卻幾乎無法形成新的長期記憶；損傷涉及海馬迴越多，記憶缺損越嚴重。",
+    "why": "確立海馬迴一帶與記憶形成的關係；屬少數臨床個案，損傷範圍也不只海馬迴。"
+   },
+   {
+    "title": "視覺皮質神經元偏好特定方向線條",
+    "original": "Receptive fields, binocular interaction and functional architecture in the cat's visual cortex",
+    "where": "The Journal of Physiology",
+    "date": "1962",
+    "url": "https://doi.org/10.1113/jphysiol.1962.sp006837",
+    "field": "感覺系統",
+    "summary": "Hubel 與 Wiesel 在麻醉貓的視覺皮質記錄單一細胞，發現許多細胞對特定方位的線條或邊緣反應最強，可分為簡單型與複雜型，且偏好相近的細胞沿垂直方向排成柱狀構造。這項工作呈現視覺如何逐層組合。",
+    "why": "啟發了卷積神經網路的階層概念；但結果來自麻醉動物與簡化刺激。"
+   },
+   {
+    "title": "裂腦研究：左右半球分開後",
+    "original": "Some functional effects of sectioning the cerebral commissures in man",
+    "where": "PNAS",
+    "date": "1962",
+    "url": "https://doi.org/10.1073/pnas.48.10.1765",
+    "field": "認知神經科學",
+    "summary": "Gazzaniga、Bogen 與 Sperry 測試一名因癲癇切斷大腦連合的病人，發現呈現給單側半球的訊息多半無法傳到另一側，例如只有左半球接收到的內容能順利用語言說出來。手部觸摸辨認等作業也呈現類似的分離。",
+    "why": "大眾流行的「左腦理性、右腦感性」是過度簡化；早期結論來自極少數病人。"
+   },
+   {
+    "title": "位置細胞：大腦裡的地圖",
+    "original": "The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat",
+    "where": "Brain Research",
+    "date": "1971",
+    "url": "https://doi.org/10.1016/0006-8993(71)90358-1",
+    "field": "空間認知",
+    "summary": "O'Keefe 與 Dostrovsky 在自由活動的大鼠海馬迴記錄神經元，發現部分細胞只在動物位於特定位置、面向特定方向時明顯放電，於是提出海馬迴提供環境空間地圖的假說。這和當時只看刺激與反應的觀點很不同。",
+    "why": "簡短的初步報告卻開創整個領域，是 2014 年諾貝爾獎工作的起點。"
+   },
+   {
+    "title": "長期增益效應：突觸可以被加強",
+    "original": "Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path",
+    "where": "The Journal of Physiology",
+    "date": "1973",
+    "url": "https://doi.org/10.1113/jphysiol.1973.sp010273",
+    "field": "突觸可塑性",
+    "summary": "Bliss 與 Lømo 在麻醉兔子身上，對通往海馬迴齒狀回的路徑施加短暫高頻電刺激，之後突觸反應增強並持續數小時，提供活動能長久改變突觸強度的直接證據。這個現象之後被稱為長期增益效應（LTP），成為研究記憶機制的重要模型。",
+    "why": "LTP 是學習記憶的主要候選機制，但它和日常記憶的因果關係仍需逐一驗證。"
+   },
+   {
+    "title": "一個動詞就能改變目擊記憶",
+    "original": "Reconstruction of automobile destruction: An example of the interaction between language and memory",
+    "where": "Journal of Verbal Learning and Verbal Behavior",
+    "date": "1974",
+    "url": "https://doi.org/10.1016/S0022-5371(74)80011-3",
+    "field": "記憶",
+    "summary": "Loftus 與 Palmer 讓大學生看車禍影片後問車速，問句用「猛撞」的組別估得比用「碰到」的組別快；一週後，「猛撞」組也較常誤稱看到其實不存在的碎玻璃。顯示事後接收的語言訊息可能改寫原本的記憶內容。",
+    "why": "錯誤訊息效應的代表研究；實驗室看影片和真實目擊情境仍有差距。"
+   },
+   {
+    "title": "捷思法與偏誤：人不是理想的統計學家",
+    "original": "Judgment under Uncertainty: Heuristics and Biases",
+    "where": "Science",
+    "date": "1974",
+    "url": "https://doi.org/10.1126/science.185.4157.1124",
+    "field": "判斷與決策",
+    "summary": "Tversky 與 Kahneman 整理人們在不確定下常用的三種捷思：代表性、可得性、定錨與調整。這些捷徑省力且常管用，卻會造成系統性錯誤，例如忽略基本比率、被無關的起始數字牽動。",
+    "why": "行為經濟學的基礎之一；部分偏誤在改用次數表述等情境下會減弱。"
+   },
+   {
+    "title": "鏡像神經元：看別人做也會放電",
+    "original": "Premotor cortex and the recognition of motor actions",
+    "where": "Cognitive Brain Research",
+    "date": "1996",
+    "url": "https://doi.org/10.1016/0926-6410(95)00038-0",
+    "field": "動作與社會認知",
+    "summary": "Rizzolatti 團隊在猴子前運動皮質 F5 區發現，有些神經元在猴子自己做某個動作、以及看到他人做類似動作時都會放電，作者推測這種表徵可能是理解動作的基礎。這類神經元被稱為鏡像神經元。",
+    "why": "證據主要來自猴子；用它解釋人類同理心、語言或自閉症的說法爭議很大。"
+   },
+   {
+    "title": "多巴胺像「預測誤差」訊號",
+    "original": "A Neural Substrate of Prediction and Reward",
+    "where": "Science",
+    "date": "1997",
+    "url": "https://doi.org/10.1126/science.275.5306.1593",
+    "field": "計算神經科學",
+    "summary": "Schultz、Dayan 與 Montague 把猴子多巴胺神經元紀錄和時間差分學習理論對照：意料外的獎勵使放電增加，學會預測後反應移到線索上，預期的獎勵沒來則放電下降。這正是算法中更新價值所需的訊號。",
+    "why": "神經科學與強化學習最著名的交會；不過多巴胺的角色不只預測誤差。"
+   },
+   {
+    "title": "網格細胞：大腦的座標格線",
+    "original": "Microstructure of a spatial map in the entorhinal cortex",
+    "where": "Nature",
+    "date": "2005",
+    "url": "https://doi.org/10.1038/nature03721",
+    "field": "空間認知",
+    "summary": "Hafting 與 Moser 夫婦團隊在大鼠內嗅皮質發現，單一神經元的放電位置在整個活動場地排成規則的三角格狀圖樣，不同細胞的間距、方向與相位各異，即使在黑暗中仍可維持。顯示大腦可能有度量距離的系統。",
+    "why": "與位置細胞研究共同獲 2014 年諾貝爾獎；格狀訊號如何產生仍在爭論。"
+   },
+   {
+    "title": "光遺傳學：用光開關神經元",
+    "original": "Millisecond-timescale, genetically targeted optical control of neural activity",
+    "where": "Nature Neuroscience",
+    "date": "2005",
+    "url": "https://doi.org/10.1038/nn1525",
+    "field": "研究方法",
+    "summary": "Boyden、Deisseroth 等人把藻類的光敏感通道 ChR2 表現在培養的哺乳類神經元上，用藍光脈衝即可在毫秒精度引發動作電位與突觸傳遞，且能鎖定特定基因型的細胞。比過去的方法精確得多。",
+    "why": "讓因果操弄特定神經迴路成為可能；本文是培養細胞實驗，活體應用是後續發展。"
+   },
+   {
+    "title": "重現性危機：百篇心理學研究再做一次",
+    "original": "Estimating the reproducibility of psychological science",
+    "where": "Science",
+    "date": "2015",
+    "url": "https://doi.org/10.1126/science.aac4716",
+    "field": "研究方法",
+    "summary": "Open Science Collaboration 依原方法重做三本期刊的 100 項研究。原研究有 97% 達統計顯著，重做後只有 36%，效果量平均約剩一半。原始證據越強的研究越容易重現。",
+    "why": "推動預先登錄與開放資料。也有學者批評重做條件不盡相同，低重現率的解讀仍有爭議。"
+   }
+  ]
+ }
+]

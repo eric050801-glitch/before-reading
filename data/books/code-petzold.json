@@ -1,0 +1,51 @@
+{
+ "id": "code-petzold", "title": "Code：隱藏在電腦軟硬體底下的秘密", "altTitles": ["編碼"],
+ "originalTitle": "Code: The Hidden Language of Computer Hardware and Software", "author": "查爾斯．佩佐德", "authorOriginal": "Charles Petzold",
+ "year": 1999,
+ "language": "英文", "languageCode": "en", "category": "cs", "classNo": "310",
+ "tags": ["計算機原理", "二進位", "邏輯閘", "CPU", "科普"], "difficulty": 2,
+ "oneLiner": "從手電筒打暗號開始，一步步組出一台看得懂的電腦",
+ "guide": [
+  "電腦裡只有開和關，為什麼能算數、記東西、執行程式？這本書從兩個小孩夜裡用手電筒傳訊息講起，經過摩斯電碼和點字，讓讀者先熟悉「用少數符號表示一切」的想法，再把它接到電路上。",
+  "接下來的路線是開關、繼電器、邏輯閘、二進位與字元編碼，然後用邏輯閘組出加法器、記憶元件、時鐘和記憶體，最後拼成一顆簡化的中央處理器。末段才回到軟體面：迴圈與呼叫、周邊裝置、作業系統、程式語言和網路。",
+  "前半輕鬆，像在讀歷史和謎題；中段電路圖變密，需要放慢，拿紙跟著推。可以一直問：這一層只用了下面那一層的哪些功能？答得出來，整台機器的結構就清楚了。"
+ ],
+ "philosophy": [
+  "作者認為電腦沒有神祕之處，它是一層層簡單的構件疊起來的結果，任何願意耐心跟著走的人都能理解，不需要工程背景。",
+  "寫法上他選擇用老技術當教具。繼電器和電報看得見、想得通，邏輯和電子電路的實作無關，換成電晶體道理相同。他也常交代發明的歷史脈絡。"
+ ],
+ "keyPoints": [
+  {"title": "編碼即約定", "text": "摩斯電碼、點字、字元碼都是把符號組合對應到意義的約定，位元本身的意思取決於怎麼解讀。"},
+  {"title": "開關就是邏輯", "text": "開關串聯相當於「且」，並聯相當於「或」，繼電器讓一個電路控制另一個，邏輯因此能自動運作。"},
+  {"title": "二進位", "text": "只用兩個數字也能表示任何數，剛好對應電路的通與不通；十六進位是方便人閱讀的簡寫。"},
+  {"title": "從閘到加法器", "text": "把基本邏輯閘接起來就能做二進位加法，減法可以用補數的方法轉成加法。"},
+  {"title": "回授產生記憶", "text": "讓輸出接回輸入，電路就能保持狀態，由此得到正反器、時鐘驅動的計數器和記憶體。"},
+  {"title": "處理器的組成", "text": "算術邏輯單元、暫存器、匯流排和控制訊號協同，依序從記憶體取出指令並執行。"}
+ ],
+ "concepts": [
+  {"term": "位元", "text": "資訊的最小單位，只有兩種可能的值，常寫成 0 和 1。"},
+  {"term": "邏輯閘", "text": "依固定規則由輸入產生輸出的基本電路，例如且、或、反及、反或。"},
+  {"term": "二補數", "text": "表示負數的方式，讓同一套加法電路可以處理減法。"},
+  {"term": "正反器", "text": "靠回授保存一個位元的電路，是暫存器和部分記憶體的基礎。"},
+  {"term": "Unicode", "text": "為世界各種文字的字元指定編號的標準，UTF-8 是常見的位元組編碼方式。"}
+ ],
+ "structureNote": "依 2022 年第二版，共 28 章。第二版大幅改寫後段，以 Intel 8080 指令的子集逐步建構處理器，並加入網頁上的互動電路圖。台灣繁中版第二版由碁峰出版。",
+ "chapterUnit": "章", "grouped": true,
+ "chapters": [
+  {"no": "第 1–5 章", "title": "暗號、點字與手電筒", "originalTitle": "Best Friends – Communicating Around Corners", "outline": "從手電筒打暗號認識摩斯電碼，計算長短訊號能組出多少代碼，再看點字如何用凸點的有無表示字母。接著拆解手電筒說明基本電路，並把電線拉長做出雙向通訊。", "points": ["組合數每多一位就加倍", "最簡單的電路只需電源、導線、開關"]},
+  {"no": "第 6–8 章", "title": "開關、繼電器與邏輯閘", "originalTitle": "Logic with Switches; Telegraphs and Relays; Relays and Gates", "outline": "用開關的串聯和並聯表現布林邏輯，介紹電報為了傳遠距離而用的繼電器，再把繼電器接成各種邏輯閘，讓電路自己完成邏輯判斷。", "points": ["邏輯式可以直接接成電路"]},
+  {"no": "第 9–11 章", "title": "數字系統與位元", "originalTitle": "Our Ten Digits; Alternative 10s; Bit by Bit by Bit", "outline": "從十進位的位值規則推到八進位、四進位和二進位，再看生活中的位元應用，例如商品條碼和 QR 碼，說明位元如何承載資訊。", "points": ["進位制只是記數約定"]},
+  {"no": "第 12–13 章", "title": "位元組與文字編碼", "originalTitle": "Bytes and Hexadecimal; From ASCII to Unicode", "outline": "八個位元組成位元組，以十六進位簡寫。文字編碼從 ASCII 講到 Unicode 和 UTF-8，也說明用錯編碼為何出現亂碼。", "points": ["同一串位元要靠編碼解讀"]},
+  {"no": "第 14–16 章", "title": "用邏輯閘做算術", "originalTitle": "Adding with Logic Gates; Is This for Real?; But What About Subtraction?", "outline": "把閘組成半加器、全加器和八位元加法器，討論繼電器、真空管、電晶體等實作技術的演變，再用補數處理減法和負數。", "points": ["邏輯設計與元件技術可分開看"]},
+  {"no": "第 17–19 章", "title": "回授、時鐘與記憶體", "originalTitle": "Feedback and Flip-Flops; Let's Build a Clock!; An Assemblage of Memory", "outline": "讓電路的輸出回到輸入，做出振盪器和正反器；用它們計數，組成數位時鐘；再把儲存元件排成可用位址讀寫的記憶體陣列。", "points": ["有回授才有狀態", "位址決定讀寫哪一格"]},
+  {"no": "第 20–23 章", "title": "組出中央處理器", "originalTitle": "Automating Arithmetic – CPU Control Signals", "outline": "讓機器依記憶體中的代碼自動做運算，接著設計算術邏輯單元、暫存器與匯流排，以及指揮各部分依時序動作的控制訊號。", "points": ["指令和資料都放在記憶體", "控制訊號把指令變成電路動作"]},
+  {"no": "第 24–26 章", "title": "跳躍、周邊與作業系統", "originalTitle": "Loops, Jumps, and Calls; Peripherals; The Operating System", "outline": "加入跳躍和副程式呼叫讓程式能重複與分支，連接鍵盤、螢幕、儲存裝置等周邊，再說明作業系統如何管理檔案並載入執行程式。", "points": ["條件跳躍讓機器能做決定"]},
+  {"no": "第 27–28 章", "title": "寫程式與全球網路", "originalTitle": "Coding; The World Brain", "outline": "從組合語言走到高階語言，以 JavaScript 為例說明程式怎麼寫。最後一章介紹網際網路與全球資訊網，以及它們實現了早年匯集人類知識的構想。", "points": ["高階語言最後仍要變成機器碼"]}
+ ],
+ "forWhom": "對電腦怎麼運作好奇的任何人，高中程度即可。非本科想補底層觀念，或寫了程式卻沒學過數位邏輯的人特別適合。",
+ "howToRead": "照順序讀，不要跳過中段電路。作者架設的 codehiddenlanguage.com 有互動圖可以撥開關觀察。已懂二進位的人前幾章可快讀。讀完想再深入，可接計算機組織的教科書。",
+ "critique": "前後難度落差明顯，許多讀者在第二版新增的處理器章節放慢甚至卡住。它用簡化的舊式架構講原理，現代處理器的管線、快取和多核心不在範圍內；半導體物理、編譯器和網路協定也只點到。中古書或館藏可能是第一版，後段內容差很多。",
+ "related": ["sicp", "csapp", "the-innovators", "hennessy-patterson"],
+ "publicDomain": false, "fullText": [], "spoiler": false,
+ "toc": {"status": "verified", "source": "https://www.informit.com/store/code-the-hidden-language-of-computer-hardware-and-9780137909100"}
+}

@@ -1,0 +1,59 @@
+{
+ "id": "hennessy-patterson",
+ "title": "計算機結構：計量方法",
+ "originalTitle": "Computer Architecture: A Quantitative Approach",
+ "author": "約翰．軒尼詩、大衛．派特森",
+ "authorOriginal": "John L. Hennessy、David A. Patterson",
+ "year": 1990,
+ "language": "英文",
+ "languageCode": "en",
+ "category": "cs",
+ "classNo": "310",
+ "tags": ["計算機結構", "效能評估", "平行處理", "記憶體階層", "加速器"],
+ "difficulty": 3,
+ "oneLiner": "用量測與數字評斷處理器和系統設計，是研究所架構課的標準教材。",
+ "guide": [
+  "晶片上的電晶體與電力有限，該花在哪裡才能讓真實程式跑得更快？本書的回答是先量測工作負載，再用可計算的指標比較方案，涵蓋效能、功耗、成本與可靠度。",
+  "各章依開發平行性的方式推進：先建立量化分析工具，接著處理記憶體階層，再依序看指令層級、資料層級、執行緒層級與請求層級的平行，最後談針對特定領域設計的架構。每個主題都配有實際產品的案例與常見謬誤的整理。",
+  "讀第六版時可以帶著一個背景問題：單核心效能成長放緩、電晶體微縮的紅利減弱之後，進步要從哪裡來？作者給的主要方向是平行化與專用硬體，你可以檢查每一章的資料是否支持這個判斷，以及它對寫軟體的人有什麼要求。"
+ ],
+ "philosophy": [
+  "作者反對只憑直覺或行銷數字談架構，要求用代表性的基準程式、Amdahl 定律與處理器效能方程式檢驗主張。常見情況要做快，任何加速都受限於無法加速的部分。",
+  "教科書取向是研究所或大四進階課：假定讀者已懂指令集與管線基礎，把那些內容放在附錄複習，正文集中在設計取捨。兩位作者也是 RISC 的主要推動者，觀點受這段經歷影響。"
+ ],
+ "keyPoints": [
+  {"title": "用量測做決定", "text": "比較設計要看真實程式的執行時間。時脈或單一合成指標容易誤導，平均方式選錯也會扭曲結論。"},
+  {"title": "Amdahl 定律", "text": "整體加速受限於可改善部分所占比例。若有一成工作無法加速，再多資源也超不過十倍。"},
+  {"title": "功耗成為牆", "text": "動態功耗與電容、電壓平方和切換頻率相關。電壓難再降低，時脈因此停滯，能源效率成為首要限制。"},
+  {"title": "記憶體拖住速度", "text": "處理器與 DRAM 的速度差距讓快取、預取與多層階層成為效能關鍵。"},
+  {"title": "平行有多種層次", "text": "亂序執行與預測挖掘指令平行，向量與 GPU 處理資料平行，多核心處理執行緒平行，資料中心處理請求平行。"},
+  {"title": "專用化的回報", "text": "為特定領域設計硬體，能在能效上遠勝通用處理器，代價是彈性、軟體生態與開發成本。"}
+ ],
+ "concepts": [
+  {"term": "CPI", "text": "每道指令平均花費的時脈週期。執行時間等於指令數乘 CPI 再乘週期時間。"},
+  {"term": "亂序執行", "text": "運算元就緒的指令先執行，再依程式順序提交結果以維持正確行為。"},
+  {"term": "快取一致性", "text": "確保多個核心各自的快取對同一位址看到一致的值，常用監聽或目錄式協定。"},
+  {"term": "記憶體一致性模型", "text": "規定不同位址的讀寫在其他處理器眼中可能以什麼順序出現。"},
+  {"term": "領域專用架構", "text": "只針對某類運算（如神經網路）最佳化的處理器，常搭配專用語言或函式庫。"}
+ ],
+ "structureNote": "依第六版（2017）：正文七章，附錄複習指令集、記憶體階層與管線，另有多個線上附錄。",
+ "chapterUnit": "章",
+ "grouped": false,
+ "chapters": [
+  {"no": "第 1 章", "title": "量化設計與分析基礎", "originalTitle": "Fundamentals of Quantitative Design and Analysis", "outline": "定義電腦類型與平行性分類，說明技術趨勢、功耗與能源、成本、可靠度，建立效能量測與基準程式的方法和基本定量原理。", "points": ["處理器效能方程式", "基準程式的選擇與彙整"]},
+  {"no": "第 2 章", "title": "記憶體階層設計", "originalTitle": "Memory Hierarchy Design", "outline": "介紹 SRAM、DRAM 等記憶體技術與一系列進階快取最佳化，討論虛擬記憶體與虛擬機器的支援，並以實際處理器的階層作比較。", "points": ["命中時間、未命中率與懲罰的取捨", "預取與非阻塞快取"]},
+  {"no": "第 3 章", "title": "指令層級平行及其運用", "originalTitle": "Instruction-Level Parallelism and Its Exploitation", "outline": "從相依性與編譯器排程講起，說明分支預測、動態排程、硬體推測、多指令發派與多執行緒，並分析指令層級平行的極限。", "points": ["Tomasulo 演算法與重排緩衝區", "預測錯誤要能復原"]},
+  {"no": "第 4 章", "title": "向量、SIMD 與 GPU 的資料層級平行", "originalTitle": "Data-Level Parallelism in Vector, SIMD, and GPU Architectures", "outline": "比較向量架構、多媒體 SIMD 擴充指令與 GPU 的執行模型和記憶體系統，並討論編譯器如何偵測迴圈層級平行。", "points": ["一道指令處理多筆資料", "屋頂線模型判斷瓶頸"]},
+  {"no": "第 5 章", "title": "多處理器與執行緒層級平行", "originalTitle": "Multiprocessors and Thread-Level Parallelism", "outline": "說明集中與分散式共享記憶體架構、監聽式與目錄式快取一致性協定、效能分析、同步基本操作與記憶體一致性模型。", "points": ["一致性未命中與偽共享", "寬鬆模型換取效能"]},
+  {"no": "第 6 章", "title": "倉儲級電腦", "originalTitle": "The Warehouse-Scale Computer", "outline": "把整座資料中心當成一台電腦分析：工作負載與程式模型、網路與儲存階層、電力與冷卻效率、成本結構以及雲端服務。", "points": ["請求層級平行", "PUE 衡量機房能源效率"]},
+  {"no": "第 7 章", "title": "領域專用架構", "originalTitle": "Domain Specific Architectures", "outline": "提出設計專用架構的原則，以深度神經網路為主要領域，分析 Google TPU、微軟 Catapult 等實例並與 CPU、GPU 比較。", "points": ["把資源投在專用記憶體與運算單元", "用較低精度提升能效"]}
+ ],
+ "forWhom": "適合研究所或大四進階課的學生、晶片與系統效能工程師。需要先懂組合語言、管線與快取基礎。",
+ "howToRead": "基礎不足先讀附錄的管線與記憶體階層複習，或先讀同作者的《計算機組織與設計》。正文第 1 章必讀，之後可依研究方向挑章，每章末的謬誤與陷阱很值得看。",
+ "critique": "內容密度高，自學門檻不低。產品案例有時效性，第六版寫於大型語言模型興起之前，加速器部分需用近年論文補足。各版章節調整很大，舊版有些主題移到線上附錄或刪去，引用時要註明版次。",
+ "related": ["csapp", "modern-operating-systems", "code-petzold", "chip-war"],
+ "publicDomain": false,
+ "fullText": [],
+ "spoiler": false,
+ "toc": {"status": "verified", "source": "https://shop.elsevier.com/books/computer-architecture/hennessy/978-0-12-811905-1"}
+}
