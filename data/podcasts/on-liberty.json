@@ -6,16 +6,16 @@
     {
       "id": "A",
       "name": "小安",
-      "voice": "zh-TW-HsiaoChenNeural"
+      "voice": "Aoede"
     },
     {
       "id": "B",
       "name": "小宇",
-      "voice": "zh-TW-HsiaoYuNeural"
+      "voice": "Puck"
     }
   ],
   "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/on-liberty.mp3",
-  "durationSec": 853,
+  "durationSec": 727,
   "sections": [
     {
       "title": "開場：民主時代，我們還需要防誰？",
@@ -49,7 +49,7 @@
     },
     {
       "title": "第一章與第二章：傷害原則與言論自由的三種情況",
-      "startSec": 144,
+      "startSec": 120,
       "lines": [
         {
           "speaker": "A",
@@ -79,7 +79,7 @@
     },
     {
       "title": "第三章：個性是幸福的成分，也是社會實驗",
-      "startSec": 325,
+      "startSec": 276,
       "lines": [
         {
           "speaker": "A",
@@ -101,7 +101,7 @@
     },
     {
       "title": "第四章：難道真的有「只影響自己」的事嗎？",
-      "startSec": 427,
+      "startSec": 371,
       "lines": [
         {
           "speaker": "A",
@@ -127,7 +127,7 @@
     },
     {
       "title": "第五章與當代爭議：具體案例、灰色地帶與時代偏見",
-      "startSec": 566,
+      "startSec": 491,
       "lines": [
         {
           "speaker": "B",
@@ -157,7 +157,7 @@
     },
     {
       "title": "總結：今天讀《論自由》還有什麼用？",
-      "startSec": 753,
+      "startSec": 645,
       "lines": [
         {
           "speaker": "B",

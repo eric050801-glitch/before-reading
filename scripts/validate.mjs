@@ -170,7 +170,7 @@ function checkPeriodicals() {
   return bad;
 }
 
-// 檢查 Podcast 講稿與索引
+// 檢查 Podcast 講稿與索引（支援中文 <id>.json 與英文 <id>.en.json）
 function checkPodcasts() {
   let bad = 0;
   let notes = 0;
@@ -181,13 +181,16 @@ function checkPodcasts() {
   const files = fs.readdirSync(pdir).filter((f) => f.endsWith('.json') && f !== 'index.json').sort();
   const seen = new Set();
   for (const name of files) {
-    const id = name.slice(0, -5);
-    const at = `podcasts/${id}`;
+    const isEn = name.endsWith('.en.json');
+    const id = isEn ? name.slice(0, -8) : name.slice(0, -5);
+    const lang = isEn ? 'en' : 'zh';
+    const at = `podcasts/${id}[${lang}]`;
     let p;
     try { p = read(path.join(pdir, name)); } catch (e) { err(at, `JSON 無法解析：${e.message}`); continue; }
-    seen.add(id);
+    seen.add(`${id}:${lang}`);
     if (p.id !== id) err(at, `id 與檔名不符（${p.id}）`);
     if (!allIds.has(id)) err(at, `找不到對應書籍：${id}`);
+    if (isEn && p.lang !== 'en') err(at, '英文講稿須標記 lang: "en"');
     if (!isText(p.title)) err(at, '缺少 title');
     if (!['dialogue', 'monologue'].includes(p.format)) err(at, 'format 要是 dialogue 或 monologue');
     if (!Array.isArray(p.hosts) || !p.hosts.length || p.hosts.some((h) => !isText(h?.id) || !isText(h?.name))) {
@@ -214,12 +217,19 @@ function checkPodcasts() {
         else { texts.push(l.text); chars += len(l.text); }
       });
     });
-    if (chars < 2400) warn(at, `講稿合計 ${chars} 字，偏短（建議 ≥ 2400 字）`);
-    const prose = texts.join('\n');
-    const simplified = [...new Set([...prose].filter((ch) => SIMPLIFIED.test(ch)))];
-    if (simplified.length) warn(at, `疑似簡體字：${simplified.join('')}`);
-    const cliche = prose.match(/本章探討|本書探討|深入剖析|帶領讀者|信息|視頻|軟件|網絡|質量管理|默認|\p{Extended_Pictographic}/gu);
-    if (cliche) warn(at, `用語檢查：${[...new Set(cliche)].join('、')}`);
+    const prose = texts.join(isEn ? ' ' : '\n');
+    if (isEn) {
+      const words = texts.slice(1).join(' ').trim().split(/\s+/).filter(Boolean).length;
+      if (words < 1500) warn(at, `英文講稿合計 ${words} 字（words），偏短（建議 ≥ 1500 words）`);
+      const emoji = prose.match(/\p{Extended_Pictographic}/gu);
+      if (emoji) warn(at, `用語檢查：${[...new Set(emoji)].join('、')}`);
+    } else {
+      if (chars < 2400) warn(at, `講稿合計 ${chars} 字，偏短（建議 ≥ 2400 字）`);
+      const simplified = [...new Set([...prose].filter((ch) => SIMPLIFIED.test(ch)))];
+      if (simplified.length) warn(at, `疑似簡體字：${simplified.join('')}`);
+      const cliche = prose.match(/本章探討|本書探討|深入剖析|帶領讀者|信息|視頻|軟件|網絡|質量管理|默認|\p{Extended_Pictographic}/gu);
+      if (cliche) warn(at, `用語檢查：${[...new Set(cliche)].join('、')}`);
+    }
   }
   const indexFile = path.join(pdir, 'index.json');
   if (!fs.existsSync(indexFile)) {
@@ -227,9 +237,16 @@ function checkPodcasts() {
   } else {
     try {
       const idx = read(indexFile);
-      const indexed = new Set(Object.keys(idx?.podcasts ?? {}));
-      for (const id of seen) if (!indexed.has(id)) err('podcasts/index.json', `缺少 ${id}`);
-      for (const id of indexed) if (!seen.has(id)) err('podcasts/index.json', `多出不存在的 ${id}`);
+      const indexed = new Set();
+      for (const [id, entry] of Object.entries(idx?.podcasts ?? {})) {
+        if (entry && typeof entry === 'object' && ('zh' in entry || 'en' in entry)) {
+          for (const l of Object.keys(entry)) indexed.add(`${id}:${l}`);
+        } else {
+          indexed.add(`${id}:zh`);
+        }
+      }
+      for (const key of seen) if (!indexed.has(key)) err('podcasts/index.json', `缺少 ${key}`);
+      for (const key of indexed) if (!seen.has(key)) err('podcasts/index.json', `多出不存在的 ${key}`);
     } catch (e) { err('podcasts/index.json', `無法讀取：${e.message}`); }
   }
   console.log(`檢查 Podcast ${files.length} 份：${bad} 個錯誤，${notes} 個提醒`);

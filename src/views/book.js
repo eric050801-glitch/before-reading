@@ -1,4 +1,4 @@
-import { catalog, category, loadBook, loadLibraries, loadLists, loadPodcastIndex, loadPodcast, normalize, parsePasted } from '../data.js';
+import { catalog, category, loadBook, loadLibraries, loadLists, loadPodcastIndex, loadPodcast, podcastMeta, normalize, parsePasted } from '../data.js';
 import * as store from '../store.js';
 import * as player from '../player.js';
 import { esc, httpsUrl, cover, spine, stamp, toast, copyOrShow, libraryButton, libraryQuery, libSection, freeTextButton, sortLibraries, clothStyle, yearText, DIFFICULTY } from '../ui.js';
@@ -109,32 +109,49 @@ function pointsTab(b) {
 }
 
 function listenTab(b, state) {
-  const { script, loading, hasPreRecorded, forceMode } = state;
-  if (loading || !script) {
-    return '<div class="listen-loading"><p class="note">載入講稿中…</p></div>';
+  const { lang, index, scripts, loading, forceMode } = state;
+  const langToggle = `<div class="listen-lang" role="group" aria-label="語音語言">
+    <button type="button" data-llang="zh" aria-pressed="${lang === 'zh'}">中文</button>
+    <button type="button" data-llang="en" aria-pressed="${lang === 'en'}">English</button>
+  </div>`;
+  if (loading) {
+    return `<div class="listen-hero">${langToggle}<p class="note">載入講稿中…</p></div>`;
   }
+  const hasEn = !!podcastMeta(index, b.id, 'en');
+  if (lang === 'en' && !hasEn) {
+    return `<div class="listen-hero">${langToggle}
+      <p class="listen-kind">這本書目前還沒有英文版 Podcast</p>
+      <p class="note">目前先為重點書製作英文雙人說書。你可以先切回中文收聽大綱語音，或之後用 <code>scripts/expand-book-script.mjs --lang en</code> 批次產生英文講稿。</p>
+      <div class="listen-actions"><button type="button" class="btn" data-llang="zh">切換回中文語音</button></div>
+    </div>`;
+  }
+  const script = scripts[lang];
+  if (!script) {
+    return `<div class="listen-hero">${langToggle}<p class="note">載入講稿中…</p></div>`;
+  }
+  const hasPreRecorded = !!httpsUrl(script.audio);
   const ps = player.getState();
-  const isThis = ps.active && ps.book?.id === b.id;
+  const isThis = ps.active && ps.book?.id === b.id && ps.lang === lang;
   const isPlaying = isThis && ps.playing;
   const dur = player.estimateDurationSec(script);
   const mins = Math.max(1, Math.round(dur / 60));
   const mode = forceMode === 'tts' ? 'tts' : hasPreRecorded ? 'audio' : 'tts';
   const kindLabel = script.fallback
     ? '全書大綱語音（瀏覽器朗讀）'
-    : mode === 'audio'
-      ? '深度雙人說書（預錄台灣腔語音）'
-      : '深度雙人說書（瀏覽器朗讀）';
+    : lang === 'en'
+      ? (mode === 'audio' ? '深度雙人說書・English（預錄語音）' : '深度雙人說書・English（瀏覽器朗讀）')
+      : (mode === 'audio' ? '深度雙人說書（預錄語音）' : '深度雙人說書（瀏覽器朗讀）');
   const hostNames = Object.fromEntries((script.hosts ?? []).map((h) => [h.id, h.name]));
   const rate = store.settings().audioRate ?? 1;
   const activeSec = isThis ? ps.sectionIndex : -1;
   const activeLine = isThis ? ps.lineIndex : -1;
-  const savedPos = store.audioPos(b.id);
+  const savedPos = store.audioPos(b.id, lang);
   const canResume = !isThis && savedPos && savedPos.sec > 5 && savedPos.sec < dur - 5;
 
   const sectionsHtml = script.sections.map((s, si) => {
     const active = si === activeSec ? ' is-playing' : '';
     const time = s.startSec != null ? `<span>${player.formatTime(s.startSec)}</span>` : '';
-    return `<li><button type="button" class="listen-sec${active}" data-lsec="${si}"><span class="listen-sec-title">${esc(s.title)}</span>${time}</button></li>`;
+    return `<li><button type="button" class="listen-sec${active}" data-lsec="${si}"><span class="listen-sec-title"${lang === 'en' ? ' lang="en"' : ''}>${esc(s.title)}</span>${time}</button></li>`;
   }).join('');
 
   const transcriptHtml = script.sections.map((s, si) => {
@@ -142,13 +159,14 @@ function listenTab(b, state) {
     const turns = (s.lines ?? []).map((l, li) => {
       const lActive = si === activeSec && li === activeLine ? ' is-playing' : '';
       const speaker = script.format === 'dialogue' ? hostNames[l.speaker] ?? l.speaker : '';
-      const cls = speaker ? `turn speaker-${esc(l.speaker)}` : 'turn';
-      return `<button type="button" class="${cls}${lActive}" data-lsec="${si}" data-lline="${li}">${speaker ? `<b>${esc(speaker)}</b>` : ''}<span>${esc(l.text)}</span></button>`;
+      const cls = [speaker ? `turn speaker-${esc(l.speaker)}` : 'turn', lang === 'en' ? 'lang-en' : '', lActive.trim()].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-lsec="${si}" data-lline="${li}"${lang === 'en' ? ' lang="en"' : ''}>${speaker ? `<b>${esc(speaker)}</b>` : ''}<span>${esc(l.text)}</span></button>`;
     }).join('');
-    return `<section class="tx-section${sActive}" data-tx-sec="${si}"><h3>${esc(s.title)}</h3><div class="tx-turns">${turns}</div></section>`;
+    return `<section class="tx-section${sActive}" data-tx-sec="${si}"><h3${lang === 'en' ? ' lang="en"' : ''}>${esc(s.title)}</h3><div class="tx-turns">${turns}</div></section>`;
   }).join('');
 
   return `<div class="listen-hero">
+    ${langToggle}
     <p class="listen-kind">${esc(kindLabel)}・約 ${mins} 分鐘</p>
     <p class="note">${script.fallback
       ? '這本書還沒有專屬雙人講稿，先將現有導讀、章節與重點串成語音。'
@@ -160,8 +178,8 @@ function listenTab(b, state) {
     </div>
     ${hasPreRecorded ? `<div class="listen-mode"><button type="button" class="link" data-act="listen-mode">${mode === 'audio' ? '改用瀏覽器語音' : '切回預錄語音'}</button></div>` : ''}
   </div>
-  <section class="listen-list"><h2>段落目錄</h2><ol class="listen-sections">${sectionsHtml}</ol></section>
-  <section class="transcript"><h2>完整講稿</h2>${transcriptHtml}</section>`;
+  <section class="listen-list"><h2>${lang === 'en' ? 'Sections' : '段落目錄'}</h2><ol class="listen-sections">${sectionsHtml}</ol></section>
+  <section class="transcript"><h2>${lang === 'en' ? 'Transcript' : '完整講稿'}</h2>${transcriptHtml}</section>`;
 }
 
 function borrowTab(b, libs) {
@@ -229,16 +247,18 @@ export async function render(el, id, ctx) {
         <p class="note disclaimer">${b.custom ? '自己加的書，大綱由你貼上，AI 產生的內容可能有誤；引用前請查閱原書。' : DISCLAIMER}</p></footer>
     </div></article>`;
 
-  const listenState = { script: null, loading: false, loaded: false, hasPreRecorded: false, forceMode: null };
+  const listenState = { lang: store.settings().audioLang ?? 'zh', index: null, indexLoaded: false, scripts: { zh: null, en: null }, loading: false, forceMode: null };
+  const currentScript = () => listenState.scripts[listenState.lang];
   const updateListenHighlights = () => {
     const panel = el.querySelector('#panel-listen');
-    if (!panel || panel.hidden || !listenState.script) return;
+    const script = currentScript();
+    if (!panel || panel.hidden || !script) return;
     const ps = player.getState();
-    const isThis = ps.active && ps.book?.id === b.id;
+    const isThis = ps.active && ps.book?.id === b.id && ps.lang === listenState.lang;
     const playBtn = panel.querySelector('[data-act="listen-toggle"]');
     if (playBtn) {
-      const dur = player.estimateDurationSec(listenState.script);
-      const saved = store.audioPos(b.id);
+      const dur = player.estimateDurationSec(script);
+      const saved = store.audioPos(b.id, listenState.lang);
       const canResume = !isThis && saved && saved.sec > 5 && saved.sec < dur - 5;
       playBtn.textContent = isThis && ps.playing ? '暫停播放' : canResume ? `繼續收聽（${player.formatTime(saved.sec)}）` : isThis ? '繼續播放' : '開始收聽';
     }
@@ -254,21 +274,43 @@ export async function render(el, id, ctx) {
       turn.classList.toggle('is-playing', isThis && Number(turn.dataset.lsec) === ps.sectionIndex && Number(turn.dataset.lline) === ps.lineIndex);
     }
   };
-  const ensureListen = async () => {
-    if (listenState.loaded || listenState.loading) return;
-    listenState.loading = true;
-    const idx = await loadPodcastIndex();
-    const pod = idx?.podcasts?.[b.id] ? await loadPodcast(b.id) : null;
-    if (ctx.stale()) return;
-    listenState.script = pod?.sections?.length ? pod : player.buildFallbackScript(b);
-    listenState.hasPreRecorded = !!httpsUrl(listenState.script.audio);
-    listenState.loading = false;
-    listenState.loaded = true;
+  const renderListenPanel = () => {
     const panel = el.querySelector('#panel-listen');
     if (panel && !panel.hidden) {
       panel.innerHTML = listenTab(b, listenState);
       updateListenHighlights();
     }
+  };
+  const ensureListen = async (lang = listenState.lang) => {
+    if (!listenState.indexLoaded) {
+      listenState.loading = true;
+      renderListenPanel();
+      listenState.index = await loadPodcastIndex();
+      listenState.indexLoaded = true;
+      if (ctx.stale()) return;
+    }
+    if (lang === 'en') {
+      if (!podcastMeta(listenState.index, b.id, 'en')) {
+        listenState.loading = false;
+        renderListenPanel();
+        return;
+      }
+      if (!listenState.scripts.en) {
+        listenState.loading = true;
+        renderListenPanel();
+        const pod = await loadPodcast(b.id, 'en');
+        if (ctx.stale()) return;
+        if (pod?.sections?.length) listenState.scripts.en = pod;
+      }
+    } else if (!listenState.scripts.zh) {
+      listenState.loading = true;
+      renderListenPanel();
+      const pod = podcastMeta(listenState.index, b.id, 'zh') ? await loadPodcast(b.id, 'zh') : null;
+      if (ctx.stale()) return;
+      listenState.scripts.zh = pod?.sections?.length ? pod : player.buildFallbackScript(b);
+    }
+    listenState.loading = false;
+    renderListenPanel();
   };
   const content = {
     guide: () => guideTab(b),
@@ -336,47 +378,80 @@ export async function render(el, id, ctx) {
     }
     if (act === 'back') ctx.back();
     if (act === 'borrow') { show('borrow'); toContent(); el.querySelector('#tab-borrow').focus({ preventScroll: true }); }
+    if (t.dataset.llang) {
+      const nextLang = t.dataset.llang === 'en' ? 'en' : 'zh';
+      if (nextLang !== listenState.lang) {
+        listenState.lang = nextLang;
+        store.setSetting('audioLang', nextLang);
+        ensureListen(nextLang).then(() => {
+          if (ctx.stale()) return;
+          const sc = currentScript();
+          const ps = player.getState();
+          if (sc && ps.active && ps.book?.id === b.id) {
+            player.playBook(b, sc.fallback ? null : sc, { forceMode: listenState.forceMode, lang: nextLang });
+          }
+        });
+      }
+      return;
+    }
     if (act === 'listen') {
       show('listen');
       toContent();
       el.querySelector('#tab-listen')?.focus({ preventScroll: true });
-      ensureListen().then(() => {
-        if (ctx.stale() || !listenState.script) return;
+      ensureListen(listenState.lang).then(async () => {
+        if (ctx.stale()) return;
+        let playLang = listenState.lang;
+        if (playLang === 'en' && !listenState.scripts.en) {
+          // 尚未製作英文版時，平滑退回中文大綱語音
+          playLang = 'zh';
+          await ensureListen('zh');
+          if (ctx.stale()) return;
+          listenState.lang = 'zh';
+          renderListenPanel();
+        }
+        const sc = listenState.scripts[playLang];
+        if (!sc) return;
         const ps = player.getState();
-        if (!(ps.active && ps.book?.id === b.id && ps.playing)) {
-          player.playBook(b, listenState.script.fallback ? null : listenState.script, { forceMode: listenState.forceMode });
+        if (!(ps.active && ps.book?.id === b.id && ps.lang === playLang && ps.playing)) {
+          player.playBook(b, sc.fallback ? null : sc, { forceMode: listenState.forceMode, lang: playLang });
         }
       });
     }
     if (act === 'listen-toggle') {
-      if (!listenState.script) return;
+      const sc = currentScript();
+      if (!sc) return;
       const ps = player.getState();
-      if (ps.active && ps.book?.id === b.id) player.togglePlay();
-      else player.playBook(b, listenState.script.fallback ? null : listenState.script, { forceMode: listenState.forceMode });
+      if (ps.active && ps.book?.id === b.id && ps.lang === listenState.lang) player.togglePlay();
+      else player.playBook(b, sc.fallback ? null : sc, { forceMode: listenState.forceMode, lang: listenState.lang });
     }
     if (act === 'listen-restart') {
-      if (!listenState.script) return;
-      player.playBook(b, listenState.script.fallback ? null : listenState.script, { forceMode: listenState.forceMode, sec: 0, section: 0, line: 0, resume: false });
+      const sc = currentScript();
+      if (!sc) return;
+      player.playBook(b, sc.fallback ? null : sc, { forceMode: listenState.forceMode, lang: listenState.lang, sec: 0, section: 0, line: 0, resume: false });
     }
     if (act === 'listen-mode') {
-      if (!listenState.script || !listenState.hasPreRecorded) return;
+      const sc = currentScript();
+      if (!sc || !httpsUrl(sc.audio)) return;
       listenState.forceMode = listenState.forceMode === 'tts' ? 'audio' : 'tts';
-      const panel = el.querySelector('#panel-listen');
-      if (panel) panel.innerHTML = listenTab(b, listenState);
+      renderListenPanel();
       const ps = player.getState();
-      if (ps.active && ps.book?.id === b.id) {
-        player.playBook(b, listenState.script, { forceMode: listenState.forceMode, section: ps.sectionIndex, line: ps.lineIndex, resume: false });
+      if (ps.active && ps.book?.id === b.id && ps.lang === listenState.lang) {
+        player.playBook(b, sc, { forceMode: listenState.forceMode, lang: listenState.lang, section: ps.sectionIndex, line: ps.lineIndex, resume: false });
       }
       updateListenHighlights();
     }
-    if (t.dataset.lsec !== undefined && listenState.script) {
+    if (t.dataset.lsec !== undefined) {
+      const sc = currentScript();
+      if (!sc) return;
       const si = Number(t.dataset.lsec);
       const li = t.dataset.lline !== undefined ? Number(t.dataset.lline) : 0;
+      const hasPre = !!httpsUrl(sc.audio);
+      const targetMode = listenState.forceMode === 'tts' ? 'tts' : hasPre ? 'audio' : 'tts';
       const ps = player.getState();
-      if (ps.active && ps.book?.id === b.id && ps.mode === (listenState.forceMode === 'tts' ? 'tts' : listenState.hasPreRecorded ? 'audio' : 'tts')) {
+      if (ps.active && ps.book?.id === b.id && ps.lang === listenState.lang && ps.mode === targetMode) {
         player.jumpToSection(si, li);
       } else {
-        player.playBook(b, listenState.script.fallback ? null : listenState.script, { forceMode: listenState.forceMode, section: si, line: li, resume: false });
+        player.playBook(b, sc.fallback ? null : sc, { forceMode: listenState.forceMode, lang: listenState.lang, section: si, line: li, resume: false });
       }
     }
     if (act === 'expand' || act === 'collapse') for (const d of el.querySelectorAll('.chapter')) d.open = act === 'expand';

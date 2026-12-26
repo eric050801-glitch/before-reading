@@ -6,16 +6,16 @@
     {
       "id": "A",
       "name": "小安",
-      "voice": "zh-TW-HsiaoChenNeural"
+      "voice": "Aoede"
     },
     {
       "id": "B",
       "name": "小宇",
-      "voice": "zh-TW-HsiaoYuNeural"
+      "voice": "Puck"
     }
   ],
   "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/rewire-neuroplasticity.mp3",
-  "durationSec": 1152,
+  "durationSec": 938,
   "sections": [
     {
       "title": "開場：為什麼越逼自己正向，越容易退回原點？",
@@ -53,7 +53,7 @@
     },
     {
       "title": "導言與階段一：大腦為什麼特別容易黏在負面上？",
-      "startSec": 158,
+      "startSec": 126,
       "lines": [
         {
           "speaker": "B",
@@ -95,7 +95,7 @@
     },
     {
       "title": "階段二：改變內在敘事的七個日常步驟",
-      "startSec": 440,
+      "startSec": 365,
       "lines": [
         {
           "speaker": "A",
@@ -133,7 +133,7 @@
     },
     {
       "title": "階段三：靠韌性、運動、睡眠與多巴胺撐住長期改變",
-      "startSec": 660,
+      "startSec": 542,
       "lines": [
         {
           "speaker": "A",
@@ -167,7 +167,7 @@
     },
     {
       "title": "冷靜一下：這本書的爭議、限制與誇大之處",
-      "startSec": 860,
+      "startSec": 700,
       "lines": [
         {
           "speaker": "B",
@@ -197,7 +197,7 @@
     },
     {
       "title": "總結：你該借這本書嗎？可以怎麼讀？",
-      "startSec": 1019,
+      "startSec": 832,
       "lines": [
         {
           "speaker": "B",
