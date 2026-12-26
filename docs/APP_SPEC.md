@@ -10,6 +10,7 @@ src/app.js              啟動、hash 路由、分頁列狀態
 src/data.js             載入 data/*.json，快取；書目搜尋
 src/store.js            localStorage 讀寫（書單、進度、筆記、設定、自訂書）
 src/online.js           Open Library / Google Books 查書
+src/player.js           混合式 Podcast 播放器（預錄 <audio> + 瀏覽器語音備援）
 src/views/*.js          home、book、search、mine、add、lists、journals
 src/ui.js               共用元件與 escapeHtml
 src/styles.css
@@ -41,11 +42,12 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
 ### 書籍頁
 - 上方是立在層板上的大書封，牆面帶一點該書的布色：書封、書名、原文書名、作者（原文名）、年代、原文語言、難度、章數。
 - 動作：狀態按鈕（想讀／在讀／讀完，再按一次取消）、「去借這本」跳到借閱區。
-- 四個分頁（sticky）：**導讀**、**章節**、**重點**、**借閱**。左右方向鍵可切換，用 role=tablist。
+- 五個分頁（sticky）：**導讀**、**章節**、**重點**、**借閱**、**收聽**。左右方向鍵可切換，用 role=tablist。
   - 導讀：oneLiner 大字；導讀（guide）；理念（philosophy）；適合誰；怎麼讀；爭議與限制；相關書（可點書脊）。
   - 章節：先顯示 `structureNote` 和目錄來源標示（verified →「目錄已比對來源」附連結；partial →「部分章名已比對來源，其餘憑背景知識整理」附連結；recalled →「目錄憑背景知識整理，章名可能與你借到的版本不同」）；`grouped` 時註明「合併呈現」；`spoiler` 時頂端提醒「以下會透露情節」。依 `part` 分組，手風琴列出每章：章次、章名、原文章名、outline、points。有「全部展開／收合」。每章可打勾「讀過了」，頂端顯示進度條。提供章內上一章／下一章。
   - 重點：keyPoints 編列清單；concepts 名詞表；「複製重點」按鈕。
   - 借閱：索書提示「多半在 570 類書架，實際索書號以館藏查詢為準」（classNo 為 null 就略過）；各圖書館按鈕依 group 分區：圖書館館藏、電子書、全球書目；`publicDomain` 且有 fullText 時最上面放「免費全文」。連結是一般 `<a target="_blank" rel="noopener">`。查詢字串：`title` 用中文書名，`title-author` 用書名＋作者，`original` 用原文書名（沒有就用中文書名）。
+  - 收聽：只有列在 `data/podcasts/index.json` 的書才會 lazy-load `data/podcasts/<id>.json`，避免其餘書籍出現 404；有 `audio`（HTTPS 預錄檔）時走 `<audio>`，沒有或載入失敗則自動退回 `speechSynthesis` 朗讀，支援倍速、段落與逐行點擊跳轉、進度記憶（`audioPos`）及 Media Session 鎖屏控制。
 - 頁尾：我的筆記（textarea，自動儲存）。
 - 每本書頁尾標示：「大綱由 AI 依公開資料與背景知識撰寫，非原書內容；引用前請查閱原書。」
 

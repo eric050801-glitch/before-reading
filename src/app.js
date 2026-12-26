@@ -2,6 +2,7 @@
 import { catalog, loadCatalog } from './data.js';
 import * as store from './store.js';
 import { fitSpines, toast, copyText } from './ui.js';
+import { initPlayer } from './player.js';
 import * as home from './views/home.js';
 import * as book from './views/book.js';
 import * as search from './views/search.js';
@@ -147,6 +148,7 @@ async function start() {
   try { history.scrollRestoration = 'manual'; } catch { /* 不支援就算了 */ }
   store.load();
   applySettings();
+  initPlayer();
   loadFonts();
   try { await loadCatalog(); } catch {
     main.innerHTML = '<div class="wrap empty"><p>書目載不下來。請確認網路後重新整理。</p><p><button type="button" class="btn" id="retry">再試一次</button></p></div>';

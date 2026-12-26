@@ -64,6 +64,19 @@ async function loadArray(name, path, ok) {
 export const loadJournals = () => loadArray('journals', 'data/journals.json', (j) => typeof j.name === 'string');
 export const loadDigests = () => loadArray('digests', 'data/digests.json', (d) => typeof d.title === 'string' && Array.isArray(d.items));
 
+// Podcast 講稿索引與單本講稿（只有收錄在索引裡的書才會去抓，避免多餘 404）
+export async function loadPodcastIndex() {
+  try {
+    const idx = inline().podcastIndex ?? await getJson('data/podcasts/index.json');
+    return idx && typeof idx.podcasts === 'object' ? idx : null;
+  } catch { return null; }
+}
+export async function loadPodcast(id) {
+  try {
+    return inline().podcasts?.[id] ?? await getJson(`data/podcasts/${encodeURIComponent(id)}.json`);
+  } catch { return null; }
+}
+
 export function normalize(s) {
   return String(s ?? '').normalize('NFKC').toLowerCase().replace(/臺/g, '台').replace(/[\s\p{P}\p{S}]/gu, '');
 }

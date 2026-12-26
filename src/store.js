@@ -5,7 +5,8 @@ const KEY = 'duqian.v1';
 export const STATUSES = { want: '想讀', reading: '在讀', done: '讀完' };
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,80}$/i;
 
-const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, owned: {}, settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [] } });
+const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, owned: {}, audioPos: {}, settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [], audioRate: 1 } });
+export const AUDIO_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const str = (v, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '');
 const validId = (id) => ID_RE.test(id) && !(id in Object.prototype);
@@ -35,12 +36,22 @@ function clean(raw) {
   each(raw.owned, (id, v) => {
     if (isObj(v)) s.owned[id] = { place: str(v.place, 80).trim(), copy: str(v.copy, 200).trim(), why: str(v.why, 400).trim(), updatedAt: Number(v.updatedAt) || 0 };
   });
+  each(raw.audioPos, (id, v) => {
+    if (!isObj(v)) return;
+    s.audioPos[id] = {
+      sec: Math.max(0, Number(v.sec) || 0),
+      section: Math.max(0, Math.floor(Number(v.section) || 0)),
+      line: Math.max(0, Math.floor(Number(v.line) || 0)),
+      updatedAt: Number(v.updatedAt) || 0,
+    };
+  });
   const t = isObj(raw.settings) ? raw.settings : {};
   const pick = (k, allowed) => { if (allowed.includes(t[k])) s.settings[k] = t[k]; };
   pick('fontSize', ['small', 'normal', 'large']);
   pick('theme', ['system', 'light', 'dark']);
   pick('view', ['spine', 'list']);
   pick('sort', ['title', 'year', 'difficulty']);
+  pick('audioRate', AUDIO_RATES);
   if (Array.isArray(t.favorites)) s.settings.favorites = [...new Set(t.favorites.filter((x) => typeof x === 'string' && validId(x)))].slice(0, 50);
   return s;
 }
@@ -88,6 +99,19 @@ export function setRead(id, index, on) {
 export const note = (id) => state.notes[id] ?? '';
 export function setNote(id, text) {
   if (text) state.notes[id] = text; else delete state.notes[id];
+  save();
+}
+
+export const audioPos = (id) => (Object.hasOwn(state.audioPos, id) ? state.audioPos[id] : null);
+export function setAudioPos(id, pos) {
+  if (!validId(id)) return;
+  if (!pos) delete state.audioPos[id];
+  else state.audioPos[id] = {
+    sec: Math.max(0, Number(pos.sec) || 0),
+    section: Math.max(0, Math.floor(Number(pos.section) || 0)),
+    line: Math.max(0, Math.floor(Number(pos.line) || 0)),
+    updatedAt: Date.now(),
+  };
   save();
 }
 
@@ -145,6 +169,7 @@ export function importText(text) {
   }
   for (const [id, v] of Object.entries(inc.lists)) if (!state.lists[id] || v.updatedAt > state.lists[id].updatedAt) state.lists[id] = v;
   for (const [id, v] of Object.entries(inc.owned)) if (!state.owned[id] || v.updatedAt > state.owned[id].updatedAt) state.owned[id] = v;
+  for (const [id, v] of Object.entries(inc.audioPos)) if (!state.audioPos[id] || v.updatedAt > state.audioPos[id].updatedAt) state.audioPos[id] = v;
   for (const [id, v] of Object.entries(inc.progress)) state.progress[id] = [...new Set([...readChapters(id), ...v])];
   for (const [id, v] of Object.entries(inc.notes)) {
     const old = state.notes[id];

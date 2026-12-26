@@ -25,7 +25,8 @@ jobs:
       - name: 書目索引必須和書籍資料一致
         run: |
           node scripts/build-index.mjs
-          git diff --exit-code data/index.json
+          node scripts/build-podcasts.mjs
+          git diff --exit-code data/index.json data/podcasts/index.json
       - name: 只打包 App 需要的檔案
         run: |
           mkdir _site
