@@ -74,7 +74,8 @@ function guideTab(b) {
 function chaptersTab(b) {
   const read = store.readChapters(b.id);
   const status = b.toc?.status;
-  const source = status !== 'recalled' && httpsUrl(b.toc?.source);
+  const httpUrl = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : null; } catch { return null; } };
+  const source = status !== 'recalled' && httpUrl(b.toc?.source);
   const link = source ? `（<a href="${esc(source)}" target="_blank" rel="noopener">查看</a>）` : '';
   const against = b.toc?.edition ? `原書${esc(b.toc.edition)}` : '來源';
   const tocLine = (b.custom ? '這份大綱是你貼上的。' : '') + (status === 'verified' ? `目錄已比對${against}${link}`

@@ -51,8 +51,11 @@ let persistent = true;
 export function load() {
   try {
     const text = globalThis.localStorage.getItem(KEY);
-    if (text) state = clean(JSON.parse(text));
-    else { globalThis.localStorage.setItem(KEY, JSON.stringify(state)); }
+    if (text) {
+      try { state = clean(JSON.parse(text)); } catch { state = blank(); }
+    } else {
+      globalThis.localStorage.setItem(KEY, JSON.stringify(state));
+    }
   } catch { persistent = false; }
 }
 

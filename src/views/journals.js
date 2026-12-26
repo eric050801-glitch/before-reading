@@ -78,7 +78,7 @@ export async function render(el, id, ctx, kind) {
   const item = kind === 'digest' ? digests?.find((d) => d.id === id) : id ? journals?.find((j) => j.id === id) : null;
   const back = '<button type="button" class="page-back" data-act="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>返回</button>';
   let body;
-  if (!journals) body = '<h1 class="page">期刊與雜誌</h1><p class="warn">期刊資料暫時載不到，可能是沒有網路。</p><button type="button" class="btn" data-act="retry">再試一次</button>';
+  if (kind === 'digest' ? !digests : !journals) body = '<h1 class="page">期刊與雜誌</h1><p class="warn">期刊資料暫時載不到，可能是沒有網路。</p><button type="button" class="btn" data-act="retry">再試一次</button>';
   else if (id && !item) body = '<h1 class="page">期刊與雜誌</h1><p>找不到這個項目。</p><a class="btn" href="#journals">看全部刊物</a>';
   else body = !id ? index(journals, digests ?? []) : kind === 'digest' ? digest(item) : single(item, digests ?? []);
   document.title = `${item?.title ?? item?.name ?? '期刊與雜誌'}｜讀前`;

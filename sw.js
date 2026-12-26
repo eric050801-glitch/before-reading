@@ -1,5 +1,5 @@
 // 離線快取。改版時把 VERSION 加一，舊快取會清掉。
-const VERSION = 'v7';
+const VERSION = 'v8';
 // GitHub Pages 同一網域下可能有別的 App，只能清自己前綴的快取
 const PREFIX = 'duqian-';
 const SHELL = `${PREFIX}shell-${VERSION}`;
@@ -70,7 +70,7 @@ self.addEventListener('message', (event) => {
     for (const id of event.data.ids) {
       if (!/^[a-z0-9-]+$/.test(id)) continue;
       const file = `data/books/${id}.json`;
-      if (!(await cache.match(file))) await cache.add(file).catch(() => {});
+      if (!(await cache.match(file))) await cache.add(new Request(file, { cache: 'reload' })).catch(() => {});
     }
   })());
 });

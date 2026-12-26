@@ -24,7 +24,7 @@ let themeSet = false;
 
 const parse = () => {
   const name = fallbackRoute || location.hash.slice(1);
-  return /^(book|list|journal|digest)-[a-z0-9-]+$/i.test(name) || Object.hasOwn(views, name) ? name : 'shelf';
+  return /^(book|list|journal|digest)-[a-zA-Z0-9-]+$/.test(name) || Object.hasOwn(views, name) ? name : 'shelf';
 };
 // 沙盒裡 history 可能不能用，全部包起來
 const entry = () => { try { return history.state?.key ? history.state : null; } catch { return null; } };

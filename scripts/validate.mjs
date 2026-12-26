@@ -63,7 +63,7 @@ for (const id of ids) {
   if (b.fullText?.length && !b.publicDomain) err('非公有領域不可放 fullText');
   if (!['verified', 'partial', 'recalled'].includes(b.toc?.status)) err('toc.status 要是 verified、partial 或 recalled');
   if (b.toc?.edition !== undefined && !isText(b.toc.edition)) err('toc.edition 要是非空文字');
-  if (['verified', 'partial'].includes(b.toc?.status) && !/^https?:\/\//.test(b.toc?.source ?? '') && !isText(b.toc?.edition)) err('verified、partial 必須附來源網址，或寫明比對的是原書哪一版');
+  if (['verified', 'partial'].includes(b.toc?.status) && !/^https?:\/\/\S+$/.test(b.toc?.source ?? '') && !isText(b.toc?.edition)) err('verified、partial 必須附來源網址，或寫明比對的是原書哪一版');
 
   const { originalTitle, authorOriginal, altTitles, fullText, toc, ...rest } = b;
   const prose = JSON.stringify({ ...rest, chapters: b.chapters?.map(({ originalTitle: _, ...c }) => c) });

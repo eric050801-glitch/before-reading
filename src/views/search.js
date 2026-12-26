@@ -27,7 +27,11 @@ const sameBook = (a, b) => normalize(a.title) === normalize(b.title) && normaliz
 
 export function render(el, _id, ctx) {
   const pool = () => [...catalog.books, ...store.customBooks().map((c) => ({ ...c.outline, ...c }))];
-  const langs = [...new Set(pool().map((b) => b.language).filter(Boolean))];
+  const books = pool();
+  const langs = [...new Set(books.map((b) => b.language).filter(Boolean))];
+  const cats = catalog.categories.filter((c) => books.some((b) => b.category === c.id));
+  if (state.lang && !langs.includes(state.lang)) state.lang = '';
+  if (state.cat && !cats.some((c) => c.id === state.cat || c.group === state.cat)) state.cat = '';
   el.innerHTML = `<div class="wrap narrow">
     <h1 class="page">找書</h1>
     <form role="search" id="search-form"><label class="sr" for="q">搜尋書名、作者或主題</label>
@@ -35,7 +39,7 @@ export function render(el, _id, ctx) {
     <div class="filters">
       <label class="sr" for="f-lang">語言</label><select id="f-lang" data-f="lang">${options(langs.map((l) => [l, l]), state.lang, '語言')}</select>
       <label class="sr" for="f-diff">難度</label><select id="f-diff" data-f="difficulty">${options(Object.entries(DIFFICULTY), state.difficulty, '難度')}</select>
-      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat"><option value="">分類</option>${categoryOptions(catalog.categories.filter((c) => pool().some((b) => b.category === c.id)), state.cat, true)}</select>
+      <label class="sr" for="f-cat">分類</label><select id="f-cat" data-f="cat"><option value="">分類</option>${categoryOptions(cats, state.cat, true)}</select>
     </div>
     <p class="note" id="count" aria-live="polite"></p><ul class="rows" id="results"></ul>
     <section class="online"><h2>上網找更多書</h2><p class="note">查 Open Library 和 Google Books 的書目，找到後可以加進書單。</p>

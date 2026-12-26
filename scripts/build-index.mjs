@@ -29,6 +29,6 @@ books.sort((a, b) => rank(a.category) - rank(b.category) || (a.id < b.id ? -1 : 
 const lines = books.map((b) => JSON.stringify(b)).join(',\n');
 const generated = crypto.createHash('sha1').update(lines).digest('hex').slice(0, 12);
 const text = `{"generated":"${generated}","books":[\n${lines}\n]}\n`;
-if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) fs.writeFileSync(out, text);
+if (failed) { process.exitCode = 1; }
+else if (!fs.existsSync(out) || fs.readFileSync(out, 'utf8') !== text) fs.writeFileSync(out, text);
 console.log(`data/index.json：${books.length} 本`);
-if (failed) process.exitCode = 1;

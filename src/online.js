@@ -33,12 +33,14 @@ export async function latestArticles(issn, signal) {
   if (articles.has(issn)) return articles.get(issn);
   const today = new Date().toISOString().slice(0, 10);
   const d = await getJson(`https://api.crossref.org/journals/${encodeURIComponent(issn)}/works?filter=type:journal-article,until-pub-date:${today}&sort=published&order=desc&rows=50&select=DOI,title,published,volume,issue`, signal, 30000);
+  const decode = (s) => new DOMParser().parseFromString(s, 'text/html').documentElement.textContent ?? '';
   const items = (d.message?.items ?? []).map((x) => ({
-    // 標題裡會夾 <i>、<sub> 之類的標記
-    title: String(x.title?.[0] ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(),
+    // 標題裡會夾 <i>、<sub> 之類的標記與 HTML 實體
+    title: decode(String(x.title?.[0] ?? '').replace(/<[^>]*>/g, '')).replace(/\s+/g, ' ').trim(),
     date: (x.published?.['date-parts']?.[0] ?? []).map((n) => String(n).padStart(2, '0')).join('-'),
-    volume: x.volume, issue: x.issue, url: `https://doi.org/${encodeURI(String(x.DOI ?? ''))}`,
-  })).filter((x) => x.title && !NOISE.test(x.title)).slice(0, 30);
+    volume: x.volume, issue: x.issue,
+    url: x.DOI ? `https://doi.org/${String(x.DOI).split('/').map(encodeURIComponent).join('/')}` : '',
+  })).filter((x) => x.title && x.url && !NOISE.test(x.title)).slice(0, 30);
   articles.set(issn, items);
   return items;
 }
