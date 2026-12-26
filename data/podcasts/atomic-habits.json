@@ -6,16 +6,16 @@
     {
       "id": "A",
       "name": "小安",
-      "voice": "zh-TW-HsiaoChenNeural"
+      "voice": "Aoede"
     },
     {
       "id": "B",
       "name": "小宇",
-      "voice": "zh-TW-HsiaoYuNeural"
+      "voice": "Puck"
     }
   ],
   "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/atomic-habits.mp3",
-  "durationSec": 942,
+  "durationSec": 782,
   "sections": [
     {
       "title": "開場：為什麼目標大家都一樣，結果卻差這麼多？",
@@ -45,7 +45,7 @@
     },
     {
       "title": "基礎三章：潛伏期、身分認同與四步驟迴路",
-      "startSec": 115,
+      "startSec": 99,
       "lines": [
         {
           "speaker": "B",
@@ -71,7 +71,7 @@
     },
     {
       "title": "第一與第二法則：讓提示顯眼、讓行動有吸引力",
-      "startSec": 264,
+      "startSec": 222,
       "lines": [
         {
           "speaker": "A",
@@ -101,7 +101,7 @@
     },
     {
       "title": "第三與第四法則：降低阻力、讓當下就有感",
-      "startSec": 453,
+      "startSec": 378,
       "lines": [
         {
           "speaker": "A",
@@ -135,7 +135,7 @@
     },
     {
       "title": "進階三章與實證檢視：天賦、金髮女孩原則與書的限制",
-      "startSec": 667,
+      "startSec": 555,
       "lines": [
         {
           "speaker": "B",
@@ -165,7 +165,7 @@
     },
     {
       "title": "總結：這本書值得借嗎？怎麼用最划算？",
-      "startSec": 848,
+      "startSec": 707,
       "lines": [
         {
           "speaker": "B",

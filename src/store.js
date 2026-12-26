@@ -5,8 +5,9 @@ const KEY = 'duqian.v1';
 export const STATUSES = { want: '想讀', reading: '在讀', done: '讀完' };
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,80}$/i;
 
-const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, owned: {}, audioPos: {}, settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [], audioRate: 1 } });
+const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, owned: {}, audioPos: {}, settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [], audioRate: 1, audioLang: 'zh' } });
 export const AUDIO_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
+export const AUDIO_LANGS = ['zh', 'en'];
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const str = (v, max = 300) => (typeof v === 'string' ? v.slice(0, max) : '');
 const validId = (id) => ID_RE.test(id) && !(id in Object.prototype);
@@ -52,6 +53,7 @@ function clean(raw) {
   pick('view', ['spine', 'list']);
   pick('sort', ['title', 'year', 'difficulty']);
   pick('audioRate', AUDIO_RATES);
+  pick('audioLang', AUDIO_LANGS);
   if (Array.isArray(t.favorites)) s.settings.favorites = [...new Set(t.favorites.filter((x) => typeof x === 'string' && validId(x)))].slice(0, 50);
   return s;
 }
@@ -102,11 +104,16 @@ export function setNote(id, text) {
   save();
 }
 
-export const audioPos = (id) => (Object.hasOwn(state.audioPos, id) ? state.audioPos[id] : null);
-export function setAudioPos(id, pos) {
-  if (!validId(id)) return;
-  if (!pos) delete state.audioPos[id];
-  else state.audioPos[id] = {
+const posKey = (id, lang) => (lang === 'en' ? `${id}--en` : id);
+export const audioPos = (id, lang = 'zh') => {
+  const k = posKey(id, lang);
+  return Object.hasOwn(state.audioPos, k) ? state.audioPos[k] : null;
+};
+export function setAudioPos(id, pos, lang = 'zh') {
+  const k = posKey(id, lang);
+  if (!validId(k)) return;
+  if (!pos) delete state.audioPos[k];
+  else state.audioPos[k] = {
     sec: Math.max(0, Number(pos.sec) || 0),
     section: Math.max(0, Math.floor(Number(pos.section) || 0)),
     line: Math.max(0, Math.floor(Number(pos.line) || 0)),

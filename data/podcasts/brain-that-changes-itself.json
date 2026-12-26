@@ -6,16 +6,16 @@
     {
       "id": "A",
       "name": "小安",
-      "voice": "zh-TW-HsiaoChenNeural"
+      "voice": "Aoede"
     },
     {
       "id": "B",
       "name": "小宇",
-      "voice": "zh-TW-HsiaoYuNeural"
+      "voice": "Puck"
     }
   ],
   "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/brain-that-changes-itself.mp3",
-  "durationSec": 978,
+  "durationSec": 820,
   "sections": [
     {
       "title": "開場：打破「大腦長大就定型」的百年假設",
@@ -49,7 +49,7 @@
     },
     {
       "title": "功能可以搬家：感覺替代與皮質地圖的爭奪戰",
-      "startSec": 125,
+      "startSec": 102,
       "lines": [
         {
           "speaker": "A",
@@ -83,7 +83,7 @@
     },
     {
       "title": "中風復健、想像力練習，與大腦極端的代償力",
-      "startSec": 322,
+      "startSec": 270,
       "lines": [
         {
           "speaker": "B",
@@ -117,7 +117,7 @@
     },
     {
       "title": "可塑性的暗面：疼痛、強迫症與偏好如何卡住",
-      "startSec": 520,
+      "startSec": 440,
       "lines": [
         {
           "speaker": "A",
@@ -151,7 +151,7 @@
     },
     {
       "title": "批評與保留：哪些很扎實，哪些推論跑太快？",
-      "startSec": 712,
+      "startSec": 604,
       "lines": [
         {
           "speaker": "B",
@@ -177,7 +177,7 @@
     },
     {
       "title": "總結：適合誰讀、跟其他書怎麼配？",
-      "startSec": 858,
+      "startSec": 721,
       "lines": [
         {
           "speaker": "A",

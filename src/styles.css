@@ -359,6 +359,9 @@ legend { font-weight: 600; margin-bottom: 6px; }
 /* 語音收聽分頁與底部浮動播放器 */
 .actions .listen-btn { flex: 0 1 auto; min-height: 50px; border-radius: 25px; white-space: nowrap; }
 .listen-hero { background: var(--sunk); border-radius: var(--r); padding: 16px 18px; margin-bottom: 1.8rem; }
+.listen-lang { display: inline-flex; padding: 3px; border-radius: 25px; background: var(--pill); margin-bottom: 12px; }
+.listen-lang button { min-width: 82px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: none; color: var(--ink2); font-size: max(14px, .9rem); }
+.listen-lang button[aria-pressed="true"] { background: var(--pill-on); color: var(--accent); font-weight: 700; box-shadow: 0 1px 3px rgba(var(--shade), .2); }
 .listen-kind { margin: 0 0 6px; font-weight: 700; color: var(--accent); font-size: max(14px, .95rem); }
 .listen-hero .note { margin: 0 0 12px; }
 .listen-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -376,6 +379,7 @@ legend { font-weight: 600; margin-bottom: 6px; }
 .tx-section.is-playing h3 { color: var(--accent); }
 .tx-turns { display: flex; flex-direction: column; gap: 6px; }
 .turn { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 44px; background: none; border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; text-align: left; line-height: 1.7; max-width: 38em; }
+.turn.lang-en { line-height: 1.65; }
 .turn b { font-size: max(13px, .82rem); color: var(--accent); }
 .turn.speaker-B b { color: var(--ink2); }
 .turn.is-playing { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }

@@ -3,7 +3,9 @@ import * as store from './store.js';
 import { esc, httpsUrl, toast } from './ui.js';
 
 const CHARS_PER_SEC = 4.2; // 台灣中文口語約 250 字/分
-const MAX_TTS_CHUNK = 120;
+const WORDS_PER_SEC = 2.6; // 英文 Podcast 約 155 words/min
+const MAX_TTS_CHUNK_ZH = 120;
+const MAX_TTS_CHUNK_EN = 220;
 
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor" stroke="none"/></svg>';
 const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></svg>';
@@ -18,11 +20,13 @@ let playToken = 0;
 let lastSaveAt = 0;
 let initialized = false;
 let zhVoices = [];
+let enVoices = [];
 
 const state = {
   active: false,
   playing: false,
   mode: 'tts', // 'audio' | 'tts'
+  lang: 'zh', // 'zh' | 'en'
   book: null,
   script: null,
   hasAudio: false,
@@ -57,14 +61,23 @@ export function formatTime(sec) {
   return `${m}:${String(r).padStart(2, '0')}`;
 }
 
+function textDurationSec(text, lang) {
+  const s = String(text ?? '').trim();
+  if (!s) return 0;
+  if (lang === 'en') return s.split(/\s+/).length / WORDS_PER_SEC + 0.3;
+  return [...s].length / CHARS_PER_SEC + 0.35;
+}
+
 export function estimateDurationSec(script) {
   if (!script?.sections?.length) return 0;
   if (Number.isInteger(script.durationSec) && script.durationSec > 0) return script.durationSec;
-  let chars = 0;
+  const lang = script.lang === 'en' ? 'en' : 'zh';
+  let elapsed = 0;
   for (const s of script.sections) {
-    for (const l of s.lines ?? []) chars += [...(l.text ?? '')].length;
+    for (const l of s.lines ?? []) elapsed += textDurationSec(l.text, lang);
+    elapsed += 0.8;
   }
-  return Math.max(10, Math.round(chars / CHARS_PER_SEC + script.sections.length * 1.2));
+  return Math.max(10, Math.round(elapsed));
 }
 
 // 把既有書籍大綱串接成自然口語轉場的講稿，全站 626 本立刻能聽
@@ -146,17 +159,22 @@ function refreshVoices() {
     const all = synth.getVoices() ?? [];
     zhVoices = all.filter((v) => /zh[-_](TW|Hant)/i.test(v.lang))
       .concat(all.filter((v) => /^zh/i.test(v.lang) && !/zh[-_](TW|Hant)/i.test(v.lang)));
-  } catch { zhVoices = []; }
+    enVoices = all.filter((v) => /en[-_]US/i.test(v.lang))
+      .concat(all.filter((v) => /^en/i.test(v.lang) && !/en[-_]US/i.test(v.lang)));
+  } catch { zhVoices = []; enVoices = []; }
 }
 
-function splitChunks(text) {
+function splitChunks(text, lang = 'zh') {
   const s = String(text ?? '').trim();
-  if ([...s].length <= MAX_TTS_CHUNK) return s ? [s] : [];
-  const parts = s.match(/[^。！？；\n]+[。！？；\n]?/g) ?? [s];
+  const maxLen = lang === 'en' ? MAX_TTS_CHUNK_EN : MAX_TTS_CHUNK_ZH;
+  if ([...s].length <= maxLen) return s ? [s] : [];
+  const parts = lang === 'en'
+    ? (s.match(/[^.!?;]+[.!?;]?\s*/g) ?? [s])
+    : (s.match(/[^。！？；\n]+[。！？；\n]?/g) ?? [s]);
   const out = [];
   let buf = '';
   for (const part of parts) {
-    if ([...buf].length + [...part].length > MAX_TTS_CHUNK && buf) {
+    if ([...buf].length + [...part].length > maxLen && buf) {
       out.push(buf.trim());
       buf = part;
     } else {
@@ -167,9 +185,9 @@ function splitChunks(text) {
   // 萬一有超長無標點句子，硬切
   return out.flatMap((c) => {
     const arr = [...c];
-    if (arr.length <= MAX_TTS_CHUNK) return [c];
+    if (arr.length <= maxLen) return [c];
     const sliced = [];
-    for (let i = 0; i < arr.length; i += MAX_TTS_CHUNK) sliced.push(arr.slice(i, i + MAX_TTS_CHUNK).join(''));
+    for (let i = 0; i < arr.length; i += maxLen) sliced.push(arr.slice(i, i + maxLen).join(''));
     return sliced;
   });
 }
@@ -186,13 +204,14 @@ function sectionAtSec(script, sec) {
 
 function estimateSecAt(script, sIdx, lIdx) {
   const sections = script?.sections ?? [];
+  const lang = script?.lang === 'en' ? 'en' : 'zh';
   let sec = 0;
   for (let i = 0; i < sIdx && i < sections.length; i++) {
-    for (const l of sections[i].lines ?? []) sec += [...(l.text ?? '')].length / CHARS_PER_SEC + 0.35;
+    for (const l of sections[i].lines ?? []) sec += textDurationSec(l.text, lang);
     sec += 0.8;
   }
   const cur = sections[sIdx]?.lines ?? [];
-  for (let j = 0; j < lIdx && j < cur.length; j++) sec += [...(cur[j].text ?? '')].length / CHARS_PER_SEC + 0.35;
+  for (let j = 0; j < lIdx && j < cur.length; j++) sec += textDurationSec(cur[j].text, lang);
   return Math.round(sec);
 }
 
@@ -205,7 +224,7 @@ function saveProgress(force = false) {
     sec: Math.floor(state.currentSec),
     section: state.sectionIndex,
     line: state.lineIndex,
-  });
+  }, state.lang);
 }
 
 function updateMediaSession() {
@@ -214,10 +233,11 @@ function updateMediaSession() {
     if (!ms || !state.active || !state.book) return;
     if (typeof globalThis.MediaMetadata === 'function') {
       const sec = state.script?.sections?.[state.sectionIndex];
+      const isEn = state.lang === 'en';
       ms.metadata = new MediaMetadata({
-        title: sec?.title ? `${state.book.title}｜${sec.title}` : state.book.title,
-        artist: state.book.author || '讀前說書',
-        album: state.script?.format === 'dialogue' ? '讀前說書（雙人 Podcast）' : '讀前說書',
+        title: sec?.title ? `${isEn ? state.script.title : state.book.title}｜${sec.title}` : (isEn ? state.script.title : state.book.title),
+        artist: state.book.author || (isEn ? 'Before Reading' : '讀前說書'),
+        album: isEn ? 'Before Reading Podcast' : (state.script?.format === 'dialogue' ? '讀前說書（雙人 Podcast）' : '讀前說書'),
       });
     }
     ms.playbackState = state.playing ? 'playing' : 'paused';
@@ -283,20 +303,21 @@ function speakFrom(sIdx, lIdx) {
       emit();
     }
     const line = lines[li];
-    const chunks = splitChunks(line.text);
+    const chunks = splitChunks(line.text, state.lang);
     if (chunkIdx >= chunks.length) {
       playNext(si, li + 1, 0);
       return;
     }
     const utter = new SpeechSynthesisUtterance(chunks[chunkIdx]);
-    utter.lang = 'zh-TW';
+    const voices = state.lang === 'en' ? enVoices : zhVoices;
+    utter.lang = state.lang === 'en' ? 'en-US' : 'zh-TW';
     utter.rate = state.rate;
     if (line.speaker === 'B') {
-      if (zhVoices.length >= 2) utter.voice = zhVoices[1];
-      else if (zhVoices[0]) utter.voice = zhVoices[0];
-      utter.pitch = zhVoices.length >= 2 ? 1.0 : 0.94;
+      if (voices.length >= 2) utter.voice = voices[1];
+      else if (voices[0]) utter.voice = voices[0];
+      utter.pitch = voices.length >= 2 ? 1.0 : 0.94;
     } else {
-      if (zhVoices[0]) utter.voice = zhVoices[0];
+      if (voices[0]) utter.voice = voices[0];
       utter.pitch = line.speaker === 'A' ? 1.04 : 1.0;
     }
     utter.onend = () => {
@@ -362,15 +383,17 @@ function playAudioFrom(sec) {
   }
 }
 
-export function playBook(book, podcast = null, { forceMode = null, section = null, line = null, sec = null, resume = true } = {}) {
+export function playBook(book, podcast = null, { forceMode = null, section = null, line = null, sec = null, resume = true, lang = null } = {}) {
   if (!book) return;
   const script = podcast?.sections?.length ? podcast : buildFallbackScript(book);
+  const scriptLang = lang === 'en' || script.lang === 'en' ? 'en' : 'zh';
   const audioUrl = httpsUrl(script.audio);
   const hasAudio = !!audioUrl;
   const desiredMode = forceMode === 'tts' ? 'tts' : forceMode === 'audio' && hasAudio ? 'audio' : hasAudio ? 'audio' : 'tts';
 
-  const sameBook = state.active && state.book?.id === book.id && state.script?.fallback === script.fallback;
+  const sameBook = state.active && state.book?.id === book.id && state.lang === scriptLang && state.script?.fallback === script.fallback;
   state.active = true;
+  state.lang = scriptLang;
   state.book = { id: book.id, title: book.title, author: book.author ?? '' };
   state.script = script;
   state.hasAudio = hasAudio;
@@ -378,7 +401,7 @@ export function playBook(book, podcast = null, { forceMode = null, section = nul
   state.rate = store.settings().audioRate ?? 1;
   state.durationSec = estimateDurationSec(script);
 
-  const saved = resume && !sameBook && section === null && sec === null ? store.audioPos(book.id) : null;
+  const saved = resume && !sameBook && section === null && sec === null ? store.audioPos(book.id, scriptLang) : null;
   const startSec = sec ?? saved?.sec ?? (section !== null ? script.sections[section]?.startSec ?? 0 : 0);
   const startSection = section ?? saved?.section ?? sectionAtSec(script, startSec);
   const startLine = line ?? (section !== null ? 0 : saved?.line ?? 0);
@@ -500,6 +523,7 @@ function renderPlayer() {
   const maxSec = Math.max(1, Math.floor(state.durationSec));
   const curSec = Math.max(0, Math.min(Math.floor(state.currentSec), maxSec));
   const modeLabel = state.mode === 'audio' ? '預錄' : '朗讀';
+  const langLabel = state.lang === 'en' ? 'EN' : '中文';
   const existingRange = playerEl.querySelector('.player-range');
   // 拖曳進度條時只更新數字，避免重繪打斷拖曳手勢
   if (existingRange && document.activeElement === existingRange) return;
@@ -513,7 +537,7 @@ function renderPlayer() {
     <div class="player-row">
       <a class="player-meta" href="#book-${esc(state.book.id)}">
         <b class="serif">${esc(state.book.title)}</b>
-        <span>${esc(modeLabel)}・${esc(secTitle)}</span>
+        <span>${esc(langLabel)}・${esc(modeLabel)}・${esc(secTitle)}</span>
       </a>
       <div class="player-controls">
         <button type="button" class="icon-btn" data-p="back" aria-label="${state.mode === 'audio' ? '倒退 15 秒' : '上一段'}">${ICON_BACK15}</button>

@@ -71,10 +71,18 @@ export async function loadPodcastIndex() {
     return idx && typeof idx.podcasts === 'object' ? idx : null;
   } catch { return null; }
 }
-export async function loadPodcast(id) {
+export async function loadPodcast(id, lang = 'zh') {
   try {
-    return inline().podcasts?.[id] ?? await getJson(`data/podcasts/${encodeURIComponent(id)}.json`);
+    const file = lang === 'en' ? `${encodeURIComponent(id)}.en.json` : `${encodeURIComponent(id)}.json`;
+    const cacheKey = lang === 'en' ? `${id}.en` : id;
+    return inline().podcasts?.[cacheKey] ?? await getJson(`data/podcasts/${file}`);
   } catch { return null; }
+}
+export function podcastMeta(index, id, lang = 'zh') {
+  const entry = index?.podcasts?.[id];
+  if (!entry || typeof entry !== 'object') return null;
+  if ('zh' in entry || 'en' in entry) return entry[lang] ?? null;
+  return lang === 'zh' && entry.format ? entry : null;
 }
 
 export function normalize(s) {

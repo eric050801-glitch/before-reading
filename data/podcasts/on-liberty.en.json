@@ -1,0 +1,190 @@
+{
+  "id": "on-liberty",
+  "lang": "en",
+  "title": "On Liberty",
+  "format": "dialogue",
+  "hosts": [
+    {
+      "id": "A",
+      "name": "Maya",
+      "voice": "Aoede"
+    },
+    {
+      "id": "B",
+      "name": "Liam",
+      "voice": "Puck"
+    }
+  ],
+  "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/on-liberty.en.mp3",
+  "durationSec": 573,
+  "sections": [
+    {
+      "title": "Opening: Who Do We Need Protection From in a Democracy?",
+      "startSec": 0,
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Welcome back to Before Reading. I am Maya."
+        },
+        {
+          "speaker": "B",
+          "text": "And I am Liam. Today we are going back to 1859 for a remarkably short, razor-sharp classic of political philosophy: On Liberty by John Stuart Mill."
+        },
+        {
+          "speaker": "A",
+          "text": "Nineteenth-century British philosophy might sound dusty at first, until you notice we are still arguing Mill's exact questions every single week: online pile-ons, free speech boundaries, alcohol and sugar taxes, or laws justified as being for your own good."
+        },
+        {
+          "speaker": "B",
+          "text": "By the mid-1800s in Britain, Mill was no longer mostly worried about a tyrannical king throwing citizens in prison. His new worry was the tyranny of the majority. In a democracy, people assumed self-government automatically guaranteed liberty, overlooking how majorities can pressure everyone to conform through public opinion, custom, and law."
+        },
+        {
+          "speaker": "A",
+          "text": "Mill thought social tyranny can be even harder to escape than political force, because it reaches straight into the fine details of daily life: what you wear, how you speak, who you love, and what opinions you dare keep."
+        },
+        {
+          "speaker": "B",
+          "text": "So across five lean chapters, he defends one famous rule called the Harm Principle: the only valid reason society may coerce an adult against their will is to prevent harm to others. Not for their own good, not because they are wiser, just to prevent harm. Interestingly, as a utilitarian, Mill avoids appealing to abstract natural rights. He argues liberty brings better long-term consequences for humanity. As you read, keep asking: is he defending liberty as valuable in itself, or because it produces better outcomes?"
+        }
+      ]
+    },
+    {
+      "title": "Chapters 1 and 2: The Harm Principle and Free Speech",
+      "startSec": 97,
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "The book is wonderfully structured. Chapter one traces the history of liberty from checking rulers to checking majorities, introduces the Harm Principle, and names three essential domains: freedom of thought and speech, freedom of tastes and lifestyles, and freedom to associate with others."
+        },
+        {
+          "speaker": "B",
+          "text": "Then chapter two, Of the Liberty of Thought and Discussion, is arguably the most celebrated defense of free speech ever written. Mill runs a clean three-way thought experiment. Suppose a majority hates an opinion and wants to silence it. There are only three possibilities for that silenced view."
+        },
+        {
+          "speaker": "A",
+          "text": "Possibility one: the silenced view might be right. Silencing it assumes we are infallible. Mill reminds us that confident majorities get things terribly wrong; both Socrates and Jesus were condemned by the majorities of their own time. Suppressing dissent shuts down our only reliable chance to correct errors."
+        },
+        {
+          "speaker": "B",
+          "text": "Possibility two: even if the minority view is completely false and our consensus is completely true, silencing it still hurts us. Without active challenge, a true belief stops being understood and decays into dead dogma, something everyone repeats without knowing why. When a sharp critic finally arrives, people who only memorized the slogan fold immediately."
+        },
+        {
+          "speaker": "A",
+          "text": "Possibility three is the most common in real life: both sides hold a piece of the truth. Only through collision and comparison can we fill in each other's blind spots. That leads to Mill's unforgettable warning: someone who knows only their own side of the case knows little of that. To truly understand your position, you should be able to state your opponent's strongest argument."
+        },
+        {
+          "speaker": "B",
+          "text": "That hits painfully close to home in the age of social media echo chambers. Even so, Mill was not defending speech with zero context. His classic distinction says you may publish an article accusing corn dealers of starving the poor, yet you may not shout that exact accusation directly to an angry mob gathered outside the corn dealer's house, because that immediately triggers harm."
+        }
+      ]
+    },
+    {
+      "title": "Chapter 3: Individuality as Well-Being and Social Experiment",
+      "startSec": 212,
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Chapter three moves from ideas to action: Of Individuality, as One of the Elements of Well-Being. Actions cannot be as unrestricted as opinions, Mill admits, yet wherever we do not harm others, people deserve room to live in their own way."
+        },
+        {
+          "speaker": "B",
+          "text": "He uses a memorable metaphor: human nature is not a machine built after a blueprint, it is a tree that must grow and develop itself. If you only follow custom and expectations without exercising judgment, preference, or feeling, those human capacities shrink like unused muscles."
+        },
+        {
+          "speaker": "A",
+          "text": "Individuality is therefore not flashy decoration; it is part of happiness itself. And it serves the public too. Mill worried that modern mass society pushes everyone to read the same papers, chase the same fashions, and think the same thoughts."
+        },
+        {
+          "speaker": "B",
+          "text": "In that landscape, even eccentric people provide real value. Their unconventional lives act as experiments in living, breaking the spell of mindless conformity and showing the rest of us alternative paths that might actually work. A society terrified of oddballs soon runs out of energy for progress."
+        }
+      ]
+    },
+    {
+      "title": "Chapter 4: Does Anything Truly Affect Only Yourself?",
+      "startSec": 280,
+      "lines": [
+        {
+          "speaker": "A",
+          "text": "Right on cue comes the sharpest objection anyone raises against Mill, and he meets it head-on in chapter four. Nobody lives in a vacuum, right? If someone drinks heavily, gambles away savings, or wrecks their health, surely their family and society end up paying the price."
+        },
+        {
+          "speaker": "B",
+          "text": "Mill does not pretend otherwise. His move is to isolate exactly what deserves punishment. If a reckless spender cannot pay his debts, punish the unpaid debt, not the lifestyle of spending. If a police officer gets drunk while on duty, punish the breach of duty, not drinking privately at home."
+        },
+        {
+          "speaker": "A",
+          "text": "So the border between self-regarding and other-regarding conduct is not whether someone feels annoyed or saddened by your choices. The real line is whether you violate a specific right or fail a clear obligation owed to others."
+        },
+        {
+          "speaker": "B",
+          "text": "Mill also adds a pointed observation: society already gets an entire childhood and youth to educate and guide people. If it waits until adulthood and still tries to police private habits with punishment, it is largely confessing its own education fell short. Pointing to temperance campaigns and Sunday closing laws, he shows how easily majorities confuse personal or religious taste with universal morality."
+        },
+        {
+          "speaker": "A",
+          "text": "Crucially, non-interference never means cold indifference. If a friend is wrecking their life, you are completely free to warn them, express disapproval, or step back from the friendship. You just do not get to haul them into court to make them live your way. Natural social consequences already carry immense weight."
+        }
+      ]
+    },
+    {
+      "title": "Chapter 5, Gray Areas, and Colonial Blind Spots",
+      "startSec": 368,
+      "lines": [
+        {
+          "speaker": "B",
+          "text": "In chapter five, Applications, Mill stress-tests his principle on real cases. Trade counts as social conduct, so governments may regulate it in principle, though he argues free trade usually performs better. Poisons can require buyer registration and warning labels to prevent harm without banning legitimate uses outright."
+        },
+        {
+          "speaker": "A",
+          "text": "My favorite puzzle is voluntary slavery: can a free adult sign a contract selling themselves into slavery? Mill says no. Freedom exists to preserve a person's ongoing capacity to choose and revise their life. Using freedom once to permanently abolish future freedom defeats the principle itself."
+        },
+        {
+          "speaker": "B",
+          "text": "His stance on schooling still sparks debate today. The state should require children to receive an education, because denying schooling harms their future capacities. Yet the state should not hold a monopoly over what is taught, molding every child into one official template; diverse schools should compete while exams check baseline knowledge."
+        },
+        {
+          "speaker": "A",
+          "text": "He closes with a stark caution: even an efficient, well-meaning government that does everything for its citizens eventually shrinks them, draining away their ability to organize and solve problems for themselves. A state that dwarfs its people cannot accomplish great things with them."
+        },
+        {
+          "speaker": "B",
+          "text": "Still, we have to examine On Liberty's serious weaknesses. First, defining harm turns messy fast. Do severe insults, emotional distress, or indirect healthcare costs count as harm? Stretch the word wide enough and the Harm Principle can accidentally justify almost any restriction."
+        },
+        {
+          "speaker": "A",
+          "text": "Second, and impossible to ignore today, is who Mill excludes. Excluding young children makes intuitive sense to most readers. Excluding what he called backward societies, suggesting benevolent despotism was needed to guide their progress, reflects blatant nineteenth-century imperial bias. Mill spent decades working for the British East India Company, and modern readers rightly read that shadow directly rather than brushing past it."
+        }
+      ]
+    },
+    {
+      "title": "Verdict: Why Mill Still Matters Today",
+      "startSec": 481,
+      "lines": [
+        {
+          "speaker": "B",
+          "text": "So who should pick up On Liberty today?"
+        },
+        {
+          "speaker": "A",
+          "text": "Anyone interested in free speech, online shaming, public health regulation, or laws framed as protecting people from themselves. As political philosophy classics go, it is remarkably short, crystal clear, and light on jargon, making it an ideal first original text."
+        },
+        {
+          "speaker": "B",
+          "text": "If you are tight on time, read the second half of chapter one and all of chapter two first. Then dip into chapter five's cases and test your own consistency against modern debates: platform moderation, helmet mandates, assisted dying. Odds are you will catch yourself shifting standards faster than you expected."
+        },
+        {
+          "speaker": "A",
+          "text": "Good companion books include Rousseau's The Social Contract, Machiavelli's The Prince, Michael Sandel's Justice, How Democracies Die, and George Orwell's Nineteen Eighty-Four."
+        },
+        {
+          "speaker": "B",
+          "text": "And since On Liberty is in the public domain, you can read the full English text free on Project Gutenberg whenever you like. Before we close, one last thought that keeps Mill feeling eerily fresh: notice how rarely people fight over whether truth matters. The real fight is always over who gets trusted to decide what counts as harm, and whether we still trust ordinary adults to argue their way toward better answers. Thanks for listening to Before Reading, and we will catch you in the next book."
+        },
+        {
+          "speaker": "A",
+          "text": "Yeah, if you catch yourself nodding along to a rule that silences someone you dislike, try flipping the table and imagining the people you trust least holding that exact same power tomorrow. That single test captures half of Mill's book. Take care, everyone!"
+        }
+      ]
+    }
+  ]
+}
