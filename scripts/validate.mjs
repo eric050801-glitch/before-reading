@@ -170,5 +170,71 @@ function checkPeriodicals() {
   return bad;
 }
 
-const listErrors = process.argv.length > 2 ? 0 : checkLists() + checkPeriodicals();
+// 檢查 Podcast 講稿與索引
+function checkPodcasts() {
+  let bad = 0;
+  let notes = 0;
+  const err = (where, m) => { bad++; console.log(`✗ ${where}: ${m}`); };
+  const warn = (where, m) => { notes++; console.log(`! ${where}: ${m}`); };
+  const pdir = path.join(root, 'data/podcasts');
+  if (!fs.existsSync(pdir)) { console.log('檢查 Podcast 0 份：0 個錯誤，0 個提醒'); return 0; }
+  const files = fs.readdirSync(pdir).filter((f) => f.endsWith('.json') && f !== 'index.json').sort();
+  const seen = new Set();
+  for (const name of files) {
+    const id = name.slice(0, -5);
+    const at = `podcasts/${id}`;
+    let p;
+    try { p = read(path.join(pdir, name)); } catch (e) { err(at, `JSON 無法解析：${e.message}`); continue; }
+    seen.add(id);
+    if (p.id !== id) err(at, `id 與檔名不符（${p.id}）`);
+    if (!allIds.has(id)) err(at, `找不到對應書籍：${id}`);
+    if (!isText(p.title)) err(at, '缺少 title');
+    if (!['dialogue', 'monologue'].includes(p.format)) err(at, 'format 要是 dialogue 或 monologue');
+    if (!Array.isArray(p.hosts) || !p.hosts.length || p.hosts.some((h) => !isText(h?.id) || !isText(h?.name))) {
+      err(at, 'hosts 要是非空陣列，每項須含 id 與 name');
+    }
+    const hostIds = new Set((p.hosts ?? []).map((h) => h?.id));
+    if (p.audio !== null && !/^https:\/\/\S+$/.test(p.audio ?? '')) err(at, 'audio 要是 null 或 https 網址');
+    if (!Number.isInteger(p.durationSec) || p.durationSec < 0) err(at, 'durationSec 要是非負整數');
+    if (!Array.isArray(p.sections) || p.sections.length < 2 || p.sections.length > 20) {
+      err(at, `sections 應為 2–20 段，目前 ${p.sections?.length ?? 0}`);
+      continue;
+    }
+    let chars = 0;
+    const texts = [p.title];
+    p.sections.forEach((s, si) => {
+      if (!isText(s?.title)) err(`${at} sections[${si}]`, '缺少 title');
+      if (!Number.isInteger(s?.startSec) || s.startSec < 0) err(`${at} sections[${si}]`, 'startSec 要是非負整數');
+      if (!Array.isArray(s?.lines) || !s.lines.length) { err(`${at} sections[${si}]`, 'lines 要是非空陣列'); return; }
+      texts.push(s.title);
+      chars += len(s.title);
+      s.lines.forEach((l, li) => {
+        if (!hostIds.has(l?.speaker)) err(`${at} sections[${si}].lines[${li}]`, `speaker 不在 hosts 中：${l?.speaker}`);
+        if (!isText(l?.text)) err(`${at} sections[${si}].lines[${li}]`, '缺少 text');
+        else { texts.push(l.text); chars += len(l.text); }
+      });
+    });
+    if (chars < 2400) warn(at, `講稿合計 ${chars} 字，偏短（建議 ≥ 2400 字）`);
+    const prose = texts.join('\n');
+    const simplified = [...new Set([...prose].filter((ch) => SIMPLIFIED.test(ch)))];
+    if (simplified.length) warn(at, `疑似簡體字：${simplified.join('')}`);
+    const cliche = prose.match(/本章探討|本書探討|深入剖析|帶領讀者|信息|視頻|軟件|網絡|質量管理|默認|\p{Extended_Pictographic}/gu);
+    if (cliche) warn(at, `用語檢查：${[...new Set(cliche)].join('、')}`);
+  }
+  const indexFile = path.join(pdir, 'index.json');
+  if (!fs.existsSync(indexFile)) {
+    err('podcasts/index.json', '檔案不存在，請執行 npm run build:podcasts');
+  } else {
+    try {
+      const idx = read(indexFile);
+      const indexed = new Set(Object.keys(idx?.podcasts ?? {}));
+      for (const id of seen) if (!indexed.has(id)) err('podcasts/index.json', `缺少 ${id}`);
+      for (const id of indexed) if (!seen.has(id)) err('podcasts/index.json', `多出不存在的 ${id}`);
+    } catch (e) { err('podcasts/index.json', `無法讀取：${e.message}`); }
+  }
+  console.log(`檢查 Podcast ${files.length} 份：${bad} 個錯誤，${notes} 個提醒`);
+  return bad;
+}
+
+const listErrors = process.argv.length > 2 ? 0 : checkLists() + checkPeriodicals() + checkPodcasts();
 process.exit(errors || listErrors ? 1 : 0);

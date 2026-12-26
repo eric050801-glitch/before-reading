@@ -8,6 +8,7 @@
 - **章節**：每一章的大綱，可以逐章打勾記錄進度
 - **重點**：全書重點整理和名詞表，可以一鍵複製
 - **借閱**：查臺灣各圖書館館藏、電子書平台和公版書全文
+- **收聽**：底部浮動 Podcast 播放器（倍速、進度記憶、段落跳轉、鎖屏 Media Session）。重點書提供 15 分鐘台灣腔雙人對談預錄音檔（掛載在 GitHub Releases），其餘書自動將現有大綱串成語音朗讀
 
 從書架上方可以進到兩個專區。
 
@@ -51,10 +52,21 @@
 
 ```bash
 npm start            # http://localhost:8080
-npm run validate     # 檢查所有書的資料格式
-npm run build        # 重新產生 data/index.json
+npm run validate     # 檢查所有書、榜單、期刊與 Podcast 講稿格式
+npm run build        # 重新產生 data/index.json 與 data/podcasts/index.json
 npm test             # 瀏覽器測試，需要 Playwright 與 Chromium
 SHARD=1/3 npm test   # 只跑三分之一；開三個程序各跑一份會快很多
+```
+
+### 產生雙人 Podcast 講稿與語音檔
+
+```bash
+# 用自己的 Gemini / OpenAI Key 批次擴寫 15 分鐘雙人講稿
+GEMINI_API_KEY=... node scripts/expand-book-script.mjs --category brain --limit 5 --skip-existing
+
+# 用台灣腔 edge-tts + ffmpeg 合成 MP3 並回填精準段落時間戳
+python scripts/generate-podcast-audio.py --all --audio-base-url https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1
+npm run build:podcasts
 ```
 
 ### 加一本書

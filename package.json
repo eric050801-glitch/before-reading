@@ -2,7 +2,8 @@
   "name": "before-reading",
   "private": true,
   "scripts": {
-    "build": "node scripts/build-index.mjs",
+    "build": "node scripts/build-index.mjs && node scripts/build-podcasts.mjs",
+    "build:podcasts": "node scripts/build-podcasts.mjs",
     "validate": "node scripts/validate.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node tests/smoke.mjs"

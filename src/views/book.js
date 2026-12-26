@@ -1,5 +1,6 @@
-import { catalog, category, loadBook, loadLibraries, loadLists, normalize, parsePasted } from '../data.js';
+import { catalog, category, loadBook, loadLibraries, loadLists, loadPodcastIndex, loadPodcast, normalize, parsePasted } from '../data.js';
 import * as store from '../store.js';
+import * as player from '../player.js';
 import { esc, httpsUrl, cover, spine, stamp, toast, copyOrShow, libraryButton, libraryQuery, libSection, freeTextButton, sortLibraries, clothStyle, yearText, DIFFICULTY } from '../ui.js';
 
 const lastTab = new Map();
@@ -107,6 +108,62 @@ function pointsTab(b) {
     <button type="button" class="btn" data-act="points">複製重點</button><div id="points-box"></div>`;
 }
 
+function listenTab(b, state) {
+  const { script, loading, hasPreRecorded, forceMode } = state;
+  if (loading || !script) {
+    return '<div class="listen-loading"><p class="note">載入講稿中…</p></div>';
+  }
+  const ps = player.getState();
+  const isThis = ps.active && ps.book?.id === b.id;
+  const isPlaying = isThis && ps.playing;
+  const dur = player.estimateDurationSec(script);
+  const mins = Math.max(1, Math.round(dur / 60));
+  const mode = forceMode === 'tts' ? 'tts' : hasPreRecorded ? 'audio' : 'tts';
+  const kindLabel = script.fallback
+    ? '全書大綱語音（瀏覽器朗讀）'
+    : mode === 'audio'
+      ? '深度雙人說書（預錄台灣腔語音）'
+      : '深度雙人說書（瀏覽器朗讀）';
+  const hostNames = Object.fromEntries((script.hosts ?? []).map((h) => [h.id, h.name]));
+  const rate = store.settings().audioRate ?? 1;
+  const activeSec = isThis ? ps.sectionIndex : -1;
+  const activeLine = isThis ? ps.lineIndex : -1;
+  const savedPos = store.audioPos(b.id);
+  const canResume = !isThis && savedPos && savedPos.sec > 5 && savedPos.sec < dur - 5;
+
+  const sectionsHtml = script.sections.map((s, si) => {
+    const active = si === activeSec ? ' is-playing' : '';
+    const time = s.startSec != null ? `<span>${player.formatTime(s.startSec)}</span>` : '';
+    return `<li><button type="button" class="listen-sec${active}" data-lsec="${si}"><span class="listen-sec-title">${esc(s.title)}</span>${time}</button></li>`;
+  }).join('');
+
+  const transcriptHtml = script.sections.map((s, si) => {
+    const sActive = si === activeSec ? ' is-playing' : '';
+    const turns = (s.lines ?? []).map((l, li) => {
+      const lActive = si === activeSec && li === activeLine ? ' is-playing' : '';
+      const speaker = script.format === 'dialogue' ? hostNames[l.speaker] ?? l.speaker : '';
+      const cls = speaker ? `turn speaker-${esc(l.speaker)}` : 'turn';
+      return `<button type="button" class="${cls}${lActive}" data-lsec="${si}" data-lline="${li}">${speaker ? `<b>${esc(speaker)}</b>` : ''}<span>${esc(l.text)}</span></button>`;
+    }).join('');
+    return `<section class="tx-section${sActive}" data-tx-sec="${si}"><h3>${esc(s.title)}</h3><div class="tx-turns">${turns}</div></section>`;
+  }).join('');
+
+  return `<div class="listen-hero">
+    <p class="listen-kind">${esc(kindLabel)}・約 ${mins} 分鐘</p>
+    <p class="note">${script.fallback
+      ? '這本書還沒有專屬雙人講稿，先將現有導讀、章節與重點串成語音。'
+      : `由 ${esc((script.hosts ?? []).map((h) => h.name).join('、'))} 對談整理，點段落或台詞就能從該處開始聽。`}</p>
+    <div class="listen-actions">
+      <button type="button" class="btn" data-act="listen-toggle">${isPlaying ? '暫停播放' : canResume ? `繼續收聽（${player.formatTime(savedPos.sec)}）` : '開始收聽'}</button>
+      ${canResume ? '<button type="button" class="btn ghost" data-act="listen-restart">從頭播放</button>' : ''}
+      <select class="listen-rate" data-act="listen-rate" aria-label="播放倍速">${store.AUDIO_RATES.map((r) => `<option value="${r}"${r === rate ? ' selected' : ''}>${r}×</option>`).join('')}</select>
+    </div>
+    ${hasPreRecorded ? `<div class="listen-mode"><button type="button" class="link" data-act="listen-mode">${mode === 'audio' ? '改用瀏覽器語音' : '切回預錄語音'}</button></div>` : ''}
+  </div>
+  <section class="listen-list"><h2>段落目錄</h2><ol class="listen-sections">${sectionsHtml}</ol></section>
+  <section class="transcript"><h2>完整講稿</h2>${transcriptHtml}</section>`;
+}
+
 function borrowTab(b, libs) {
   const hint = b.classNo ? `<p class="call">多半在 <code>${esc(b.classNo)}</code> 類書架，實際索書號以館藏查詢為準。</p>` : '';
   const free = b.publicDomain ? (b.fullText ?? []).map((f) => freeTextButton(f.name, f.url)).join('') : '';
@@ -140,7 +197,7 @@ export async function render(el, id, ctx) {
   document.title = `${b.title}｜讀前`;
 
   const tabs = b.outline
-    ? [['guide', '導讀'], ['chapters', '章節'], ['points', '重點'], ['borrow', '借閱']]
+    ? [['guide', '導讀'], ['chapters', '章節'], ['points', '重點'], ['borrow', '借閱'], ['listen', '收聽']]
     : [['guide', '大綱'], ['borrow', '借閱']];
   const mineCopy = store.ownedOf(b.id);
   const orig = b.originalTitle && b.originalTitle !== b.title ? b.originalTitle : '';
@@ -158,6 +215,7 @@ export async function render(el, id, ctx) {
       <div class="plank"></div></header>
     <div class="desk">
       <div class="actions"><div class="states" role="group" aria-label="閱讀狀態">${Object.entries(store.STATUSES).map(([k, v]) => `<button type="button" data-status="${k}" aria-pressed="${store.statusOf(b.id) === k}">${v}</button>`).join('')}</div>
+        ${b.outline ? '<button type="button" class="btn ghost listen-btn" data-act="listen">收聽</button>' : ''}
         <button type="button" class="btn borrow" data-act="borrow">去借這本</button></div>
       ${mineCopy ? `<div class="have"><p><b>手邊有這本</b>${mineCopy.place ? `　${esc(mineCopy.place)}` : ''}</p>${mineCopy.why ? `<p class="why">${esc(mineCopy.why)}</p>` : ''}${mineCopy.copy ? `<p>${esc(mineCopy.copy)}</p>` : ''}</div>` : ''}
       <div class="records" hidden><h2>上榜紀錄</h2><ul></ul></div>
@@ -171,7 +229,54 @@ export async function render(el, id, ctx) {
         <p class="note disclaimer">${b.custom ? '自己加的書，大綱由你貼上，AI 產生的內容可能有誤；引用前請查閱原書。' : DISCLAIMER}</p></footer>
     </div></article>`;
 
-  const content = { guide: () => guideTab(b), chapters: () => chaptersTab(b), points: () => pointsTab(b), borrow: () => borrowTab(b, libs) };
+  const listenState = { script: null, loading: false, loaded: false, hasPreRecorded: false, forceMode: null };
+  const updateListenHighlights = () => {
+    const panel = el.querySelector('#panel-listen');
+    if (!panel || panel.hidden || !listenState.script) return;
+    const ps = player.getState();
+    const isThis = ps.active && ps.book?.id === b.id;
+    const playBtn = panel.querySelector('[data-act="listen-toggle"]');
+    if (playBtn) {
+      const dur = player.estimateDurationSec(listenState.script);
+      const saved = store.audioPos(b.id);
+      const canResume = !isThis && saved && saved.sec > 5 && saved.sec < dur - 5;
+      playBtn.textContent = isThis && ps.playing ? '暫停播放' : canResume ? `繼續收聽（${player.formatTime(saved.sec)}）` : isThis ? '繼續播放' : '開始收聽';
+    }
+    const rateSel = panel.querySelector('[data-act="listen-rate"]');
+    if (rateSel && document.activeElement !== rateSel) rateSel.value = String(store.settings().audioRate ?? 1);
+    for (const btn of panel.querySelectorAll('.listen-sec')) {
+      btn.classList.toggle('is-playing', isThis && Number(btn.dataset.lsec) === ps.sectionIndex);
+    }
+    for (const secEl of panel.querySelectorAll('.tx-section')) {
+      secEl.classList.toggle('is-playing', isThis && Number(secEl.dataset.txSec) === ps.sectionIndex);
+    }
+    for (const turn of panel.querySelectorAll('.turn')) {
+      turn.classList.toggle('is-playing', isThis && Number(turn.dataset.lsec) === ps.sectionIndex && Number(turn.dataset.lline) === ps.lineIndex);
+    }
+  };
+  const ensureListen = async () => {
+    if (listenState.loaded || listenState.loading) return;
+    listenState.loading = true;
+    const idx = await loadPodcastIndex();
+    const pod = idx?.podcasts?.[b.id] ? await loadPodcast(b.id) : null;
+    if (ctx.stale()) return;
+    listenState.script = pod?.sections?.length ? pod : player.buildFallbackScript(b);
+    listenState.hasPreRecorded = !!httpsUrl(listenState.script.audio);
+    listenState.loading = false;
+    listenState.loaded = true;
+    const panel = el.querySelector('#panel-listen');
+    if (panel && !panel.hidden) {
+      panel.innerHTML = listenTab(b, listenState);
+      updateListenHighlights();
+    }
+  };
+  const content = {
+    guide: () => guideTab(b),
+    chapters: () => chaptersTab(b),
+    points: () => pointsTab(b),
+    borrow: () => borrowTab(b, libs),
+    listen: () => listenTab(b, listenState),
+  };
   const progress = () => {
     const p = el.querySelector('#panel-chapters progress');
     if (!p) return;
@@ -190,6 +295,7 @@ export async function render(el, id, ctx) {
       const panel = el.querySelector(`#panel-${t.dataset.tab}`);
       panel.hidden = !on;
       if (on && !panel.innerHTML) { panel.innerHTML = content[key](); if (key === 'chapters') progress(); }
+      if (on && key === 'listen') { ensureListen(); updateListenHighlights(); }
     }
     ctx.fit();
   };
@@ -203,6 +309,9 @@ export async function render(el, id, ctx) {
     el.querySelector('.records ul').innerHTML = html;
     el.querySelector('.records').hidden = false;
   });
+  // 訂閱播放器狀態，切換書籍時自動退訂
+  const unsubPlayer = player.subscribe(updateListenHighlights);
+  ctx.signal.addEventListener('abort', unsubPlayer, { once: true });
 
   const area = el.querySelector('#note');
   area.value = store.note(b.id);
@@ -227,6 +336,49 @@ export async function render(el, id, ctx) {
     }
     if (act === 'back') ctx.back();
     if (act === 'borrow') { show('borrow'); toContent(); el.querySelector('#tab-borrow').focus({ preventScroll: true }); }
+    if (act === 'listen') {
+      show('listen');
+      toContent();
+      el.querySelector('#tab-listen')?.focus({ preventScroll: true });
+      ensureListen().then(() => {
+        if (ctx.stale() || !listenState.script) return;
+        const ps = player.getState();
+        if (!(ps.active && ps.book?.id === b.id && ps.playing)) {
+          player.playBook(b, listenState.script.fallback ? null : listenState.script, { forceMode: listenState.forceMode });
+        }
+      });
+    }
+    if (act === 'listen-toggle') {
+      if (!listenState.script) return;
+      const ps = player.getState();
+      if (ps.active && ps.book?.id === b.id) player.togglePlay();
+      else player.playBook(b, listenState.script.fallback ? null : listenState.script, { forceMode: listenState.forceMode });
+    }
+    if (act === 'listen-restart') {
+      if (!listenState.script) return;
+      player.playBook(b, listenState.script.fallback ? null : listenState.script, { forceMode: listenState.forceMode, sec: 0, section: 0, line: 0, resume: false });
+    }
+    if (act === 'listen-mode') {
+      if (!listenState.script || !listenState.hasPreRecorded) return;
+      listenState.forceMode = listenState.forceMode === 'tts' ? 'audio' : 'tts';
+      const panel = el.querySelector('#panel-listen');
+      if (panel) panel.innerHTML = listenTab(b, listenState);
+      const ps = player.getState();
+      if (ps.active && ps.book?.id === b.id) {
+        player.playBook(b, listenState.script, { forceMode: listenState.forceMode, section: ps.sectionIndex, line: ps.lineIndex, resume: false });
+      }
+      updateListenHighlights();
+    }
+    if (t.dataset.lsec !== undefined && listenState.script) {
+      const si = Number(t.dataset.lsec);
+      const li = t.dataset.lline !== undefined ? Number(t.dataset.lline) : 0;
+      const ps = player.getState();
+      if (ps.active && ps.book?.id === b.id && ps.mode === (listenState.forceMode === 'tts' ? 'tts' : listenState.hasPreRecorded ? 'audio' : 'tts')) {
+        player.jumpToSection(si, li);
+      } else {
+        player.playBook(b, listenState.script.fallback ? null : listenState.script, { forceMode: listenState.forceMode, section: si, line: li, resume: false });
+      }
+    }
     if (act === 'expand' || act === 'collapse') for (const d of el.querySelectorAll('.chapter')) d.open = act === 'expand';
     if (go !== undefined) {
       const target = el.querySelector(`.chapter[data-i="${go}"]`);
@@ -243,6 +395,10 @@ export async function render(el, id, ctx) {
     }
   };
   el.onchange = (e) => {
+    if (e.target.dataset.act === 'listen-rate') {
+      player.setRate(Number(e.target.value));
+      return;
+    }
     const i = e.target.dataset.read;
     if (i === undefined) return;
     store.setRead(b.id, Number(i), e.target.checked);
