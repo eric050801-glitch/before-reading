@@ -1,0 +1,20 @@
+{
+  "id": "mindset",
+  "lang": "zh",
+  "title": "心態致勝",
+  "provider": "notebooklm",
+  "format": "dialogue",
+  "hosts": [
+    {
+      "id": "A",
+      "name": "NotebookLM 主持人 A"
+    },
+    {
+      "id": "B",
+      "name": "NotebookLM 主持人 B"
+    }
+  ],
+  "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/mindset.mp3",
+  "durationSec": 1323,
+  "sections": []
+}

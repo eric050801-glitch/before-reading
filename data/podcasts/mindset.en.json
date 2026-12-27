@@ -1,0 +1,20 @@
+{
+  "id": "mindset",
+  "lang": "en",
+  "title": "Mindset: The New Psychology of Success",
+  "provider": "notebooklm",
+  "format": "dialogue",
+  "hosts": [
+    {
+      "id": "A",
+      "name": "NotebookLM Host A"
+    },
+    {
+      "id": "B",
+      "name": "NotebookLM Host B"
+    }
+  ],
+  "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/mindset.en.mp3",
+  "durationSec": 783,
+  "sections": []
+}
