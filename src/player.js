@@ -28,6 +28,7 @@ const state = {
   mode: 'tts', // 'audio' | 'tts'
   lang: 'zh', // 'zh' | 'en'
   book: null,
+  bookData: null,
   script: null,
   hasAudio: false,
   sectionIndex: 0,
@@ -194,6 +195,7 @@ function splitChunks(text, lang = 'zh') {
 
 function sectionAtSec(script, sec) {
   const list = script?.sections ?? [];
+  if (!list.length) return 0;
   let idx = 0;
   for (let i = 0; i < list.length; i++) {
     if ((list[i].startSec ?? 0) <= sec + 0.5) idx = i;
@@ -368,6 +370,18 @@ function playAudioFrom(sec) {
       // 自動退回瀏覽器語音（例如離線或瀏覽器限制）
       if (state.mode !== 'audio' || !state.playing) return;
       state.playing = false;
+      if (!state.script?.sections?.length) {
+        if (state.lang === 'zh' && state.bookData) {
+          toast('預錄音檔目前播不了，改用瀏覽器語音朗讀大綱');
+          state.script = buildFallbackScript(state.bookData);
+          state.mode = 'tts';
+          speakFrom(0, 0);
+        } else {
+          toast('預錄音檔暫時無法載入，請確認網路連線後再試');
+          emit();
+        }
+        return;
+      }
       toast('預錄音檔目前播不了，改用瀏覽器語音朗讀');
       state.mode = 'tts';
       speakFrom(state.sectionIndex, state.lineIndex);
@@ -385,16 +399,18 @@ function playAudioFrom(sec) {
 
 export function playBook(book, podcast = null, { forceMode = null, section = null, line = null, sec = null, resume = true, lang = null } = {}) {
   if (!book) return;
-  const script = podcast?.sections?.length ? podcast : buildFallbackScript(book);
+  const hasPodcast = !!(podcast && (httpsUrl(podcast.audio) || podcast.sections?.length));
+  const script = hasPodcast ? podcast : buildFallbackScript(book);
   const scriptLang = lang === 'en' || script.lang === 'en' ? 'en' : 'zh';
   const audioUrl = httpsUrl(script.audio);
   const hasAudio = !!audioUrl;
-  const desiredMode = forceMode === 'tts' ? 'tts' : forceMode === 'audio' && hasAudio ? 'audio' : hasAudio ? 'audio' : 'tts';
+  const desiredMode = forceMode === 'tts' && script.sections?.length ? 'tts' : forceMode === 'audio' && hasAudio ? 'audio' : hasAudio ? 'audio' : 'tts';
 
   const sameBook = state.active && state.book?.id === book.id && state.lang === scriptLang && state.script?.fallback === script.fallback;
   state.active = true;
   state.lang = scriptLang;
   state.book = { id: book.id, title: book.title, author: book.author ?? '' };
+  state.bookData = book;
   state.script = script;
   state.hasAudio = hasAudio;
   state.mode = desiredMode;
@@ -402,11 +418,12 @@ export function playBook(book, podcast = null, { forceMode = null, section = nul
   state.durationSec = estimateDurationSec(script);
 
   const saved = resume && !sameBook && section === null && sec === null ? store.audioPos(book.id, scriptLang) : null;
-  const startSec = sec ?? saved?.sec ?? (section !== null ? script.sections[section]?.startSec ?? 0 : 0);
+  const startSec = sec ?? saved?.sec ?? (section !== null ? script.sections?.[section]?.startSec ?? 0 : 0);
+  const maxSecIdx = Math.max(0, (script.sections?.length ?? 0) - 1);
   const startSection = section ?? saved?.section ?? sectionAtSec(script, startSec);
   const startLine = line ?? (section !== null ? 0 : saved?.line ?? 0);
 
-  state.sectionIndex = Math.max(0, Math.min(startSection, script.sections.length - 1));
+  state.sectionIndex = Math.max(0, Math.min(startSection, maxSecIdx));
   state.lineIndex = Math.max(0, startLine);
   state.currentSec = startSec;
 
@@ -519,7 +536,8 @@ function renderPlayer() {
     playerEl.innerHTML = '';
     return;
   }
-  const secTitle = state.script?.sections?.[state.sectionIndex]?.title ?? '';
+  const secTitle = state.script?.sections?.[state.sectionIndex]?.title
+    || (state.script?.provider === 'notebooklm' ? 'NotebookLM' : state.book.author || '');
   const maxSec = Math.max(1, Math.floor(state.durationSec));
   const curSec = Math.max(0, Math.min(Math.floor(state.currentSec), maxSec));
   const modeLabel = state.mode === 'audio' ? '預錄' : '朗讀';
@@ -537,7 +555,7 @@ function renderPlayer() {
     <div class="player-row">
       <a class="player-meta" href="#book-${esc(state.book.id)}">
         <b class="serif">${esc(state.book.title)}</b>
-        <span>${esc(langLabel)}・${esc(modeLabel)}・${esc(secTitle)}</span>
+        <span>${esc(langLabel)}・${esc(modeLabel)}${secTitle ? `・${esc(secTitle)}` : ''}</span>
       </a>
       <div class="player-controls">
         <button type="button" class="icon-btn" data-p="back" aria-label="${state.mode === 'audio' ? '倒退 15 秒' : '上一段'}">${ICON_BACK15}</button>
@@ -586,6 +604,18 @@ export function initPlayer() {
   audioEl.addEventListener('error', () => {
     if (state.mode !== 'audio' || !state.active || !state.playing) return;
     state.playing = false;
+    if (!state.script?.sections?.length) {
+      if (state.lang === 'zh' && state.bookData) {
+        toast('預錄音檔無法載入，改用瀏覽器語音朗讀大綱');
+        state.script = buildFallbackScript(state.bookData);
+        state.mode = 'tts';
+        speakFrom(0, 0);
+      } else {
+        toast('預錄音檔無法載入，請確認網路連線後再試');
+        emit();
+      }
+      return;
+    }
     toast('預錄音檔無法載入，自動改用瀏覽器語音');
     state.mode = 'tts';
     speakFrom(state.sectionIndex, state.lineIndex);
