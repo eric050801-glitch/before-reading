@@ -67,6 +67,11 @@ GEMINI_API_KEY=... node scripts/expand-book-script.mjs --category brain --limit 
 # 用 Gemini 2.5 Multi-Speaker TTS（Aoede + Puck）+ ffmpeg 合成 MP3 並回填精準段落時間戳
 python scripts/generate-podcast-audio.py --all --engine gemini --audio-base-url https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1
 npm run build:podcasts
+
+# 免費版：用本機 NotebookLM CLI 生成中英文 Audio Overview 並轉成 MP3（無逐字稿亦能播放）
+notebooklm login
+python scripts/generate-podcast-notebooklm.py why-we-sleep --lang both
+gh release upload audio-v1 build/audio/why-we-sleep.mp3 build/audio/why-we-sleep.en.mp3 -R eric050801-glitch/before-reading --clobber
 ```
 
 ### 加一本書

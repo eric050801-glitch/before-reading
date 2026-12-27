@@ -47,7 +47,7 @@ data/libraries.json     圖書館與線上查書連結（另一位負責產生�
   - 章節：先顯示 `structureNote` 和目錄來源標示（verified →「目錄已比對來源」附連結；partial →「部分章名已比對來源，其餘憑背景知識整理」附連結；recalled →「目錄憑背景知識整理，章名可能與你借到的版本不同」）；`grouped` 時註明「合併呈現」；`spoiler` 時頂端提醒「以下會透露情節」。依 `part` 分組，手風琴列出每章：章次、章名、原文章名、outline、points。有「全部展開／收合」。每章可打勾「讀過了」，頂端顯示進度條。提供章內上一章／下一章。
   - 重點：keyPoints 編列清單；concepts 名詞表；「複製重點」按鈕。
   - 借閱：索書提示「多半在 570 類書架，實際索書號以館藏查詢為準」（classNo 為 null 就略過）；各圖書館按鈕依 group 分區：圖書館館藏、電子書、全球書目；`publicDomain` 且有 fullText 時最上面放「免費全文」。連結是一般 `<a target="_blank" rel="noopener">`。查詢字串：`title` 用中文書名，`title-author` 用書名＋作者，`original` 用原文書名（沒有就用中文書名）。
-  - 收聽：支援中文（`<id>.json`）／English（`<id>.en.json`）雙語切換。只有列在 `data/podcasts/index.json` 的語系才會 lazy-load，避免多餘 404；有 `audio`（HTTPS 預錄檔）時走 `<audio>`，沒有或載入失敗則自動退回 `speechSynthesis` 朗讀，支援倍速、段落與逐行點擊跳轉、分語系進度記憶（`audioPos`）及 Media Session 鎖屏控制。
+  - 收聽：支援中文（`<id>.json`）／English（`<id>.en.json`）雙語切換。只有列在 `data/podcasts/index.json` 的語系才會 lazy-load，避免多餘 404；有 `audio`（HTTPS 預錄檔）時走 `<audio>`（亦支援 `provider: "notebooklm"` 且 `sections: []` 的即興對談音檔），沒有或載入失敗則自動退回 `speechSynthesis` 朗讀，支援倍速、段落與逐行點擊跳轉、分語系進度記憶（`audioPos`）及 Media Session 鎖屏控制。
 - 頁尾：我的筆記（textarea，自動儲存）。
 - 每本書頁尾標示：「大綱由 AI 依公開資料與背景知識撰寫，非原書內容；引用前請查閱原書。」
 

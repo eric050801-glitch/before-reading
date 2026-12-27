@@ -130,31 +130,40 @@ function listenTab(b, state) {
     return `<div class="listen-hero">${langToggle}<p class="note">載入講稿中…</p></div>`;
   }
   const hasPreRecorded = !!httpsUrl(script.audio);
+  const isNotebookLM = script.provider === 'notebooklm';
+  const hasSections = Array.isArray(script.sections) && script.sections.length > 0;
   const ps = player.getState();
   const isThis = ps.active && ps.book?.id === b.id && ps.lang === lang;
   const isPlaying = isThis && ps.playing;
   const dur = player.estimateDurationSec(script);
   const mins = Math.max(1, Math.round(dur / 60));
-  const mode = forceMode === 'tts' ? 'tts' : hasPreRecorded ? 'audio' : 'tts';
+  const mode = forceMode === 'tts' && hasSections ? 'tts' : hasPreRecorded ? 'audio' : 'tts';
   const kindLabel = script.fallback
     ? '全書大綱語音（瀏覽器朗讀）'
-    : lang === 'en'
-      ? (mode === 'audio' ? '深度雙人說書・English（預錄語音）' : '深度雙人說書・English（瀏覽器朗讀）')
-      : (mode === 'audio' ? '深度雙人說書（預錄語音）' : '深度雙人說書（瀏覽器朗讀）');
+    : isNotebookLM
+      ? (lang === 'en' ? 'NotebookLM 雙人對談・English（預錄語音）' : 'NotebookLM 雙人對談（預錄語音）')
+      : lang === 'en'
+        ? (mode === 'audio' ? '深度雙人說書・English（預錄語音）' : '深度雙人說書・English（瀏覽器朗讀）')
+        : (mode === 'audio' ? '深度雙人說書（預錄語音）' : '深度雙人說書（瀏覽器朗讀）');
+  const desc = script.fallback
+    ? '這本書還沒有專屬雙人講稿，先將現有導讀、章節與重點串成語音。'
+    : isNotebookLM
+      ? '由 NotebookLM 依本書大綱即興生成雙人對談音檔，支援倍速、拖曳與鎖屏播放。'
+      : `由 ${(script.hosts ?? []).map((h) => h.name).join('、')} 對談整理，點段落或台詞就能從該處開始聽。`;
   const hostNames = Object.fromEntries((script.hosts ?? []).map((h) => [h.id, h.name]));
   const rate = store.settings().audioRate ?? 1;
-  const activeSec = isThis ? ps.sectionIndex : -1;
-  const activeLine = isThis ? ps.lineIndex : -1;
+  const activeSec = isThis && !isNotebookLM ? ps.sectionIndex : -1;
+  const activeLine = isThis && !isNotebookLM ? ps.lineIndex : -1;
   const savedPos = store.audioPos(b.id, lang);
   const canResume = !isThis && savedPos && savedPos.sec > 5 && savedPos.sec < dur - 5;
 
-  const sectionsHtml = script.sections.map((s, si) => {
+  const sectionsHtml = hasSections ? script.sections.map((s, si) => {
     const active = si === activeSec ? ' is-playing' : '';
-    const time = s.startSec != null ? `<span>${player.formatTime(s.startSec)}</span>` : '';
+    const time = !isNotebookLM && s.startSec != null ? `<span>${player.formatTime(s.startSec)}</span>` : '';
     return `<li><button type="button" class="listen-sec${active}" data-lsec="${si}"><span class="listen-sec-title"${lang === 'en' ? ' lang="en"' : ''}>${esc(s.title)}</span>${time}</button></li>`;
-  }).join('');
+  }).join('') : '';
 
-  const transcriptHtml = script.sections.map((s, si) => {
+  const transcriptHtml = hasSections ? script.sections.map((s, si) => {
     const sActive = si === activeSec ? ' is-playing' : '';
     const turns = (s.lines ?? []).map((l, li) => {
       const lActive = si === activeSec && li === activeLine ? ' is-playing' : '';
@@ -163,23 +172,21 @@ function listenTab(b, state) {
       return `<button type="button" class="${cls}" data-lsec="${si}" data-lline="${li}"${lang === 'en' ? ' lang="en"' : ''}>${speaker ? `<b>${esc(speaker)}</b>` : ''}<span>${esc(l.text)}</span></button>`;
     }).join('');
     return `<section class="tx-section${sActive}" data-tx-sec="${si}"><h3${lang === 'en' ? ' lang="en"' : ''}>${esc(s.title)}</h3><div class="tx-turns">${turns}</div></section>`;
-  }).join('');
+  }).join('') : '';
 
   return `<div class="listen-hero">
     ${langToggle}
     <p class="listen-kind">${esc(kindLabel)}・約 ${mins} 分鐘</p>
-    <p class="note">${script.fallback
-      ? '這本書還沒有專屬雙人講稿，先將現有導讀、章節與重點串成語音。'
-      : `由 ${esc((script.hosts ?? []).map((h) => h.name).join('、'))} 對談整理，點段落或台詞就能從該處開始聽。`}</p>
+    <p class="note">${esc(desc)}</p>
     <div class="listen-actions">
       <button type="button" class="btn" data-act="listen-toggle">${isPlaying ? '暫停播放' : canResume ? `繼續收聽（${player.formatTime(savedPos.sec)}）` : '開始收聽'}</button>
       ${canResume ? '<button type="button" class="btn ghost" data-act="listen-restart">從頭播放</button>' : ''}
       <select class="listen-rate" data-act="listen-rate" aria-label="播放倍速">${store.AUDIO_RATES.map((r) => `<option value="${r}"${r === rate ? ' selected' : ''}>${r}×</option>`).join('')}</select>
     </div>
-    ${hasPreRecorded ? `<div class="listen-mode"><button type="button" class="link" data-act="listen-mode">${mode === 'audio' ? '改用瀏覽器語音' : '切回預錄語音'}</button></div>` : ''}
+    ${hasPreRecorded && hasSections ? `<div class="listen-mode"><button type="button" class="link" data-act="listen-mode">${mode === 'audio' ? '改用瀏覽器語音' : '切回預錄語音'}</button></div>` : ''}
   </div>
-  <section class="listen-list"><h2>${lang === 'en' ? 'Sections' : '段落目錄'}</h2><ol class="listen-sections">${sectionsHtml}</ol></section>
-  <section class="transcript"><h2>${lang === 'en' ? 'Transcript' : '完整講稿'}</h2>${transcriptHtml}</section>`;
+  ${hasSections ? `<section class="listen-list"><h2>${isNotebookLM ? (lang === 'en' ? 'Reference Outline' : '參考講稿目錄（音檔為即興對談）') : (lang === 'en' ? 'Sections' : '段落目錄')}</h2><ol class="listen-sections">${sectionsHtml}</ol></section>
+  <section class="transcript"><h2>${isNotebookLM ? (lang === 'en' ? 'Reference Script' : '參考講稿') : (lang === 'en' ? 'Transcript' : '完整講稿')}</h2>${transcriptHtml}</section>` : ''}`;
 }
 
 function borrowTab(b, libs) {
@@ -300,14 +307,14 @@ export async function render(el, id, ctx) {
         renderListenPanel();
         const pod = await loadPodcast(b.id, 'en');
         if (ctx.stale()) return;
-        if (pod?.sections?.length) listenState.scripts.en = pod;
+        if (pod && (httpsUrl(pod.audio) || pod.sections?.length)) listenState.scripts.en = pod;
       }
     } else if (!listenState.scripts.zh) {
       listenState.loading = true;
       renderListenPanel();
       const pod = podcastMeta(listenState.index, b.id, 'zh') ? await loadPodcast(b.id, 'zh') : null;
       if (ctx.stale()) return;
-      listenState.scripts.zh = pod?.sections?.length ? pod : player.buildFallbackScript(b);
+      listenState.scripts.zh = (pod && (httpsUrl(pod.audio) || pod.sections?.length)) ? pod : player.buildFallbackScript(b);
     }
     listenState.loading = false;
     renderListenPanel();

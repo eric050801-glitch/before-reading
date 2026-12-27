@@ -197,10 +197,19 @@ function checkPodcasts() {
       err(at, 'hosts 要是非空陣列，每項須含 id 與 name');
     }
     const hostIds = new Set((p.hosts ?? []).map((h) => h?.id));
-    if (p.audio !== null && !/^https:\/\/\S+$/.test(p.audio ?? '')) err(at, 'audio 要是 null 或 https 網址');
-    if (!Number.isInteger(p.durationSec) || p.durationSec < 0) err(at, 'durationSec 要是非負整數');
-    if (!Array.isArray(p.sections) || p.sections.length < 2 || p.sections.length > 20) {
-      err(at, `sections 應為 2–20 段，目前 ${p.sections?.length ?? 0}`);
+    const provider = p.provider ?? 'script';
+    if (!['script', 'notebooklm'].includes(provider)) err(at, `provider 要是 script 或 notebooklm（目前 ${p.provider}）`);
+    const isNotebookLM = provider === 'notebooklm';
+    if (isNotebookLM) {
+      if (!/^https:\/\/\S+$/.test(p.audio ?? '')) err(at, 'notebooklm 講稿必須附有效的 https audio 網址');
+      if (!Number.isInteger(p.durationSec) || p.durationSec <= 0) err(at, 'notebooklm 講稿 durationSec 須為正整數');
+    } else {
+      if (p.audio !== null && !/^https:\/\/\S+$/.test(p.audio ?? '')) err(at, 'audio 要是 null 或 https 網址');
+      if (!Number.isInteger(p.durationSec) || p.durationSec < 0) err(at, 'durationSec 要是非負整數');
+    }
+    const minSections = isNotebookLM ? 0 : 2;
+    if (!Array.isArray(p.sections) || p.sections.length < minSections || p.sections.length > 20) {
+      err(at, `sections 應為 ${minSections}–20 段，目前 ${p.sections?.length ?? 0}`);
       continue;
     }
     let chars = 0;
@@ -219,12 +228,14 @@ function checkPodcasts() {
     });
     const prose = texts.join(isEn ? ' ' : '\n');
     if (isEn) {
-      const words = texts.slice(1).join(' ').trim().split(/\s+/).filter(Boolean).length;
-      if (words < 1500) warn(at, `英文講稿合計 ${words} 字（words），偏短（建議 ≥ 1500 words）`);
+      if (!isNotebookLM) {
+        const words = texts.slice(1).join(' ').trim().split(/\s+/).filter(Boolean).length;
+        if (words < 1500) warn(at, `英文講稿合計 ${words} 字（words），偏短（建議 ≥ 1500 words）`);
+      }
       const emoji = prose.match(/\p{Extended_Pictographic}/gu);
       if (emoji) warn(at, `用語檢查：${[...new Set(emoji)].join('、')}`);
     } else {
-      if (chars < 2400) warn(at, `講稿合計 ${chars} 字，偏短（建議 ≥ 2400 字）`);
+      if (!isNotebookLM && chars < 2400) warn(at, `講稿合計 ${chars} 字，偏短（建議 ≥ 2400 字）`);
       const simplified = [...new Set([...prose].filter((ch) => SIMPLIFIED.test(ch)))];
       if (simplified.length) warn(at, `疑似簡體字：${simplified.join('')}`);
       const cliche = prose.match(/本章探討|本書探討|深入剖析|帶領讀者|信息|視頻|軟件|網絡|質量管理|默認|\p{Extended_Pictographic}/gu);

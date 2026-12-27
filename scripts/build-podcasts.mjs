@@ -36,6 +36,7 @@ for (const name of files) {
       words,
       audio: typeof p.audio === 'string' && /^https:\/\//.test(p.audio) ? p.audio : null,
       format: p.format ?? 'dialogue',
+      provider: p.provider ?? 'script',
       hosts: (p.hosts ?? []).map((h) => h.name).filter(Boolean),
       sectionCount: (p.sections ?? []).length,
     };
