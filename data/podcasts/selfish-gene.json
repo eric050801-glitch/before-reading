@@ -14,8 +14,8 @@
       "voice": "Puck"
     }
   ],
-  "audio": null,
-  "durationSec": 0,
+  "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/selfish-gene.mp3",
+  "durationSec": 752,
   "sections": [
     {
       "title": "開場破題：基因才是真正不朽的主角？",
@@ -49,7 +49,7 @@
     },
     {
       "title": "核心框架：複製子與載具的演化觀",
-      "startSec": 0,
+      "startSec": 116,
       "lines": [
         {
           "speaker": "A",
@@ -95,7 +95,7 @@
     },
     {
       "title": "關鍵機制與案例：利他、賽局與合作",
-      "startSec": 0,
+      "startSec": 253,
       "lines": [
         {
           "speaker": "A",
@@ -149,7 +149,7 @@
     },
     {
       "title": "延伸應用與進階章節：文化迷因與延伸表現型",
-      "startSec": 0,
+      "startSec": 449,
       "lines": [
         {
           "speaker": "A",
@@ -195,7 +195,7 @@
     },
     {
       "title": "爭議與限制：書名的誤解與學界論戰",
-      "startSec": 0,
+      "startSec": 576,
       "lines": [
         {
           "speaker": "A",
@@ -233,7 +233,7 @@
     },
     {
       "title": "總結：這本書適合誰、該怎麼讀",
-      "startSec": 0,
+      "startSec": 675,
       "lines": [
         {
           "speaker": "A",

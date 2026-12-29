@@ -14,8 +14,8 @@
       "voice": "Puck"
     }
   ],
-  "audio": null,
-  "durationSec": 0,
+  "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/design-of-everyday-things.mp3",
+  "durationSec": 777,
   "sections": [
     {
       "title": "開場破題",
@@ -53,7 +53,7 @@
     },
     {
       "title": "核心框架",
-      "startSec": 0,
+      "startSec": 146,
       "lines": [
         {
           "speaker": "B",
@@ -119,7 +119,7 @@
     },
     {
       "title": "關鍵機制與案例",
-      "startSec": 0,
+      "startSec": 332,
       "lines": [
         {
           "speaker": "A",
@@ -181,7 +181,7 @@
     },
     {
       "title": "延伸應用與進階章節",
-      "startSec": 0,
+      "startSec": 503,
       "lines": [
         {
           "speaker": "A",
@@ -227,7 +227,7 @@
     },
     {
       "title": "爭議與限制",
-      "startSec": 0,
+      "startSec": 622,
       "lines": [
         {
           "speaker": "A",
@@ -257,7 +257,7 @@
     },
     {
       "title": "總結",
-      "startSec": 0,
+      "startSec": 699,
       "lines": [
         {
           "speaker": "A",

@@ -14,8 +14,8 @@
       "voice": "Puck"
     }
   ],
-  "audio": null,
-  "durationSec": 0,
+  "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/zero-to-one.mp3",
+  "durationSec": 810,
   "sections": [
     {
       "title": "開場破題：從面試難題聊起，什麼是真正的創新？",
@@ -49,7 +49,7 @@
     },
     {
       "title": "核心框架：創造性壟斷與競爭的意識形態",
-      "startSec": 0,
+      "startSec": 129,
       "lines": [
         {
           "speaker": "A",
@@ -87,7 +87,7 @@
     },
     {
       "title": "關鍵機制與案例：小市場起步、冪次法則與七個檢驗問題",
-      "startSec": 0,
+      "startSec": 271,
       "lines": [
         {
           "speaker": "A",
@@ -133,7 +133,7 @@
     },
     {
       "title": "延伸應用與組織運作：打造幫派、人機協作與創辦人的悖論",
-      "startSec": 0,
+      "startSec": 433,
       "lines": [
         {
           "speaker": "A",
@@ -171,7 +171,7 @@
     },
     {
       "title": "爭議與限制：壟斷的代價與事後諸葛的陷阱",
-      "startSec": 0,
+      "startSec": 580,
       "lines": [
         {
           "speaker": "A",
@@ -201,7 +201,7 @@
     },
     {
       "title": "總結：適合誰讀？該怎麼讀？",
-      "startSec": 0,
+      "startSec": 710,
       "lines": [
         {
           "speaker": "A",

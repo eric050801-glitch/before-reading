@@ -14,8 +14,8 @@
       "voice": "Puck"
     }
   ],
-  "audio": null,
-  "durationSec": 0,
+  "audio": "https://github.com/eric050801-glitch/before-reading/releases/download/audio-v1/black-swan.mp3",
+  "durationSec": 538,
   "sections": [
     {
       "title": "開場破題：什麼是黑天鵝事件？",
@@ -41,7 +41,7 @@
     },
     {
       "title": "核心框架：平庸世界與極端世界",
-      "startSec": 0,
+      "startSec": 92,
       "lines": [
         {
           "speaker": "A",
@@ -71,7 +71,7 @@
     },
     {
       "title": "關鍵機制：大腦為什麼總是受騙？",
-      "startSec": 0,
+      "startSec": 202,
       "lines": [
         {
           "speaker": "A",
@@ -101,7 +101,7 @@
     },
     {
       "title": "延伸應用：槓鈴策略與灰天鵝",
-      "startSec": 0,
+      "startSec": 310,
       "lines": [
         {
           "speaker": "A",
@@ -123,7 +123,7 @@
     },
     {
       "title": "爭議與限制：專家如何評價塔雷伯？",
-      "startSec": 0,
+      "startSec": 393,
       "lines": [
         {
           "speaker": "A",
@@ -153,7 +153,7 @@
     },
     {
       "title": "總結：適不適合借、怎麼讀？",
-      "startSec": 0,
+      "startSec": 471,
       "lines": [
         {
           "speaker": "A",
