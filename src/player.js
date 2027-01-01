@@ -20,6 +20,8 @@ let audioUnlocked = false;
 let playSeq = 0;
 let audioUrls = [];
 let audioUrlIdx = 0;
+let activeBlobUrl = '';
+let loadedTrackKey = '';
 let pendingSeekSec = null;
 let isScrubbing = false;
 let lastShellKey = '';
@@ -238,6 +240,17 @@ function saveProgress(force = false) {
   }, state.lang);
 }
 
+function revokeBlobUrl() {
+  if (activeBlobUrl) {
+    try { URL.revokeObjectURL(activeBlobUrl); } catch { /* 忽略 */ }
+    activeBlobUrl = '';
+  }
+}
+
+function trackKey() {
+  return `${state.book?.id ?? ''}|${state.lang}|${state.script?.audio ?? ''}`;
+}
+
 function audioCandidates(rawUrl) {
   const valid = httpsUrl(rawUrl);
   if (!valid) return [];
@@ -245,10 +258,14 @@ function audioCandidates(rawUrl) {
   if (m) {
     try {
       const localUrl = new URL(`audio/${encodeURIComponent(decodeURIComponent(m[1]))}`, document.baseURI).href;
-      return [localUrl, valid];
+      return [
+        { kind: 'url', url: localUrl },
+        { kind: 'blob', url: localUrl },
+        { kind: 'url', url: valid },
+      ];
     } catch { /* fallback to original URL */ }
   }
-  return [valid];
+  return [{ kind: 'url', url: valid }];
 }
 
 export function unlockAudio() {
@@ -278,10 +295,18 @@ function updateMediaSession() {
     if (typeof globalThis.MediaMetadata === 'function') {
       const sec = state.script?.sections?.[state.sectionIndex];
       const isEn = state.lang === 'en';
+      const artwork = [];
+      try {
+        artwork.push(
+          { src: new URL('icons/icon-192.png', document.baseURI).href, sizes: '192x192', type: 'image/png' },
+          { src: new URL('icons/icon-512.png', document.baseURI).href, sizes: '512x512', type: 'image/png' },
+        );
+      } catch { /* 忽略 */ }
       ms.metadata = new MediaMetadata({
         title: sec?.title ? `${isEn ? state.script.title : state.book.title}｜${sec.title}` : (isEn ? state.script.title : state.book.title),
         artist: state.book.author || (isEn ? 'Before Reading' : '讀前說書'),
         album: isEn ? 'Before Reading Podcast' : (state.script?.format === 'dialogue' ? '讀前說書（雙人 Podcast）' : '讀前說書'),
+        artwork,
       });
     }
     ms.playbackState = state.playing ? 'playing' : 'paused';
@@ -422,16 +447,31 @@ function fallbackAudioToTTS() {
   speakFrom(state.sectionIndex, state.lineIndex);
 }
 
-function startAudioCandidate(idx, seq) {
-  audioUrlIdx = idx;
-  const url = audioUrls[idx];
-  if (audioEl.src !== url) audioEl.src = url;
+function tryNextCandidate(idx, seq) {
+  if (seq !== playSeq || idx !== audioUrlIdx || state.mode !== 'audio' || !state.playing) return;
+  if (audioUrlIdx + 1 < audioUrls.length) {
+    startAudioCandidate(audioUrlIdx + 1, seq);
+    return;
+  }
+  fallbackAudioToTTS();
+}
+
+function playElementForCandidate(idx, seq, srcUrl, { isSameLoaded = false } = {}) {
+  const needsSrc = audioEl.src !== srcUrl;
+  if (needsSrc) audioEl.src = srcUrl;
   audioEl.playbackRate = state.rate;
   if (pendingSeekSec !== null && pendingSeekSec > 0 && audioEl.readyState >= 1) {
     const target = isFinite(audioEl.duration)
       ? Math.min(pendingSeekSec, Math.max(0, audioEl.duration - 0.5))
       : pendingSeekSec;
-    try { audioEl.currentTime = target; } catch { /* 忽略 */ }
+    if (!isSameLoaded || Math.abs((audioEl.currentTime || 0) - target) >= 1.0) {
+      try { audioEl.currentTime = target; } catch { /* 忽略 */ }
+    }
+    pendingSeekSec = null;
+  } else if (pendingSeekSec === 0 && isSameLoaded && audioEl.readyState >= 1) {
+    if ((audioEl.currentTime || 0) >= 1.0) {
+      try { audioEl.currentTime = 0; } catch { /* 忽略 */ }
+    }
     pendingSeekSec = null;
   }
   const p = audioEl.play();
@@ -439,7 +479,7 @@ function startAudioCandidate(idx, seq) {
   emit();
   updateMediaSession();
   p?.then?.(() => { audioUnlocked = true; }).catch((err) => {
-    if (seq !== playSeq || state.mode !== 'audio' || !state.playing) return;
+    if (seq !== playSeq || idx !== audioUrlIdx || state.mode !== 'audio' || !state.playing) return;
     if (err?.name === 'AbortError') return;
     if (err?.name === 'NotAllowedError') {
       state.playing = false;
@@ -448,17 +488,48 @@ function startAudioCandidate(idx, seq) {
       emit();
       return;
     }
-    if (audioUrlIdx + 1 < audioUrls.length) {
-      startAudioCandidate(audioUrlIdx + 1, seq);
-      return;
-    }
-    fallbackAudioToTTS();
+    tryNextCandidate(idx, seq);
   });
 }
 
+function startAudioCandidate(idx, seq) {
+  audioUrlIdx = idx;
+  const cand = audioUrls[idx];
+  if (!cand) {
+    fallbackAudioToTTS();
+    return;
+  }
+  if (cand.kind === 'blob') {
+    state.playing = true;
+    emit();
+    updateMediaSession();
+    fetch(cand.url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.arrayBuffer();
+      })
+      .then((buf) => {
+        if (seq !== playSeq || idx !== audioUrlIdx || state.mode !== 'audio' || !state.playing) return;
+        revokeBlobUrl();
+        activeBlobUrl = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+        loadedTrackKey = trackKey();
+        playElementForCandidate(idx, seq, activeBlobUrl, { isSameLoaded: false });
+      })
+      .catch(() => {
+        tryNextCandidate(idx, seq);
+      });
+    return;
+  }
+  const isSameLoaded = audioEl.src === cand.url;
+  loadedTrackKey = trackKey();
+  playElementForCandidate(idx, seq, cand.url, { isSameLoaded });
+}
+
 function playAudioFrom(sec) {
-  audioUrls = audioCandidates(state.script?.audio);
-  if (!audioUrls.length) {
+  const key = trackKey();
+  const sameBlob = !!activeBlobUrl && loadedTrackKey === key && audioEl.src === activeBlobUrl;
+  const nextUrls = audioCandidates(state.script?.audio);
+  if (!nextUrls.length) {
     state.mode = 'tts';
     speakFrom(state.sectionIndex, state.lineIndex);
     return;
@@ -468,6 +539,17 @@ function playAudioFrom(sec) {
   state.error = '';
   const seq = ++playSeq;
   pendingSeekSec = Math.max(0, Number(sec) || 0);
+  if (sameBlob) {
+    audioUrls = [{ kind: 'url', url: activeBlobUrl }];
+    audioUrlIdx = 0;
+    playElementForCandidate(0, seq, activeBlobUrl, { isSameLoaded: true });
+    return;
+  }
+  if (loadedTrackKey !== key) {
+    revokeBlobUrl();
+    loadedTrackKey = key;
+  }
+  audioUrls = nextUrls;
   startAudioCandidate(0, seq);
 }
 
@@ -530,8 +612,12 @@ export function stop() {
   state.active = false;
   state.playing = false;
   state.error = '';
+  playSeq++;
+  pendingSeekSec = null;
   cancelTTS();
   pauseAudio();
+  revokeBlobUrl();
+  loadedTrackKey = '';
   updateMediaSession();
   emit();
 }
@@ -544,11 +630,12 @@ export function seekToSec(sec) {
   if (state.mode === 'audio' && audioEl) {
     try { audioEl.currentTime = target; } catch { /* 忽略 */ }
     saveProgress(true);
+    updateMediaSession();
     emit();
   } else {
     state.lineIndex = 0;
     if (state.playing) speakFrom(state.sectionIndex, 0);
-    else { saveProgress(true); emit(); }
+    else { saveProgress(true); updateMediaSession(); emit(); }
   }
 }
 
@@ -575,6 +662,7 @@ export function setRate(rate) {
   store.setSetting('audioRate', num);
   if (state.mode === 'audio' && audioEl) audioEl.playbackRate = num;
   else if (state.active && state.playing) speakFrom(state.sectionIndex, state.lineIndex);
+  updateMediaSession();
   emit();
 }
 
@@ -709,11 +797,7 @@ export function initPlayer() {
   });
   audioEl.addEventListener('error', () => {
     if (!audioEl.src || audioEl.src === SILENT_WAV || state.mode !== 'audio' || !state.active || !state.playing) return;
-    if (audioUrlIdx + 1 < audioUrls.length) {
-      startAudioCandidate(audioUrlIdx + 1, playSeq);
-      return;
-    }
-    fallbackAudioToTTS();
+    tryNextCandidate(audioUrlIdx, playSeq);
   });
 
   refreshVoices();
@@ -727,9 +811,10 @@ export function initPlayer() {
     const endScrub = () => { isScrubbing = false; };
     playerEl.addEventListener('pointerdown', startScrub);
     playerEl.addEventListener('touchstart', startScrub, { passive: true });
-    playerEl.addEventListener('pointerup', endScrub);
-    playerEl.addEventListener('touchend', endScrub, { passive: true });
-    playerEl.addEventListener('pointercancel', endScrub);
+    window.addEventListener('pointerup', endScrub);
+    window.addEventListener('touchend', endScrub, { passive: true });
+    window.addEventListener('pointercancel', endScrub);
+    window.addEventListener('touchcancel', endScrub);
     playerEl.addEventListener('input', (e) => {
       if (!e.target.classList?.contains('player-range')) return;
       isScrubbing = true;
