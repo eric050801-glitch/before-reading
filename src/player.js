@@ -14,7 +14,16 @@ const ICON_FWD15 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 
 const ICON_CLOSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
 const listeners = new Set();
+const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 let audioEl = null;
+let audioUnlocked = false;
+let playSeq = 0;
+let audioUrls = [];
+let audioUrlIdx = 0;
+let pendingSeekSec = null;
+let isScrubbing = false;
+let lastShellKey = '';
+let activeUtterance = null;
 let playerEl = null;
 let playToken = 0;
 let lastSaveAt = 0;
@@ -229,6 +238,39 @@ function saveProgress(force = false) {
   }, state.lang);
 }
 
+function audioCandidates(rawUrl) {
+  const valid = httpsUrl(rawUrl);
+  if (!valid) return [];
+  const m = valid.match(/^https:\/\/github\.com\/[^/]+\/[^/]+\/releases\/download\/[^/]+\/([^/?#]+\.mp3)$/i);
+  if (m) {
+    try {
+      const localUrl = new URL(`audio/${encodeURIComponent(decodeURIComponent(m[1]))}`, document.baseURI).href;
+      return [localUrl, valid];
+    } catch { /* fallback to original URL */ }
+  }
+  return [valid];
+}
+
+export function unlockAudio() {
+  if (!audioEl || audioUnlocked || state.playing) return;
+  try {
+    if (!audioEl.src) {
+      audioEl.src = SILENT_WAV;
+      const p = audioEl.play();
+      if (p?.then) {
+        p.then(() => {
+          audioUnlocked = true;
+          if (audioEl.src === SILENT_WAV) {
+            try { audioEl.pause(); } catch { /* 忽略 */ }
+            audioEl.removeAttribute('src');
+            audioEl.load();
+          }
+        }).catch(() => {});
+      }
+    }
+  } catch { /* 忽略 */ }
+}
+
 function updateMediaSession() {
   try {
     const ms = globalThis.navigator?.mediaSession;
@@ -243,14 +285,26 @@ function updateMediaSession() {
       });
     }
     ms.playbackState = state.playing ? 'playing' : 'paused';
+    if (state.mode === 'audio' && state.durationSec > 0 && typeof ms.setPositionState === 'function') {
+      try {
+        ms.setPositionState({
+          duration: state.durationSec,
+          playbackRate: state.rate,
+          position: Math.max(0, Math.min(state.currentSec, state.durationSec)),
+        });
+      } catch { /* 忽略不合法數值或舊瀏覽器 */ }
+    }
   } catch { /* 沙盒或舊瀏覽器忽略 */ }
 }
 
 function cancelTTS() {
   playToken++;
+  activeUtterance = null;
   const synth = getSpeech();
   if (!synth) return;
-  try { synth.cancel(); } catch { /* 忽略 */ }
+  try {
+    if (synth.speaking || synth.pending) synth.cancel();
+  } catch { /* 忽略 */ }
 }
 
 function pauseAudio() {
@@ -280,10 +334,12 @@ function speakFrom(sIdx, lIdx) {
   updateMediaSession();
 
   refreshVoices();
+  try { if (synth.paused) synth.resume(); } catch { /* 忽略 */ }
 
   const playNext = (si, li, chunkIdx) => {
     if (myToken !== playToken || !state.playing) return;
     if (si >= sections.length) {
+      activeUtterance = null;
       state.playing = false;
       state.currentSec = state.durationSec;
       saveProgress(true);
@@ -311,6 +367,7 @@ function speakFrom(sIdx, lIdx) {
       return;
     }
     const utter = new SpeechSynthesisUtterance(chunks[chunkIdx]);
+    activeUtterance = utter;
     const voices = state.lang === 'en' ? enVoices : zhVoices;
     utter.lang = state.lang === 'en' ? 'en-US' : 'zh-TW';
     utter.rate = state.rate;
@@ -324,16 +381,19 @@ function speakFrom(sIdx, lIdx) {
     }
     utter.onend = () => {
       if (myToken !== playToken) return;
+      if (activeUtterance === utter) activeUtterance = null;
       playNext(si, li, chunkIdx + 1);
     };
     utter.onerror = (ev) => {
       if (myToken !== playToken) return;
+      if (activeUtterance === utter) activeUtterance = null;
       if (ev?.error === 'canceled' || ev?.error === 'interrupted') return;
       state.playing = false;
       state.error = '語音朗讀暫時無法播放，請再試一次或改讀下方文字稿。';
       emit();
     };
     try { synth.speak(utter); } catch {
+      activeUtterance = null;
       state.playing = false;
       state.error = '瀏覽器擋下了自動語音播放，請再按一次播放鍵。';
       emit();
@@ -343,9 +403,62 @@ function speakFrom(sIdx, lIdx) {
   playNext(state.sectionIndex, state.lineIndex, 0);
 }
 
+function fallbackAudioToTTS() {
+  state.playing = false;
+  if (!state.script?.sections?.length) {
+    if (state.lang === 'zh' && state.bookData) {
+      toast('預錄音檔目前播不了，改用瀏覽器語音朗讀大綱');
+      state.script = buildFallbackScript(state.bookData);
+      state.mode = 'tts';
+      speakFrom(0, 0);
+    } else {
+      toast('預錄音檔暫時無法載入，請確認網路連線後再試');
+      emit();
+    }
+    return;
+  }
+  toast('預錄音檔目前播不了，改用瀏覽器語音朗讀');
+  state.mode = 'tts';
+  speakFrom(state.sectionIndex, state.lineIndex);
+}
+
+function startAudioCandidate(idx, seq) {
+  audioUrlIdx = idx;
+  const url = audioUrls[idx];
+  if (audioEl.src !== url) audioEl.src = url;
+  audioEl.playbackRate = state.rate;
+  if (pendingSeekSec !== null && pendingSeekSec > 0 && audioEl.readyState >= 1) {
+    const target = isFinite(audioEl.duration)
+      ? Math.min(pendingSeekSec, Math.max(0, audioEl.duration - 0.5))
+      : pendingSeekSec;
+    try { audioEl.currentTime = target; } catch { /* 忽略 */ }
+    pendingSeekSec = null;
+  }
+  const p = audioEl.play();
+  state.playing = true;
+  emit();
+  updateMediaSession();
+  p?.then?.(() => { audioUnlocked = true; }).catch((err) => {
+    if (seq !== playSeq || state.mode !== 'audio' || !state.playing) return;
+    if (err?.name === 'AbortError') return;
+    if (err?.name === 'NotAllowedError') {
+      state.playing = false;
+      toast('請再點一次播放鍵開始收聽');
+      updateMediaSession();
+      emit();
+      return;
+    }
+    if (audioUrlIdx + 1 < audioUrls.length) {
+      startAudioCandidate(audioUrlIdx + 1, seq);
+      return;
+    }
+    fallbackAudioToTTS();
+  });
+}
+
 function playAudioFrom(sec) {
-  const url = httpsUrl(state.script?.audio);
-  if (!url) {
+  audioUrls = audioCandidates(state.script?.audio);
+  if (!audioUrls.length) {
     state.mode = 'tts';
     speakFrom(state.sectionIndex, state.lineIndex);
     return;
@@ -353,48 +466,9 @@ function playAudioFrom(sec) {
   cancelTTS();
   state.mode = 'audio';
   state.error = '';
-  if (audioEl.src !== url) audioEl.src = url;
-  audioEl.playbackRate = state.rate;
-  const target = Math.max(0, Number(sec) || 0);
-  const start = () => {
-    if (target > 0 && isFinite(audioEl.duration) && target < audioEl.duration - 1) {
-      try { audioEl.currentTime = target; } catch { /* 忽略 */ }
-    } else if (target > 0 && audioEl.readyState >= 1) {
-      try { audioEl.currentTime = target; } catch { /* 忽略 */ }
-    }
-    const p = audioEl.play();
-    state.playing = true;
-    emit();
-    updateMediaSession();
-    p?.catch?.(() => {
-      // 自動退回瀏覽器語音（例如離線或瀏覽器限制）
-      if (state.mode !== 'audio' || !state.playing) return;
-      state.playing = false;
-      if (!state.script?.sections?.length) {
-        if (state.lang === 'zh' && state.bookData) {
-          toast('預錄音檔目前播不了，改用瀏覽器語音朗讀大綱');
-          state.script = buildFallbackScript(state.bookData);
-          state.mode = 'tts';
-          speakFrom(0, 0);
-        } else {
-          toast('預錄音檔暫時無法載入，請確認網路連線後再試');
-          emit();
-        }
-        return;
-      }
-      toast('預錄音檔目前播不了，改用瀏覽器語音朗讀');
-      state.mode = 'tts';
-      speakFrom(state.sectionIndex, state.lineIndex);
-    });
-  };
-  if (target > 0 && audioEl.readyState < 1) {
-    audioEl.addEventListener('loadedmetadata', start, { once: true });
-    audioEl.load();
-    state.playing = true;
-    emit();
-  } else {
-    start();
-  }
+  const seq = ++playSeq;
+  pendingSeekSec = Math.max(0, Number(sec) || 0);
+  startAudioCandidate(0, seq);
 }
 
 export function playBook(book, podcast = null, { forceMode = null, section = null, line = null, sec = null, resume = true, lang = null } = {}) {
@@ -525,6 +599,7 @@ function bindMediaSession() {
     });
     ms.setActionHandler('previoustrack', () => jumpToSection(state.sectionIndex - 1));
     ms.setActionHandler('nexttrack', () => jumpToSection(state.sectionIndex + 1));
+    ms.setActionHandler('seekto', (d) => { if (typeof d?.seekTime === 'number') seekToSec(d.seekTime); });
   } catch { /* 忽略 */ }
 }
 
@@ -533,6 +608,8 @@ function renderPlayer() {
   document.body.classList.toggle('has-player', state.active);
   playerEl.hidden = !state.active;
   if (!state.active || !state.book) {
+    lastShellKey = '';
+    isScrubbing = false;
     playerEl.innerHTML = '';
     return;
   }
@@ -542,10 +619,22 @@ function renderPlayer() {
   const curSec = Math.max(0, Math.min(Math.floor(state.currentSec), maxSec));
   const modeLabel = state.mode === 'audio' ? '預錄' : '朗讀';
   const langLabel = state.lang === 'en' ? 'EN' : '中文';
-  const existingRange = playerEl.querySelector('.player-range');
-  // 拖曳進度條時只更新數字，避免重繪打斷拖曳手勢
-  if (existingRange && document.activeElement === existingRange) return;
+  const shellKey = `${state.book.id}|${state.lang}|${state.mode}|${state.playing}|${state.rate}|${secTitle}`;
 
+  // 播放中只就地更新時間與進度條，避免 iOS 觸控拖曳或點擊被 innerHTML 重繪打斷
+  if (playerEl.firstElementChild && shellKey === lastShellKey) {
+    const range = playerEl.querySelector('.player-range');
+    const times = playerEl.querySelectorAll('.player-time');
+    if (range) {
+      range.max = String(maxSec);
+      if (!isScrubbing) range.value = String(curSec);
+    }
+    if (times[0] && !isScrubbing) times[0].textContent = formatTime(curSec);
+    if (times[1]) times[1].textContent = formatTime(maxSec);
+    return;
+  }
+
+  lastShellKey = shellKey;
   playerEl.innerHTML = `<div class="player-in">
     <div class="player-progress">
       <span class="player-time">${formatTime(curSec)}</span>
@@ -574,16 +663,33 @@ export function initPlayer() {
   playerEl = document.getElementById('player');
   state.rate = store.settings().audioRate ?? 1;
 
-  audioEl = new Audio();
+  audioEl = document.createElement('audio');
   audioEl.preload = 'metadata';
-  audioEl.addEventListener('loadedmetadata', () => {
+  audioEl.playsInline = true;
+  audioEl.setAttribute('playsinline', '');
+  audioEl.setAttribute('webkit-playsinline', '');
+  audioEl.hidden = true;
+  document.body.append(audioEl);
+
+  const applyPendingSeek = () => {
+    if (audioEl.src === SILENT_WAV || !state.active || state.mode !== 'audio') return;
     if (isFinite(audioEl.duration) && audioEl.duration > 0) {
       state.durationSec = Math.round(audioEl.duration);
-      emit();
     }
-  });
+    if (pendingSeekSec !== null && pendingSeekSec > 0 && audioEl.readyState >= 1) {
+      const target = isFinite(audioEl.duration)
+        ? Math.min(pendingSeekSec, Math.max(0, audioEl.duration - 0.5))
+        : pendingSeekSec;
+      try { audioEl.currentTime = target; } catch { /* 忽略 */ }
+      pendingSeekSec = null;
+    }
+    updateMediaSession();
+    emit();
+  };
+  audioEl.addEventListener('loadedmetadata', applyPendingSeek);
+  audioEl.addEventListener('canplay', applyPendingSeek);
   audioEl.addEventListener('timeupdate', () => {
-    if (state.mode !== 'audio' || !state.active) return;
+    if (audioEl.src === SILENT_WAV || state.mode !== 'audio' || !state.active) return;
     state.currentSec = audioEl.currentTime || 0;
     const nextSecIdx = sectionAtSec(state.script, state.currentSec);
     if (nextSecIdx !== state.sectionIndex) {
@@ -594,7 +700,7 @@ export function initPlayer() {
     emit();
   });
   audioEl.addEventListener('ended', () => {
-    if (state.mode !== 'audio') return;
+    if (audioEl.src === SILENT_WAV || state.mode !== 'audio' || !state.active) return;
     state.playing = false;
     state.currentSec = state.durationSec;
     saveProgress(true);
@@ -602,23 +708,12 @@ export function initPlayer() {
     emit();
   });
   audioEl.addEventListener('error', () => {
-    if (state.mode !== 'audio' || !state.active || !state.playing) return;
-    state.playing = false;
-    if (!state.script?.sections?.length) {
-      if (state.lang === 'zh' && state.bookData) {
-        toast('預錄音檔無法載入，改用瀏覽器語音朗讀大綱');
-        state.script = buildFallbackScript(state.bookData);
-        state.mode = 'tts';
-        speakFrom(0, 0);
-      } else {
-        toast('預錄音檔無法載入，請確認網路連線後再試');
-        emit();
-      }
+    if (!audioEl.src || audioEl.src === SILENT_WAV || state.mode !== 'audio' || !state.active || !state.playing) return;
+    if (audioUrlIdx + 1 < audioUrls.length) {
+      startAudioCandidate(audioUrlIdx + 1, playSeq);
       return;
     }
-    toast('預錄音檔無法載入，自動改用瀏覽器語音');
-    state.mode = 'tts';
-    speakFrom(state.sectionIndex, state.lineIndex);
+    fallbackAudioToTTS();
   });
 
   refreshVoices();
@@ -626,6 +721,21 @@ export function initPlayer() {
   bindMediaSession();
 
   if (playerEl) {
+    const startScrub = (e) => {
+      if (e.target.classList?.contains('player-range')) isScrubbing = true;
+    };
+    const endScrub = () => { isScrubbing = false; };
+    playerEl.addEventListener('pointerdown', startScrub);
+    playerEl.addEventListener('touchstart', startScrub, { passive: true });
+    playerEl.addEventListener('pointerup', endScrub);
+    playerEl.addEventListener('touchend', endScrub, { passive: true });
+    playerEl.addEventListener('pointercancel', endScrub);
+    playerEl.addEventListener('input', (e) => {
+      if (!e.target.classList?.contains('player-range')) return;
+      isScrubbing = true;
+      const t = playerEl.querySelector('.player-time');
+      if (t) t.textContent = formatTime(Number(e.target.value));
+    });
     playerEl.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-p]');
       if (!btn) return;
@@ -643,7 +753,10 @@ export function initPlayer() {
       if (act === 'close') stop();
     });
     playerEl.addEventListener('change', (e) => {
-      if (e.target.classList?.contains('player-range')) seekToSec(Number(e.target.value));
+      if (e.target.classList?.contains('player-range')) {
+        isScrubbing = false;
+        seekToSec(Number(e.target.value));
+      }
     });
   }
 }

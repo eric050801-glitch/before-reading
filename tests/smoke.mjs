@@ -560,6 +560,64 @@ await test('Service worker：首次載入後可離線閱讀', { sw: 'allow', all
   await page.waitForSelector('.oneliner');
 });
 
+await test('Podcast 播放器：同源 audio/mpeg、Range 206、timeupdate 不重建 DOM、SW 不快取 audio/', { sw: 'allow', allow: [/fonts/] }, async (page) => {
+  await go(page, '#book-why-we-sleep', '[data-act="listen"]');
+  const audioResponses = [];
+  page.on('response', (res) => {
+    if (res.url().includes('/before-reading/audio/why-we-sleep.mp3')) {
+      audioResponses.push({ status: res.status(), type: res.headers()['content-type'] ?? '', acceptRanges: res.headers()['accept-ranges'] ?? '' });
+    }
+  });
+  // 等背景預載完成，讓點擊「收聽」走同步 play()
+  await page.waitForTimeout(300);
+  await page.click('[data-act="listen"]');
+  await page.waitForSelector('#player:not([hidden]) .player-range');
+
+  const audioInfo = await page.evaluate(() => {
+    const a = document.querySelector('audio');
+    return a ? { src: a.src, playsInline: a.playsInline, hasAttr: a.hasAttribute('playsinline'), preload: a.preload } : null;
+  });
+  assert.ok(audioInfo, '頁面應掛載持久 <audio> 元素');
+  assert.match(audioInfo.src, /\/before-reading\/audio\/why-we-sleep\.mp3$/, '應優先使用同源 MP3 網址');
+  assert.equal(audioInfo.playsInline, true, '應設定 playsInline');
+  assert.equal(audioInfo.hasAttr, true, '應設定 playsinline 屬性');
+
+  await page.waitForFunction(() => {
+    const a = document.querySelector('audio');
+    return a && a.readyState >= 1 && isFinite(a.duration) && a.duration > 300;
+  }, { timeout: 10000 });
+  assert.ok(audioResponses.some((r) => (r.status === 200 || r.status === 206) && r.type.startsWith('audio/mpeg')), `預期收到 audio/mpeg 200/206，實得：${JSON.stringify(audioResponses)}`);
+
+  // 模擬 timeupdate，確認不會置換 .player-range DOM 節點（避免 iOS 拖曳中斷）
+  const rangeCheck = await page.evaluate(() => {
+    const before = document.querySelector('#player .player-range');
+    const a = document.querySelector('audio');
+    a.currentTime = 42;
+    a.dispatchEvent(new Event('timeupdate'));
+    const after = document.querySelector('#player .player-range');
+    return {
+      sameNode: before === after,
+      value: Number(after?.value),
+      timeText: document.querySelector('#player .player-time')?.textContent,
+    };
+  });
+  assert.equal(rangeCheck.sameNode, true, 'timeupdate 時不可重建 .player-range 節點');
+  assert.equal(rangeCheck.value, 42);
+  assert.equal(rangeCheck.timeText, '0:42');
+
+  // 確認 SW 沒有把音檔塞進快取
+  const cachedAudio = await page.evaluate(async () => {
+    const names = await caches.keys();
+    for (const n of names) {
+      const c = await caches.open(n);
+      const keys = await c.keys();
+      if (keys.some((r) => r.url.includes('/audio/'))) return true;
+    }
+    return false;
+  });
+  assert.equal(cachedAudio, false, 'Service Worker 不應快取 audio/ 檔案');
+});
+
 await browser.close();
 server.close();
 const failed = results.filter((ok) => !ok).length;

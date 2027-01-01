@@ -1,5 +1,5 @@
 // 離線快取。改版時把 VERSION 加一，舊快取會清掉。
-const VERSION = 'v16';
+const VERSION = 'v17';
 // GitHub Pages 同一網域下可能有別的 App，只能清自己前綴的快取
 const PREFIX = 'duqian-';
 const SHELL = `${PREFIX}shell-${VERSION}`;
@@ -47,6 +47,7 @@ async function staleWhileRevalidate(event, cacheName, request) {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  if (request.headers.has('range')) return;
   const url = new URL(request.url);
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     event.respondWith(staleWhileRevalidate(event, FONTS, request));
@@ -55,6 +56,7 @@ self.addEventListener('fetch', (event) => {
   const scope = new URL(self.registration.scope);
   if (url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   const path = url.pathname.slice(scope.pathname.length);
+  if (path.startsWith('audio/')) return;
   if (request.mode === 'navigate' && (path === '' || path === 'index.html')) {
     event.respondWith(staleWhileRevalidate(event, SHELL, new Request('index.html')));
     return;

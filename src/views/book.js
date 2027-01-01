@@ -358,6 +358,9 @@ export async function render(el, id, ctx) {
     el.querySelector('.records ul').innerHTML = html;
     el.querySelector('.records').hidden = false;
   });
+  // 預先背景載入 Podcast 索引與講稿，點「收聽」時能在同一個手勢內同步 play()（iOS Safari 必要）
+  if (b.outline) ensureListen(listenState.lang).catch(() => {});
+
   // 訂閱播放器狀態，切換書籍時自動退訂
   const unsubPlayer = player.subscribe(updateListenHighlights);
   ctx.signal.addEventListener('abort', unsubPlayer, { once: true });
@@ -388,6 +391,7 @@ export async function render(el, id, ctx) {
     if (t.dataset.llang) {
       const nextLang = t.dataset.llang === 'en' ? 'en' : 'zh';
       if (nextLang !== listenState.lang) {
+        if (player.getState().active && player.getState().book?.id === b.id) player.unlockAudio();
         listenState.lang = nextLang;
         store.setSetting('audioLang', nextLang);
         ensureListen(nextLang).then(() => {
@@ -405,6 +409,15 @@ export async function render(el, id, ctx) {
       show('listen');
       toContent();
       el.querySelector('#tab-listen')?.focus({ preventScroll: true });
+      const ready = listenState.indexLoaded ? currentScript() : null;
+      if (ready) {
+        const ps = player.getState();
+        if (!(ps.active && ps.book?.id === b.id && ps.lang === listenState.lang && ps.playing)) {
+          player.playBook(b, ready.fallback ? null : ready, { forceMode: listenState.forceMode, lang: listenState.lang });
+        }
+        return;
+      }
+      player.unlockAudio();
       ensureListen(listenState.lang).then(async () => {
         if (ctx.stale()) return;
         let playLang = listenState.lang;
