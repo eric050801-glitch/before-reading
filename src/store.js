@@ -6,7 +6,7 @@ export const STATUSES = { want: '想讀', reading: '在讀', done: '讀完' };
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,80}$/i;
 
 const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, owned: {}, audioPos: {}, searchHistory: [], settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [], audioRate: 1, audioLang: 'zh' } });
-const MAX_HISTORY = 12;
+const MAX_HISTORY = 20;
 export const AUDIO_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 export const AUDIO_LANGS = ['zh', 'en'];
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

@@ -24,6 +24,7 @@ export function askLibrary({ title, author, original }) {
 
 const options = (entries, value, all) => [['', all], ...entries].map(([v, t]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(t)}</option>`).join('');
 const sameBook = (a, b) => normalize(a.title) === normalize(b.title) && normalize(a.author) === normalize(b.author);
+const CLOCK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 
 export function render(el, _id, ctx) {
   const pool = () => [...catalog.books, ...store.customBooks().map((c) => ({ ...c.outline, ...c }))];
@@ -34,9 +35,11 @@ export function render(el, _id, ctx) {
   if (state.cat && !cats.some((c) => c.id === state.cat || c.group === state.cat)) state.cat = '';
   el.innerHTML = `<div class="wrap narrow">
     <h1 class="page">找書</h1>
-    <form role="search" id="search-form"><label class="sr" for="q">搜尋書名、作者或主題</label>
-      <input id="q" class="field" type="search" placeholder="書名、作者或主題" autocomplete="off" enterkeyhint="search"></form>
-    <section class="search-history" id="history" aria-label="搜尋紀錄" hidden></section>
+    <div class="search-box">
+      <form role="search" id="search-form"><label class="sr" for="q">搜尋書名、作者或主題</label>
+        <input id="q" class="field" type="search" placeholder="書名、作者或主題" autocomplete="off" enterkeyhint="search" aria-autocomplete="list" aria-controls="history" aria-expanded="false"></form>
+      <section class="search-history" id="history" aria-label="搜尋紀錄" hidden></section>
+    </div>
     <div class="filters">
       <label class="sr" for="f-lang">語言</label><select id="f-lang" data-f="lang">${options(langs.map((l) => [l, l]), state.lang, '語言')}</select>
       <label class="sr" for="f-diff">難度</label><select id="f-diff" data-f="difficulty">${options(Object.entries(DIFFICULTY), state.difficulty, '難度')}</select>
@@ -46,28 +49,36 @@ export function render(el, _id, ctx) {
     <section class="online"><h2>上網找更多書</h2><p class="note">查 Open Library 和 Google Books 的書目，找到後可以加進書單。</p>
       <button type="button" class="btn" id="go">上網找更多書</button><div id="online" aria-live="polite"></div></section></div>`;
 
+  const box = el.querySelector('.search-box');
   const input = el.querySelector('#q');
   const historyEl = el.querySelector('#history');
   const out = el.querySelector('#online');
   input.value = state.q;
+  let historyOpen = false;
 
   const drawHistory = () => {
-    const items = store.searchHistory();
-    historyEl.hidden = !items.length;
-    if (!items.length) { historyEl.innerHTML = ''; return; }
+    const all = store.searchHistory();
+    const needle = normalize(input.value);
+    const items = needle ? all.filter((q) => normalize(q).includes(needle)) : all;
+    const show = historyOpen && items.length > 0;
+    historyEl.hidden = !show;
+    input.setAttribute('aria-expanded', String(show));
+    if (!show) { historyEl.innerHTML = ''; return; }
     historyEl.innerHTML = `<div class="history-head">
       <span class="note">最近搜尋</span>
-      <button type="button" class="link" data-act="clear-history">清除</button>
+      <button type="button" class="link" data-act="clear-history">清除紀錄</button>
     </div>
-    <div class="history-list">${items.map((q) => `<span class="history-chip">
-      <button type="button" class="history-q" data-hq="${esc(q)}">${esc(q)}</button>
+    <ul class="history-list" role="listbox">${items.map((q) => `<li class="history-item">
+      <button type="button" class="history-q" role="option" data-hq="${esc(q)}">${CLOCK_ICON}<span>${esc(q)}</span></button>
       <button type="button" class="history-del" data-hdel="${esc(q)}" aria-label="移除搜尋紀錄「${esc(q)}」" title="移除">${closeIcon}</button>
-    </span>`).join('')}</div>`;
+    </li>`).join('')}</ul>`;
   };
 
+  const openHistory = () => { historyOpen = true; drawHistory(); };
+  const closeHistory = () => { historyOpen = false; drawHistory(); };
   const remember = (q) => {
     store.addSearchHistory(q);
-    drawHistory();
+    if (historyOpen) drawHistory();
   };
 
   const local = () => {
@@ -107,6 +118,7 @@ export function render(el, _id, ctx) {
     const q = input.value.trim();
     if (!q) { input.focus(); out.innerHTML = '<p class="warn">先在上面的搜尋框輸入書名或作者。</p>'; return; }
     remember(q);
+    closeHistory();
     controller?.abort();
     controller = new AbortController();
     const mine = controller;
@@ -123,11 +135,18 @@ export function render(el, _id, ctx) {
   drawHistory();
   local();
   drawOnline();
-  input.oninput = () => { state.q = input.value; local(); };
+  input.onfocus = openHistory;
+  input.onclick = openHistory;
+  input.oninput = () => { state.q = input.value; local(); if (historyOpen) drawHistory(); };
+  input.onkeydown = (e) => { if (e.key === 'Escape' && historyOpen) { e.preventDefault(); closeHistory(); } };
+  historyEl.onmousedown = (e) => { if (e.target.closest('button')) e.preventDefault(); };
+  document.addEventListener('pointerdown', (e) => { if (historyOpen && !box.contains(e.target)) closeHistory(); }, { signal: ctx.signal });
+  document.addEventListener('focusin', (e) => { if (historyOpen && !box.contains(e.target)) closeHistory(); }, { signal: ctx.signal });
   el.querySelector('#search-form').onsubmit = (e) => {
     e.preventDefault();
     const q = input.value.trim();
     if (q) remember(q);
+    closeHistory();
     input.blur();
   };
   el.onchange = (e) => { const f = e.target.dataset.f; if (f) { state[f] = e.target.value; local(); } };
@@ -140,6 +159,8 @@ export function render(el, _id, ctx) {
       state.q = q;
       input.value = q;
       remember(q);
+      closeHistory();
+      input.blur();
       local();
       return;
     }
@@ -150,8 +171,8 @@ export function render(el, _id, ctx) {
     }
     if (t.dataset.act === 'clear-history') {
       const undo = store.clearSearchHistory();
-      drawHistory();
-      ctx.toast('已清除搜尋紀錄', () => { undo(); drawHistory(); });
+      closeHistory();
+      ctx.toast('已清除搜尋紀錄', () => { undo(); openHistory(); });
       return;
     }
     if (t.id === 'go') run();

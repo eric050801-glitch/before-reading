@@ -560,42 +560,69 @@ await test('Service worker：首次載入後可離線閱讀', { sw: 'allow', all
   await page.waitForSelector('.oneliner');
 });
 
-await test('搜尋紀錄：送出、點擊結果、重整保留、刪除、清除與復原、XSS 與窄螢幕', { viewport: { width: 360, height: 740 } }, async (page) => {
+await test('搜尋紀錄：點擊下拉、即時篩選、點擊結果、重整保留、刪除、清除與復原、XSS 與窄螢幕', { viewport: { width: 360, height: 740 } }, async (page) => {
   await go(page, '#find', '#q');
   assert.equal(await page.locator('#history').isVisible(), false);
 
   await page.fill('#q', '多巴胺過度');
   await page.press('#q', 'Enter');
-  await page.waitForSelector('#history:not([hidden])');
+  assert.equal(await page.locator('#history').isVisible(), false, '送出後下拉應收合');
   assert.match(await page.textContent('#results'), /多巴胺國度/);
-  assert.deepEqual(await page.locator('#history .history-q').allTextContents(), ['多巴胺過度']);
 
   // 重複查詢應去重並移到最前面
   await page.fill('#q', '論自由');
   await page.click('#results a[href="#book-on-liberty"]');
   await page.waitForSelector('[role=tab]');
-  await go(page, '#find', '#history:not([hidden])');
-  assert.deepEqual(await page.locator('#history .history-q').allTextContents(), ['論自由', '多巴胺過度']);
-
+  await go(page, '#find', '#q');
   await page.reload();
+  await page.waitForSelector('#q');
+  assert.equal(await page.locator('#history').isVisible(), false, '重整後未點擊搜尋框前應維持收合');
+
+  // 清空後點擊搜尋框應自動下拉顯示時鐘圖示與所有紀錄
+  await page.fill('#q', '');
+  await page.click('#q');
   await page.waitForSelector('#history:not([hidden])');
   assert.deepEqual(await page.locator('#history .history-q').allTextContents(), ['論自由', '多巴胺過度']);
+  assert.equal(await page.locator('#history .history-q svg').count(), 2);
 
-  // 點紀錄標籤應回填並篩選結果
+  // 輸入文字應即時篩選下拉紀錄
+  await page.fill('#q', '多巴');
+  assert.deepEqual(await page.locator('#history .history-q').allTextContents(), ['多巴胺過度']);
+  await page.fill('#q', '');
+  assert.equal(await page.locator('#history .history-q').count(), 2);
+
+  // 按 Escape 收合
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#history').isVisible(), false);
+
+  // 點紀錄列應回填、篩選結果並收合
+  await page.click('#q');
+  await page.waitForSelector('#history:not([hidden])');
   await page.click('#history .history-q >> nth=1');
   assert.equal(await page.inputValue('#q'), '多巴胺過度');
+  assert.equal(await page.locator('#history').isVisible(), false);
   assert.match(await page.textContent('#results'), /多巴胺國度/);
+
+  // 點外部應收合
+  await page.click('#q');
+  await page.waitForSelector('#history:not([hidden])');
+  await page.click('h1.page');
+  assert.equal(await page.locator('#history').isVisible(), false);
 
   // XSS 與超長字串應安全跳脫且無水平捲動
   const longBad = `<script>window.__xss=1</script>超長查詢測試字串${'書'.repeat(40)}`;
   await page.fill('#q', longBad);
   await page.press('#q', 'Enter');
+  await page.fill('#q', '');
+  await page.click('#q');
+  await page.waitForSelector('#history:not([hidden])');
   assert.equal(await page.evaluate(() => window.__xss), undefined);
   assert.equal(await page.locator('#history script').count(), 0);
   assert.deepEqual(await layout(page), clean);
 
-  // 單筆刪除
+  // 單筆刪除並維持下拉開啟
   await page.click('#history .history-del >> nth=0');
+  assert.equal(await page.locator('#history').isVisible(), true);
   assert.equal(await page.locator('#history .history-q').count(), 2);
 
   // 全部清除與復原
