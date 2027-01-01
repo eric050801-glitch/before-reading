@@ -1,5 +1,5 @@
 // 離線快取。改版時把 VERSION 加一，舊快取會清掉。
-const VERSION = 'v18';
+const VERSION = 'v19';
 // GitHub Pages 同一網域下可能有別的 App，只能清自己前綴的快取
 const PREFIX = 'duqian-';
 const SHELL = `${PREFIX}shell-${VERSION}`;

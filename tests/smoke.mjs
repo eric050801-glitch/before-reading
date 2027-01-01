@@ -560,6 +560,52 @@ await test('Service worker：首次載入後可離線閱讀', { sw: 'allow', all
   await page.waitForSelector('.oneliner');
 });
 
+await test('搜尋紀錄：送出、點擊結果、重整保留、刪除、清除與復原、XSS 與窄螢幕', { viewport: { width: 360, height: 740 } }, async (page) => {
+  await go(page, '#find', '#q');
+  assert.equal(await page.locator('#history').isVisible(), false);
+
+  await page.fill('#q', '多巴胺過度');
+  await page.press('#q', 'Enter');
+  await page.waitForSelector('#history:not([hidden])');
+  assert.match(await page.textContent('#results'), /多巴胺國度/);
+  assert.deepEqual(await page.locator('#history .history-q').allTextContents(), ['多巴胺過度']);
+
+  // 重複查詢應去重並移到最前面
+  await page.fill('#q', '論自由');
+  await page.click('#results a[href="#book-on-liberty"]');
+  await page.waitForSelector('[role=tab]');
+  await go(page, '#find', '#history:not([hidden])');
+  assert.deepEqual(await page.locator('#history .history-q').allTextContents(), ['論自由', '多巴胺過度']);
+
+  await page.reload();
+  await page.waitForSelector('#history:not([hidden])');
+  assert.deepEqual(await page.locator('#history .history-q').allTextContents(), ['論自由', '多巴胺過度']);
+
+  // 點紀錄標籤應回填並篩選結果
+  await page.click('#history .history-q >> nth=1');
+  assert.equal(await page.inputValue('#q'), '多巴胺過度');
+  assert.match(await page.textContent('#results'), /多巴胺國度/);
+
+  // XSS 與超長字串應安全跳脫且無水平捲動
+  const longBad = `<script>window.__xss=1</script>超長查詢測試字串${'書'.repeat(40)}`;
+  await page.fill('#q', longBad);
+  await page.press('#q', 'Enter');
+  assert.equal(await page.evaluate(() => window.__xss), undefined);
+  assert.equal(await page.locator('#history script').count(), 0);
+  assert.deepEqual(await layout(page), clean);
+
+  // 單筆刪除
+  await page.click('#history .history-del >> nth=0');
+  assert.equal(await page.locator('#history .history-q').count(), 2);
+
+  // 全部清除與復原
+  await page.click('[data-act="clear-history"]');
+  assert.equal(await page.locator('#history').isVisible(), false);
+  await page.click('#toast button');
+  await page.waitForSelector('#history:not([hidden])');
+  assert.equal(await page.locator('#history .history-q').count(), 2);
+});
+
 await test('Podcast 播放器：同源 audio/mpeg、Range 206、timeupdate 不重建 DOM、SW 不快取 audio/', { sw: 'allow', allow: [/fonts/] }, async (page) => {
   await go(page, '#book-why-we-sleep', '[data-act="listen"]');
   const audioResponses = [];

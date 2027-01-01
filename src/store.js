@@ -5,7 +5,8 @@ const KEY = 'duqian.v1';
 export const STATUSES = { want: '想讀', reading: '在讀', done: '讀完' };
 const ID_RE = /^[a-z0-9][a-z0-9-]{0,80}$/i;
 
-const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, owned: {}, audioPos: {}, settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [], audioRate: 1, audioLang: 'zh' } });
+const blank = () => ({ version: 1, lists: {}, progress: {}, notes: {}, custom: {}, owned: {}, audioPos: {}, searchHistory: [], settings: { fontSize: 'normal', theme: 'system', view: 'spine', sort: 'title', favorites: [], audioRate: 1, audioLang: 'zh' } });
+const MAX_HISTORY = 12;
 export const AUDIO_RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
 export const AUDIO_LANGS = ['zh', 'en'];
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -46,6 +47,17 @@ function clean(raw) {
       updatedAt: Number(v.updatedAt) || 0,
     };
   });
+  if (Array.isArray(raw.searchHistory)) {
+    const seen = new Set();
+    for (const item of raw.searchHistory) {
+      const q = str(item, 100).trim();
+      const k = q.toLowerCase();
+      if (!q || seen.has(k)) continue;
+      seen.add(k);
+      s.searchHistory.push(q);
+      if (s.searchHistory.length >= MAX_HISTORY) break;
+    }
+  }
   const t = isObj(raw.settings) ? raw.settings : {};
   const pick = (k, allowed) => { if (allowed.includes(t[k])) s.settings[k] = t[k]; };
   pick('fontSize', ['small', 'normal', 'large']);
@@ -122,6 +134,25 @@ export function setAudioPos(id, pos, lang = 'zh') {
   save();
 }
 
+export const searchHistory = () => state.searchHistory;
+export function addSearchHistory(query) {
+  const q = str(query, 100).trim();
+  if (!q) return;
+  const k = q.toLowerCase();
+  state.searchHistory = [q, ...state.searchHistory.filter((x) => x.toLowerCase() !== k)].slice(0, MAX_HISTORY);
+  save();
+}
+export function removeSearchHistory(query) {
+  state.searchHistory = state.searchHistory.filter((x) => x !== query);
+  save();
+}
+export function clearSearchHistory() {
+  const before = [...state.searchHistory];
+  state.searchHistory = [];
+  save();
+  return () => { state.searchHistory = before; save(); };
+}
+
 // 手邊有的書：放在哪、哪個版本、為什麼留著。只存在這台裝置，公開的書目不含這些
 export const ownedIds = () => Object.keys(state.owned);
 export const ownedOf = (id) => (Object.hasOwn(state.owned, id) ? state.owned[id] : null);
@@ -177,6 +208,17 @@ export function importText(text) {
   for (const [id, v] of Object.entries(inc.lists)) if (!state.lists[id] || v.updatedAt > state.lists[id].updatedAt) state.lists[id] = v;
   for (const [id, v] of Object.entries(inc.owned)) if (!state.owned[id] || v.updatedAt > state.owned[id].updatedAt) state.owned[id] = v;
   for (const [id, v] of Object.entries(inc.audioPos)) if (!state.audioPos[id] || v.updatedAt > state.audioPos[id].updatedAt) state.audioPos[id] = v;
+  if (inc.searchHistory.length) {
+    const seen = new Set(state.searchHistory.map((x) => x.toLowerCase()));
+    for (const q of inc.searchHistory) {
+      const k = q.toLowerCase();
+      if (!seen.has(k)) {
+        seen.add(k);
+        state.searchHistory.push(q);
+      }
+      if (state.searchHistory.length >= MAX_HISTORY) break;
+    }
+  }
   for (const [id, v] of Object.entries(inc.progress)) state.progress[id] = [...new Set([...readChapters(id), ...v])];
   for (const [id, v] of Object.entries(inc.notes)) {
     const old = state.notes[id];

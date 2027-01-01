@@ -338,6 +338,19 @@ dd { margin: 2px 0 0; }
 .entry-actions .btn { padding: 0 14px; font-size: max(13px, .88rem); }
 
 /* 找書、書單 */
+.search-history { margin-top: 8px; }
+.history-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.history-head .link { min-height: 36px; padding-inline: 4px; }
+.history-list { display: flex; gap: 6px; overflow-x: auto; padding-block: 2px 4px; scrollbar-width: none; }
+.history-list::-webkit-scrollbar { display: none; }
+.history-chip { flex: none; max-width: 100%; display: inline-flex; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.history-q { min-height: 38px; max-width: 14em; padding: 0 6px 0 13px; border: 0; background: none; color: var(--ink); font-size: max(13px, .88rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-del { flex: none; width: 34px; height: 38px; display: grid; place-items: center; border: 0; background: none; color: var(--ink2); padding: 0 4px 0 0; }
+.history-del svg { width: 14px; height: 14px; }
+@media (hover: hover) {
+  .history-q:hover { color: var(--accent); }
+  .history-del:hover { background: var(--sunk); color: var(--ink); }
+}
 .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block: 10px 14px; }
 .filters select { width: 100%; }
 .online { margin-block: 2.4rem 2rem; }
@@ -406,6 +419,7 @@ body.has-player #toast { bottom: calc(174px + env(safe-area-inset-bottom)); }
 @media (min-width: 600px) {
   .cover-large { width: 138px; height: 200px; }
   .chips { flex-wrap: wrap; }
+  .history-list { flex-wrap: wrap; }
   .today-in { gap: 32px; }
   .today-title { font-size: 1.8rem; }
   .plank { border-radius: 2px; }

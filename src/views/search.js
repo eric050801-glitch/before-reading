@@ -1,7 +1,7 @@
 import { catalog, searchBooks, loadLibraries, normalize } from '../data.js';
 import * as store from '../store.js';
 import { searchOnline } from '../online.js';
-import { esc, bookRow, categoryOptions, libraryButton, libraryQuery, sortLibraries, DIFFICULTY } from '../ui.js';
+import { esc, bookRow, categoryOptions, libraryButton, libraryQuery, sortLibraries, closeIcon, DIFFICULTY } from '../ui.js';
 
 // 返回時保留上次的查詢
 const state = { q: '', lang: '', difficulty: '', cat: '', online: null };
@@ -36,6 +36,7 @@ export function render(el, _id, ctx) {
     <h1 class="page">找書</h1>
     <form role="search" id="search-form"><label class="sr" for="q">搜尋書名、作者或主題</label>
       <input id="q" class="field" type="search" placeholder="書名、作者或主題" autocomplete="off" enterkeyhint="search"></form>
+    <section class="search-history" id="history" aria-label="搜尋紀錄" hidden></section>
     <div class="filters">
       <label class="sr" for="f-lang">語言</label><select id="f-lang" data-f="lang">${options(langs.map((l) => [l, l]), state.lang, '語言')}</select>
       <label class="sr" for="f-diff">難度</label><select id="f-diff" data-f="difficulty">${options(Object.entries(DIFFICULTY), state.difficulty, '難度')}</select>
@@ -46,8 +47,28 @@ export function render(el, _id, ctx) {
       <button type="button" class="btn" id="go">上網找更多書</button><div id="online" aria-live="polite"></div></section></div>`;
 
   const input = el.querySelector('#q');
+  const historyEl = el.querySelector('#history');
   const out = el.querySelector('#online');
   input.value = state.q;
+
+  const drawHistory = () => {
+    const items = store.searchHistory();
+    historyEl.hidden = !items.length;
+    if (!items.length) { historyEl.innerHTML = ''; return; }
+    historyEl.innerHTML = `<div class="history-head">
+      <span class="note">最近搜尋</span>
+      <button type="button" class="link" data-act="clear-history">清除</button>
+    </div>
+    <div class="history-list">${items.map((q) => `<span class="history-chip">
+      <button type="button" class="history-q" data-hq="${esc(q)}">${esc(q)}</button>
+      <button type="button" class="history-del" data-hdel="${esc(q)}" aria-label="移除搜尋紀錄「${esc(q)}」" title="移除">${closeIcon}</button>
+    </span>`).join('')}</div>`;
+  };
+
+  const remember = (q) => {
+    store.addSearchHistory(q);
+    drawHistory();
+  };
 
   const local = () => {
     const found = searchBooks(pool(), state.q, state);
@@ -85,6 +106,7 @@ export function render(el, _id, ctx) {
   const run = async () => {
     const q = input.value.trim();
     if (!q) { input.focus(); out.innerHTML = '<p class="warn">先在上面的搜尋框輸入書名或作者。</p>'; return; }
+    remember(q);
     controller?.abort();
     controller = new AbortController();
     const mine = controller;
@@ -98,14 +120,40 @@ export function render(el, _id, ctx) {
     if (out.isConnected) drawOnline(); else if (location.hash === '#find') ctx.rerender();
   };
 
+  drawHistory();
   local();
   drawOnline();
   input.oninput = () => { state.q = input.value; local(); };
-  el.querySelector('#search-form').onsubmit = (e) => { e.preventDefault(); input.blur(); };
+  el.querySelector('#search-form').onsubmit = (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (q) remember(q);
+    input.blur();
+  };
   el.onchange = (e) => { const f = e.target.dataset.f; if (f) { state[f] = e.target.value; local(); } };
   el.onclick = (e) => {
+    if (e.target.closest('#results a') && state.q.trim()) remember(state.q);
     const t = e.target.closest('button');
     if (!t) return;
+    if (t.dataset.hq !== undefined) {
+      const q = t.dataset.hq;
+      state.q = q;
+      input.value = q;
+      remember(q);
+      local();
+      return;
+    }
+    if (t.dataset.hdel !== undefined) {
+      store.removeSearchHistory(t.dataset.hdel);
+      drawHistory();
+      return;
+    }
+    if (t.dataset.act === 'clear-history') {
+      const undo = store.clearSearchHistory();
+      drawHistory();
+      ctx.toast('已清除搜尋紀錄', () => { undo(); drawHistory(); });
+      return;
+    }
     if (t.id === 'go') run();
     if (t.dataset.add !== undefined) {
       const book = store.addCustom(state.online.items[Number(t.dataset.add)]);
