@@ -32,7 +32,7 @@ jobs:
           mkdir _site
           cp -r index.html manifest.webmanifest sw.js src data icons _site/
       - name: 打包 Podcast MP3 音檔（同源 audio/mpeg，支援 iOS Safari 播放）
-        if: github.ref == 'main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
